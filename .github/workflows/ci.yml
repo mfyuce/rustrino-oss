@@ -8,8 +8,8 @@ on:
 
 env:
   CARGO_TERM_COLOR: always
-  # vendor/datafusion-table-providers'ı build'e zaten dahil, ek mount yok.
-  RUSTFLAGS: "-D warnings"
+  # No RUSTFLAGS "-D warnings": it would also apply to the patched third-party
+  # crates under vendor/, whose upstream dead-code warnings would fail the build.
 
 jobs:
   build-and-test:
@@ -42,16 +42,14 @@ jobs:
       - name: Clippy (workspace)
         # vendor/ ana workspace'in dışında ([workspace] exclude); patch path
         # üzerinden derlenir, lint edilmez.
-        # Advisory: lints change with the toolchain; --cap-lints keeps the
-        # RUSTFLAGS "-D warnings" above from turning them into errors.
-        # The Build step still fails on rustc warnings.
+        # Advisory: lints change with the toolchain, so they are reported only.
         run: cargo clippy --workspace --all-targets -- --cap-lints warn
 
       - name: Build
         run: cargo build --workspace --all-targets
 
       - name: Test
-        run: cargo test --workspace
+        run: cargo test --workspace --no-fail-fast
 
       - name: Test (ignored — testcontainers, requires Docker)
         # Ubuntu-latest runner Docker'ı hazır. testcontainers postgres
@@ -62,4 +60,4 @@ jobs:
         # CI'dan dışla (external service flakiness riski). Network
         # testleri lokal manuel: `cargo test -p rustrino-connector-
         # openapi --test real_api_smoke -- --ignored`.
-        run: cargo test --workspace -- --ignored --skip jsonplaceholder
+        run: cargo test --workspace --no-fail-fast -- --ignored --skip jsonplaceholder
