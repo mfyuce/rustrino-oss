@@ -64,4 +64,7 @@ jobs:
         # CI'dan dışla (external service flakiness riski). Network
         # testleri lokal manuel: `cargo test -p rustrino-connector-
         # openapi --test real_api_smoke -- --ignored`.
-        run: cargo test --workspace --no-fail-fast -- --ignored --skip jsonplaceholder
+        #
+        # `--skip corpus_all_queries_pass_the_guard`: needs a private query corpus
+        # (RUSTRINO_CORPUS_JSON) that is not part of this repository.
+        run: cargo test --workspace --no-fail-fast -- --ignored --skip jsonplaceholder --skip corpus_all_queries_pass_the_guard
