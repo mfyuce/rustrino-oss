@@ -1,0 +1,13 @@
+logical_plan	Sort: n DESC NULLS FIRST
+  Projection: data.public.readings.metric, avg(data.public.readings.value) AS v, count(data.public.readings.device_id) AS n
+    Aggregate: groupBy=[[data.public.readings.metric]], aggr=[[avg(data.public.readings.value), count(data.public.readings.device_id)]]
+      TableScan: data.public.readings projection=[device_id, metric, value]
+physical_plan	SortPreservingMergeExec: [n@2 DESC]
+  SortExec: expr=[n@2 DESC], preserve_partitioning=[true]
+    ProjectionExec: expr=[metric@0 as metric, avg(data.public.readings.value)@1 as v, count(data.public.readings.device_id)@2 as n]
+      AggregateExec: mode=FinalPartitioned, gby=[metric@0 as metric], aggr=[avg(data.public.readings.value), count(data.public.readings.device_id)]
+        RepartitionExec: partitioning=Hash([metric@0], 2), input_partitions=2
+          AggregateExec: mode=Partial, gby=[metric@1 as metric], aggr=[avg(data.public.readings.value), count(data.public.readings.device_id)]
+            RepartitionExec: partitioning=RoundRobinBatch(2), input_partitions=1
+              SqlExec sql=SELECT readings.device_id, readings."metric", readings."value" FROM "public".readings
+

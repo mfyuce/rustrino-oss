@@ -1,0 +1,20 @@
+version: v1
+kind: Spicepod
+name: bench
+runtime:
+  results_cache:
+    enabled: false
+datasets:
+  - from: postgres:public.events
+    name: events
+    params:
+      pg_host: postgres
+      pg_port: "5432"
+      pg_db: benchdb
+      pg_user: postgres
+      pg_pass: bench
+      pg_sslmode: disable
+  - from: file:/data/devices.csv
+    name: devices
+  - from: file:/data/readings.csv
+    name: readings

@@ -1,0 +1,54 @@
+Trino version: 479
+Fragment 0 [SINGLE]
+    Output layout: [metric, avg, count]
+    Output partitioning: SINGLE []
+    Output[columnNames = [metric, v, n]]
+    │   Layout: [metric:varchar, avg:double, count:bigint]
+    │   Estimates: {rows: 5 (140B), cpu: 0, memory: 0B, network: 0B}
+    │   v := avg
+    │   n := count
+    └─ RemoteMerge[sourceFragmentIds = [1]]
+           Layout: [metric:varchar, avg:double, count:bigint]
+
+Fragment 1 [ROUND_ROBIN]
+    Output layout: [metric, avg, count]
+    Output partitioning: SINGLE []
+    LocalMerge[orderBy = [count DESC NULLS LAST]]
+    │   Layout: [metric:varchar, avg:double, count:bigint]
+    │   Estimates: {rows: 5 (140B), cpu: 0, memory: 0B, network: 0B}
+    └─ PartialSort[orderBy = [count DESC NULLS LAST]]
+       │   Layout: [metric:varchar, avg:double, count:bigint]
+       │   Estimates: {rows: 5 (140B), cpu: ?, memory: ?, network: ?}
+       └─ RemoteSource[sourceFragmentIds = [2]]
+              Layout: [metric:varchar, avg:double, count:bigint]
+
+Fragment 2 [HASH]
+    Output layout: [metric, avg, count]
+    Output partitioning: ROUND_ROBIN []
+    Aggregate[type = FINAL, keys = [metric]]
+    │   Layout: [metric:varchar, avg:double, count:bigint]
+    │   Estimates: {rows: 5 (140B), cpu: 70.57M, memory: 140B, network: 0B}
+    │   avg := avg(avg_0)
+    │   count := count(count_1)
+    └─ LocalExchange[partitioning = HASH, arguments = [metric::varchar]]
+       │   Layout: [metric:varchar, avg_0:row(double, bigint), count_1:bigint]
+       │   Estimates: {rows: 1000000 (70.57MB), cpu: 70.57M, memory: 0B, network: 0B}
+       └─ RemoteSource[sourceFragmentIds = [3]]
+              Layout: [metric:varchar, avg_0:row(double, bigint), count_1:bigint]
+
+Fragment 3 [SOURCE]
+    Output layout: [metric, avg_0, count_1]
+    Output partitioning: HASH [metric]
+    Aggregate[type = PARTIAL, keys = [metric]]
+    │   Layout: [metric:varchar, avg_0:row(double, bigint), count_1:bigint]
+    │   Estimates: {rows: 1000000 (70.57MB), cpu: ?, memory: ?, network: ?}
+    │   avg_0 := avg(value)
+    │   count_1 := count(device_id)
+    └─ TableScan[table = data:public.readings filesdb.public.readings columns=[device_id:integer:int4, metric:varchar:text, value:double:float8]]
+           Layout: [device_id:integer, metric:varchar, value:double]
+           Estimates: {rows: 1000000 (22.89MB), cpu: 22.89M, memory: 0B, network: 0B}
+           metric := metric:varchar:text
+           value := value:double:float8
+           device_id := device_id:integer:int4
+
+

@@ -1,0 +1,50 @@
+Trino version: 479
+Fragment 0 [SINGLE]
+    Output layout: [severity, count]
+    Output partitioning: SINGLE []
+    Output[columnNames = [severity, n]]
+    │   Layout: [severity:varchar, count:bigint]
+    │   Estimates: {rows: 3 (57B), cpu: 0, memory: 0B, network: 0B}
+    │   n := count
+    └─ RemoteMerge[sourceFragmentIds = [1]]
+           Layout: [severity:varchar, count:bigint]
+
+Fragment 1 [ROUND_ROBIN]
+    Output layout: [severity, count]
+    Output partitioning: SINGLE []
+    LocalMerge[orderBy = [count DESC NULLS LAST]]
+    │   Layout: [severity:varchar, count:bigint]
+    │   Estimates: {rows: 3 (57B), cpu: 0, memory: 0B, network: 0B}
+    └─ PartialSort[orderBy = [count DESC NULLS LAST]]
+       │   Layout: [severity:varchar, count:bigint]
+       │   Estimates: {rows: 3 (57B), cpu: ?, memory: ?, network: ?}
+       └─ RemoteSource[sourceFragmentIds = [2]]
+              Layout: [severity:varchar, count:bigint]
+
+Fragment 2 [HASH]
+    Output layout: [severity, count]
+    Output partitioning: ROUND_ROBIN []
+    Aggregate[type = FINAL, keys = [severity]]
+    │   Layout: [severity:varchar, count:bigint]
+    │   Estimates: {rows: 3 (57B), cpu: 18.12M, memory: 57B, network: 0B}
+    │   count := count(count_0)
+    └─ LocalExchange[partitioning = HASH, arguments = [severity::varchar]]
+       │   Layout: [severity:varchar, count_0:bigint]
+       │   Estimates: {rows: 1000000 (18.12MB), cpu: 18.12M, memory: 0B, network: 0B}
+       └─ RemoteSource[sourceFragmentIds = [3]]
+              Layout: [severity:varchar, count_0:bigint]
+
+Fragment 3 [SOURCE]
+    Output layout: [severity, count_0]
+    Output partitioning: HASH [severity]
+    Aggregate[type = PARTIAL, keys = [severity]]
+    │   Layout: [severity:varchar, count_0:bigint]
+    │   Estimates: {rows: 1000000 (18.12MB), cpu: ?, memory: ?, network: ?}
+    │   count_0 := count(event_id)
+    └─ TableScan[table = pg:public.events benchdb.public.events columns=[event_id:bigint:int8, severity:varchar:text]]
+           Layout: [event_id:bigint, severity:varchar]
+           Estimates: {rows: 1000000 (18.12MB), cpu: 18.12M, memory: 0B, network: 0B}
+           event_id := event_id:bigint:int8
+           severity := severity:varchar:text
+
+

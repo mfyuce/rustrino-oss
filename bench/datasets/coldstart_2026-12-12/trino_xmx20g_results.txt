@@ -1,0 +1,19 @@
+run 1 pod started 2026-12-12T16:19:46Z
+--- run 1 2026-12-12T16:22:02Z
+1:
+garbage-first heap   total reserved 20971520K, committed 557056K, used 129783K [0x0000000300000000, 0x0000000800000000)
+ region size 32768K, 3 young (98304K), 1 survivors (32768K)
+VmRSS:	  968516 kB
+run 2 pod started 2026-12-12T16:22:27Z
+--- run 2 2026-12-12T16:24:42Z
+1:
+garbage-first heap   total reserved 20971520K, committed 557056K, used 328633K [0x0000000300000000, 0x0000000800000000)
+ region size 32768K, 9 young (294912K), 1 survivors (32768K)
+VmRSS:	 1021016 kB
+run 3 pod started 2026-12-12T16:25:05Z
+--- run 3 2026-12-12T16:27:21Z
+1:
+garbage-first heap   total reserved 20971520K, committed 557056K, used 130886K [0x0000000300000000, 0x0000000800000000)
+ region size 32768K, 3 young (98304K), 1 survivors (32768K)
+VmRSS:	 1004080 kB
+DONE

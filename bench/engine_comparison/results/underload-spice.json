@@ -1,0 +1,41 @@
+{
+  "engine": "spice",
+  "proto": "http",
+  "clients": 8,
+  "duration_s": 60,
+  "idle_rss_kb": 165760,
+  "load_rss_kb": {
+    "peak": 279000,
+    "mean": 271194
+  },
+  "queries": {
+    "q1_pg_filter": {
+      "n": 177,
+      "errors": 0,
+      "p50_ms": 341.5,
+      "p99_ms": 1404.7,
+      "mean_ms": 469.7
+    },
+    "q2_pg_group": {
+      "n": 177,
+      "errors": 0,
+      "p50_ms": 680.6,
+      "p99_ms": 2241.3,
+      "mean_ms": 838.3
+    },
+    "q3_csv_group": {
+      "n": 175,
+      "errors": 0,
+      "p50_ms": 273.8,
+      "p99_ms": 581.2,
+      "mean_ms": 289.3
+    },
+    "q4_fed_join": {
+      "n": 180,
+      "errors": 0,
+      "p50_ms": 1061.9,
+      "p99_ms": 2330.6,
+      "mean_ms": 1135.4
+    }
+  }
+}

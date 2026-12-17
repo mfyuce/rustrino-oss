@@ -1,0 +1,115 @@
+start 2026-11-19T17:11:57Z device=<cpe> budgets=[0.25:128m 0.5:256m 1:512m 2:768m] engines=[rustrino trino trinotuned] reps=3
+rustrino_0.25cpu_128m_r1 ready startup_s=9.33
+rustrino_0.25cpu_128m_r1 idle60 VmHWM: 31328 kB VmRSS: 31328 kB  max=134217728 current=45150208 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.25cpu_128m_r1 c1 oom=false running=true restarts=0 max=134217728 current=33136640 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.25cpu_128m_r1 c8 oom=false running=true restarts=0 max=134217728 current=35700736 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.25cpu_128m_r1 c16 oom=false running=true restarts=0 max=134217728 current=26427392 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_0.25cpu_128m_r1 NOSTART after 327.25s oom=true running=false exit=137 
+trinotuned_0.25cpu_128m_r1 NOSTART after 341.55s oom=true running=false exit=137 
+rustrino_0.25cpu_128m_r2 ready startup_s=7.3
+rustrino_0.25cpu_128m_r2 idle60 VmHWM: 31252 kB VmRSS: 31252 kB  max=134217728 current=45400064 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.25cpu_128m_r2 c1 oom=false running=true restarts=0 max=134217728 current=72753152 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.25cpu_128m_r2 c8 oom=false running=true restarts=0 max=134217728 current=29122560 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.25cpu_128m_r2 c16 oom=false running=true restarts=0 max=134217728 current=26279936 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_0.25cpu_128m_r2 NOSTART after 450.23s oom=true running=false exit=137 
+trinotuned_0.25cpu_128m_r2 NOSTART after 258.69s oom=true running=false exit=137 
+rustrino_0.25cpu_128m_r3 ready startup_s=7.43
+rustrino_0.25cpu_128m_r3 idle60 VmHWM: 31204 kB VmRSS: 31204 kB  max=134217728 current=45248512 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.25cpu_128m_r3 c1 oom=false running=true restarts=0 max=134217728 current=72949760 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.25cpu_128m_r3 c8 oom=false running=true restarts=0 max=134217728 current=36093952 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.25cpu_128m_r3 c16 oom=false running=true restarts=0 max=134217728 current=37957632 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_0.25cpu_128m_r3 NOSTART after 591.28s oom=true running=false exit=137 
+trinotuned_0.25cpu_128m_r3 NOSTART after 1418.45s oom=true running=false exit=137 
+rustrino_0.5cpu_256m_r1 ready startup_s=4.9
+rustrino_0.5cpu_256m_r1 idle60 VmHWM: 30680 kB VmRSS: 30680 kB  max=268435456 current=45297664 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.5cpu_256m_r1 c1 oom=false running=true restarts=0 max=268435456 current=69132288 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.5cpu_256m_r1 c8 oom=false running=true restarts=0 max=268435456 current=64917504 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.5cpu_256m_r1 c16 oom=false running=true restarts=0 max=268435456 current=62070784 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_0.5cpu_256m_r1 NOSTART after 492.68s oom=true running=false exit=137 
+trinotuned_0.5cpu_256m_r1 NOSTART after 760.88s oom=true running=false exit=137 
+rustrino_0.5cpu_256m_r2 ready startup_s=4.06
+rustrino_0.5cpu_256m_r2 idle60 VmHWM: 29920 kB VmRSS: 29920 kB  max=268435456 current=24592384 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.5cpu_256m_r2 c1 oom=false running=true restarts=0 max=268435456 current=41660416 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.5cpu_256m_r2 c8 oom=false running=true restarts=0 max=268435456 current=33714176 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.5cpu_256m_r2 c16 oom=false running=true restarts=0 max=268435456 current=29413376 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_0.5cpu_256m_r2 NOSTART after 459.61s oom=true running=false exit=137 
+trinotuned_0.5cpu_256m_r2 NOSTART after 645.63s oom=true running=false exit=137 
+rustrino_0.5cpu_256m_r3 ready startup_s=4.86
+rustrino_0.5cpu_256m_r3 idle60 VmHWM: 31012 kB VmRSS: 31012 kB  max=268435456 current=45309952 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.5cpu_256m_r3 c1 oom=false running=true restarts=0 max=268435456 current=60227584 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.5cpu_256m_r3 c8 oom=false running=true restarts=0 max=268435456 current=31567872 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_0.5cpu_256m_r3 c16 oom=false running=true restarts=0 max=268435456 current=28545024 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_0.5cpu_256m_r3 NOSTART after 447.42s oom=true running=false exit=137 
+trinotuned_0.5cpu_256m_r3 NOSTART after 753.32s oom=true running=false exit=137 
+rustrino_1cpu_512m_r1 ready startup_s=3.42
+rustrino_1cpu_512m_r1 idle60 VmHWM: 30932 kB VmRSS: 30932 kB  max=536870912 current=45301760 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_1cpu_512m_r1 c1 oom=false running=true restarts=0 max=536870912 current=72355840 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_1cpu_512m_r1 c8 oom=false running=true restarts=0 max=536870912 current=36147200 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_1cpu_512m_r1 c16 oom=false running=true restarts=0 max=536870912 current=40869888 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_1cpu_512m_r1 NOSTART after 588.77s oom=true running=false exit=137 
+trinotuned_1cpu_512m_r1 ready startup_s=167.62
+trinotuned_1cpu_512m_r1 idle60 VmHWM: 369564 kB VmRSS: 369564 kB  max=536870912 current=449204224 low=0 high=0 max=0 oom=0 oom_kill=0=
+trinotuned_1cpu_512m_r1 c1 oom=false running=true restarts=0 max=536870912 current=508334080 low=0 high=0 max=0 oom=0 oom_kill=0=
+trinotuned_1cpu_512m_r1 c8 oom=true running=false restarts=0 max= current= 
+rustrino_1cpu_512m_r2 ready startup_s=3.53
+rustrino_1cpu_512m_r2 idle60 VmHWM: 31048 kB VmRSS: 31048 kB  max=536870912 current=45572096 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_1cpu_512m_r2 c1 oom=false running=true restarts=0 max=536870912 current=72548352 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_1cpu_512m_r2 c8 oom=false running=true restarts=0 max=536870912 current=32702464 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_1cpu_512m_r2 c16 oom=false running=true restarts=0 max=536870912 current=33169408 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_1cpu_512m_r2 NOSTART after 746.58s oom=true running=false exit=137 
+trinotuned_1cpu_512m_r2 ready startup_s=176.72
+trinotuned_1cpu_512m_r2 idle60 VmHWM: 369936 kB VmRSS: 369936 kB  max=536870912 current=471674880 low=0 high=0 max=0 oom=0 oom_kill=0=
+trinotuned_1cpu_512m_r2 c1 oom=false running=true restarts=0 max=536870912 current=495378432 low=0 high=0 max=0 oom=0 oom_kill=0=
+trinotuned_1cpu_512m_r2 c8 oom=true running=false restarts=0 max= current= 
+rustrino_1cpu_512m_r3 ready startup_s=3.63
+rustrino_1cpu_512m_r3 idle60 VmHWM: 30628 kB VmRSS: 30628 kB  max=536870912 current=45662208 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_1cpu_512m_r3 c1 oom=false running=true restarts=0 max=536870912 current=69894144 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_1cpu_512m_r3 c8 oom=false running=true restarts=0 max=536870912 current=27832320 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_1cpu_512m_r3 c16 oom=false running=true restarts=0 max=536870912 current=30523392 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_1cpu_512m_r3 NOSTART after 594.46s oom=true running=false exit=137 
+trinotuned_1cpu_512m_r3 ready startup_s=173.45
+trinotuned_1cpu_512m_r3 idle60 VmHWM: 372208 kB VmRSS: 372208 kB  max=536870912 current=461578240 low=0 high=0 max=0 oom=0 oom_kill=0=
+trinotuned_1cpu_512m_r3 c1 oom=false running=true restarts=0 max=536870912 current=504557568 low=0 high=0 max=0 oom=0 oom_kill=0=
+trinotuned_1cpu_512m_r3 c8 oom=true running=false restarts=0 max= current= 
+rustrino_2cpu_768m_r1 ready startup_s=3.6
+rustrino_2cpu_768m_r1 idle60 VmHWM: 31332 kB VmRSS: 31332 kB  max=805306368 current=45887488 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_2cpu_768m_r1 c1 oom=false running=true restarts=0 max=805306368 current=76271616 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_2cpu_768m_r1 c8 oom=false running=true restarts=0 max=805306368 current=82636800 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_2cpu_768m_r1 c16 oom=false running=true restarts=0 max=805306368 current=90382336 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_2cpu_768m_r1 ready startup_s=112.74
+trino_2cpu_768m_r1 idle60 VmHWM: 622360 kB VmRSS: 610944 kB  max=805306368 current=653762560 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_2cpu_768m_r1 c1 oom=false running=true restarts=0 max=805306368 current=782802944 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_2cpu_768m_r1 c8 oom=true running=false restarts=0 max= current= 
+trinotuned_2cpu_768m_r1 ready startup_s=97.15
+trinotuned_2cpu_768m_r1 idle60 VmHWM: 420184 kB VmRSS: 418760 kB  max=805306368 current=488525824 low=0 high=0 max=0 oom=0 oom_kill=0=
+trinotuned_2cpu_768m_r1 c1 oom=false running=true restarts=0 max=805306368 current=550432768 low=0 high=0 max=0 oom=0 oom_kill=0=
+trinotuned_2cpu_768m_r1 c8 oom=true running=false restarts=0 max= current= 
+rustrino_2cpu_768m_r2 ready startup_s=4.04
+rustrino_2cpu_768m_r2 idle60 VmHWM: 31420 kB VmRSS: 31420 kB  max=805306368 current=45928448 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_2cpu_768m_r2 c1 oom=false running=true restarts=0 max=805306368 current=76754944 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_2cpu_768m_r2 c8 oom=false running=true restarts=0 max=805306368 current=79147008 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_2cpu_768m_r2 c16 oom=false running=true restarts=0 max=805306368 current=82087936 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_2cpu_768m_r2 ready startup_s=105.93
+trino_2cpu_768m_r2 idle60 VmHWM: 618912 kB VmRSS: 607796 kB  max=805306368 current=648814592 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_2cpu_768m_r2 c1 oom=false running=true restarts=0 max=805306368 current=777916416 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_2cpu_768m_r2 c8 oom=true running=false restarts=0 max= current= 
+trinotuned_2cpu_768m_r2 ready startup_s=92.94
+trinotuned_2cpu_768m_r2 idle60 VmHWM: 424744 kB VmRSS: 424744 kB  max=805306368 current=491036672 low=0 high=0 max=0 oom=0 oom_kill=0=
+trinotuned_2cpu_768m_r2 c1 oom=false running=true restarts=0 max=805306368 current=555937792 low=0 high=0 max=0 oom=0 oom_kill=0=
+trinotuned_2cpu_768m_r2 c8 oom=false running=true restarts=0 max=805306368 current=804491264 low=0 high=0 max=337 oom=0 oom_kill=0=
+trinotuned_2cpu_768m_r2 c16 oom=true running=false restarts=0 max= current= 
+rustrino_2cpu_768m_r3 ready startup_s=3.87
+rustrino_2cpu_768m_r3 idle60 VmHWM: 31380 kB VmRSS: 31380 kB  max=805306368 current=45903872 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_2cpu_768m_r3 c1 oom=false running=true restarts=0 max=805306368 current=75927552 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_2cpu_768m_r3 c8 oom=false running=true restarts=0 max=805306368 current=73150464 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_2cpu_768m_r3 c16 oom=false running=true restarts=0 max=805306368 current=57937920 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_2cpu_768m_r3 ready startup_s=107.91
+trino_2cpu_768m_r3 idle60 VmHWM: 618328 kB VmRSS: 608408 kB  max=805306368 current=648499200 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_2cpu_768m_r3 c1 oom=false running=true restarts=0 max=805306368 current=785940480 low=0 high=0 max=0 oom=0 oom_kill=0=
+trino_2cpu_768m_r3 c8 oom=true running=false restarts=0 max= current= 
+trinotuned_2cpu_768m_r3 ready startup_s=90.26
+trinotuned_2cpu_768m_r3 idle60 VmHWM: 409664 kB VmRSS: 409616 kB  max=805306368 current=452222976 low=0 high=0 max=0 oom=0 oom_kill=0=
+trinotuned_2cpu_768m_r3 c1 oom=false running=true restarts=0 max=805306368 current=550518784 low=0 high=0 max=0 oom=0 oom_kill=0=
+trinotuned_2cpu_768m_r3 c8 oom=false running=true restarts=0 max=805306368 current=805294080 low=0 high=0 max=7725 oom=0 oom_kill=0=
+trinotuned_2cpu_768m_r3 c16 oom=true running=false restarts=0 max= current= 
+EDGEDONE 2026-11-19T22:14:12Z

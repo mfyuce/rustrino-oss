@@ -1,0 +1,21 @@
+logical_plan	Sort: n DESC NULLS FIRST
+  Projection: d.region, count(e.event_id) AS n
+    Aggregate: groupBy=[[d.region]], aggr=[[count(e.event_id)]]
+      Projection: e.event_id, d.region
+        Inner Join: e.device_id = d.device_id
+          SubqueryAlias: e
+            TableScan: pg.public.events projection=[event_id, device_id], full_filters=[pg.public.events.severity != Utf8("info")]
+          SubqueryAlias: d
+            TableScan: data.public.devices projection=[device_id, region]
+physical_plan	SortPreservingMergeExec: [n@1 DESC]
+  SortExec: expr=[n@1 DESC], preserve_partitioning=[true]
+    ProjectionExec: expr=[region@0 as region, count(e.event_id)@1 as n]
+      AggregateExec: mode=FinalPartitioned, gby=[region@0 as region], aggr=[count(e.event_id)]
+        RepartitionExec: partitioning=Hash([region@0], 2), input_partitions=2
+          AggregateExec: mode=Partial, gby=[region@1 as region], aggr=[count(e.event_id)]
+            HashJoinExec: mode=Partitioned, join_type=Inner, on=[(device_id@1, device_id@0)], projection=[event_id@0, region@3]
+              RepartitionExec: partitioning=Hash([device_id@1], 2), input_partitions=1
+                SqlExec sql=SELECT events.event_id, events.device_id FROM "public".events WHERE (events.severity <> 'info')
+              RepartitionExec: partitioning=Hash([device_id@0], 2), input_partitions=1
+                SqlExec sql=SELECT devices.device_id, devices."region" FROM "public".devices
+

@@ -1,0 +1,13 @@
+logical_plan	Sort: n DESC NULLS FIRST
+  Projection: pg.public.events.severity, count(pg.public.events.event_id) AS n
+    Aggregate: groupBy=[[pg.public.events.severity]], aggr=[[count(pg.public.events.event_id)]]
+      TableScan: pg.public.events projection=[event_id, severity]
+physical_plan	SortPreservingMergeExec: [n@1 DESC]
+  SortExec: expr=[n@1 DESC], preserve_partitioning=[true]
+    ProjectionExec: expr=[severity@0 as severity, count(pg.public.events.event_id)@1 as n]
+      AggregateExec: mode=FinalPartitioned, gby=[severity@0 as severity], aggr=[count(pg.public.events.event_id)]
+        RepartitionExec: partitioning=Hash([severity@0], 2), input_partitions=2
+          AggregateExec: mode=Partial, gby=[severity@1 as severity], aggr=[count(pg.public.events.event_id)]
+            RepartitionExec: partitioning=RoundRobinBatch(2), input_partitions=1
+              SqlExec sql=SELECT events.event_id, events.severity FROM "public".events
+

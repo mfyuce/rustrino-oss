@@ -1,0 +1,14 @@
+Trino version: 479
+Fragment 0 [SOURCE]
+    Output layout: [pfgnrtd]
+    Output partitioning: SINGLE []
+    Output[columnNames = [n]]
+    │   Layout: [pfgnrtd:bigint]
+    │   Estimates: {rows: 1 (9B), cpu: 0, memory: 0B, network: 0B}
+    │   n := pfgnrtd
+    └─ TableScan[table = pg:Query[SELECT count("event_id") AS "_pfgnrtd_0" FROM "benchdb"."public"."events" WHERE "severity" = CAST(? AS "text")] columns=[_pfgnrtd_0:bigint:bigint]]
+           Layout: [pfgnrtd:bigint]
+           Estimates: {rows: 1 (9B), cpu: 9, memory: 0B, network: 0B}
+           pfgnrtd := _pfgnrtd_0:bigint:bigint
+
+

@@ -1,0 +1,117 @@
+# Self-contained reproduction stack for the Rustrino paper.
+#
+# Brings up SYNTHETIC data sources (Quickwit + PostgreSQL + Prometheus +
+# OpenAPI mock), the Rustrino engine (pgwire + HTTP), and Grafana pre-wired
+# with a synthetic dashboard corpus, so third parties can validate the
+# connector surface and Trino->Rustrino query compatibility end to end.
+# No production data or internal identifiers are used.
+#
+# Prereq (engine image; built from https://github.com/mfyuce/rustrino-oss):
+#   docker build -t rustrino:dev -f Dockerfile .          # from the source root
+# Run:
+#   RUSTRINO_PG_PASSWORD=repro docker compose -f repro/compose.yml up
+# Endpoints:
+#   Grafana    http://localhost:3000   (admin/admin, synthetic dashboards loaded)
+#   Rustrino   psql -h localhost -p 5433 / http://localhost:8765/healthz
+name: rustrino-repro
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: "${RUSTRINO_PG_PASSWORD:-repro}"
+      POSTGRES_DB: reprodb
+    volumes:
+      - ./seed/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d reprodb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  quickwit:
+    image: quickwit/quickwit:0.8.2
+    command: run
+    ports:
+      - "7280:7280"
+
+  quickwit-seed:                       # one-shot: wait, create synthetic index + ingest
+    image: curlimages/curl:8.10.1
+    depends_on:
+      quickwit: {condition: service_started}
+    volumes:
+      - ./seed/quickwit:/seed:ro
+    entrypoint: ["/bin/sh", "/seed/seed.sh"]
+    restart: "no"
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    volumes:
+      - ./seed/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+
+  pushgateway:                         # synthetic metric source for Prometheus
+    image: prom/pushgateway:v1.9.0
+    ports:
+      - "9091:9091"
+
+  prom-seed:                           # one-shot: push synthetic series
+    image: curlimages/curl:8.10.1
+    depends_on:
+      - pushgateway
+    volumes:
+      - ./seed/prometheus:/seed:ro
+    entrypoint: ["/bin/sh", "/seed/push.sh"]
+    restart: "no"
+
+  openapi-mock:                        # static synthetic REST endpoint for oa_get
+    image: nginx:alpine
+    volumes:
+      - ./seed/openapi:/usr/share/nginx/html:ro
+    ports:
+      - "8088:80"
+
+  rustrino:
+    image: rustrino:dev                # build first (see header); private until publication
+    environment:
+      RUSTRINO_HTTP_ADDR: "0.0.0.0:8765"
+      RUSTRINO_PG_ADDR: "0.0.0.0:5433"
+      RUSTRINO_CONN_DIR: "/etc/rustrino/connectors"
+      RUSTRINO_PG_PASSWORD: "${RUSTRINO_PG_PASSWORD:-repro}"
+      RUST_LOG: "info"
+    volumes:
+      - ./connectors:/etc/rustrino/connectors:ro
+    ports:
+      - "8765:8765"
+      - "5433:5433"
+    depends_on:
+      postgres: {condition: service_healthy}
+      quickwit-seed: {condition: service_completed_successfully}
+      prom-seed: {condition: service_completed_successfully}
+    # No HTTP healthcheck: the slim runtime image ships no wget/curl. Readiness
+    # is fast (binds < 1s after start); check http://localhost:8765/healthz yourself.
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_DATAPROXY_TIMEOUT: "120"
+    volumes:
+      - ./grafana-provisioning:/etc/grafana/provisioning:ro
+      - ./dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      rustrino: {condition: service_started}
+
+  # Optional Trino comparison side (paper baseline). Trino needs its own
+  # catalogs wired to the same synthetic sources; see README. Enable with:
+  #   docker compose -f repro/compose.yml --profile compare up
+  trino:
+    image: trinodb/trino:479
+    profiles: [compare]
+    ports:
+      - "8080:8080"

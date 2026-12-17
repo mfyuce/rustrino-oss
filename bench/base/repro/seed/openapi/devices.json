@@ -1,0 +1,8 @@
+[
+  {"id": 1, "hostname": "dev-0001", "role": "edge",   "status": "up",       "site": "site-alpha"},
+  {"id": 2, "hostname": "dev-0002", "role": "core",   "status": "up",       "site": "site-bravo"},
+  {"id": 3, "hostname": "dev-0003", "role": "access", "status": "degraded", "site": "site-charlie"},
+  {"id": 4, "hostname": "dev-0004", "role": "edge",   "status": "down",     "site": "site-delta"},
+  {"id": 5, "hostname": "dev-0005", "role": "core",   "status": "up",       "site": "site-alpha"},
+  {"id": 6, "hostname": "dev-0006", "role": "access", "status": "up",       "site": "site-bravo"}
+]

@@ -1,0 +1,1 @@
+{"engine": "trino", "load_rss_kb": null, "queries": {"q1_pg_filter": {"n": 0, "errors": 99}, "q2_pg_group": {"n": 0, "errors": 99}, "q3_src2_group": {"n": 0, "errors": 98}, "q4_fed_join": {"n": 0, "errors": 100}}}

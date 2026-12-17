@@ -448,6 +448,11 @@ smoke test setup, vendor patch refresh, and adding new connectors.
 - Code of conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 - Security policy: [SECURITY.md](SECURITY.md)
 
+## Measurements
+
+[`bench/`](bench/README.md) holds the raw measurements, load generator, crawl and parity harnesses and the synthetic
+reproduction stack behind the paper; the same files are archived on Zenodo.
+
 ## Citation
 
 If you use Rustrino in your work, please cite it — see [CITATION.cff](CITATION.cff)

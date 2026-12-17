@@ -1,0 +1,1 @@
+{"engine": "trino", "load_rss_kb": {"peak": 194436, "mean": 186118}, "queries": {"q1_pg_filter": {"n": 4, "errors": 0, "p50_ms": 248550.9, "p99_ms": 279161.6, "mean_ms": 212939.9}, "q2_pg_group": {"n": 0, "errors": 0}, "q3_src2_group": {"n": 0, "errors": 0}, "q4_fed_join": {"n": 0, "errors": 0}}}

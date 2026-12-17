@@ -1,0 +1,18 @@
+# Grafana otomatik datasource provisioning — rustrino pgwire :5433.
+# Compose stack'te `rustrino` DNS adı çözülür. Lokalde deniyorsan
+# `psql` ile aynı şekilde kullanırsın.
+apiVersion: 1
+datasources:
+  - name: Rustrino
+    type: postgres
+    access: proxy
+    url: rustrino:5433
+    database: rustrino
+    user: rustrino
+    secureJsonData:
+      password: "ignored"
+    jsonData:
+      sslmode: disable
+      postgresVersion: 1500
+    isDefault: true
+    editable: true

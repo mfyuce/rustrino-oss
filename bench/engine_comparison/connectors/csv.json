@@ -1,0 +1,9 @@
+{
+  "kind": "csv",
+  "catalog": "data",
+  "options": {
+    "path": "/data",
+    "has_header": true,
+    "delimiter": ","
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "quickwit",
+  "catalog": "qw",
+  "options": {
+    "url": "http://quickwit:7280",
+    "connect_timeout_ms": 3000,
+    "read_timeout_ms": 30000,
+    "cache_ttl_secs": 0
+  }
+}

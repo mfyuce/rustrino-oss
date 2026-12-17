@@ -1,0 +1,32 @@
+{
+  "engine": "trino",
+  "clients": 8,
+  "duration_s": 60,
+  "warmup_s": 30,
+  "pre_probe_rss_kb": 110788,
+  "probe": {},
+  "queries": {
+    "q1_pg_filter": {
+      "n": 0,
+      "errors": 0
+    },
+    "q2_pg_group": {
+      "n": 0,
+      "errors": 0
+    },
+    "q3_src2_group": {
+      "n": 0,
+      "errors": 0
+    },
+    "q4_fed_join": {
+      "n": 0,
+      "errors": 0
+    }
+  },
+  "probe_error": "TrinoQueryError(type=INTERNAL_ERROR, name=TOO_MANY_REQUESTS_FAILED, message=\"Encountered too many errors talking to a worker node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (updating task http://<docker-bridge-ip>:80",
+  "load_rss_kb": {
+    "peak": 96332,
+    "mean": 95026
+  },
+  "process_gone_during_load": false
+}

@@ -1,0 +1,62 @@
+start 2026-12-15T12:09:45Z budgets=[0.25:128m 0.5:256m 1:512m 2:2g] reps=3 set=qw
+rustrinoqw_0.25cpu_128m_r1 ready startup_s=1.477922766
+rustrinoqw_0.25cpu_128m_r1 idle60 VmHWM: 37488 kB VmRSS: 37484 kB  limit=134217728 max_usage=12390400 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.25cpu_128m_r1 c1 oom=false running=true restarts=0 limit=134217728 max_usage=22233088 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.25cpu_128m_r1 c8 oom=false running=true restarts=0 limit=134217728 max_usage=50827264 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.25cpu_128m_r1 c16 oom=false running=true restarts=0 limit=134217728 max_usage=73203712 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.25cpu_128m_r2 ready startup_s=1.475372958
+rustrinoqw_0.25cpu_128m_r2 idle60 VmHWM: 37208 kB VmRSS: 37204 kB  limit=134217728 max_usage=12353536 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.25cpu_128m_r2 c1 oom=false running=true restarts=0 limit=134217728 max_usage=22622208 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.25cpu_128m_r2 c8 oom=false running=true restarts=0 limit=134217728 max_usage=54734848 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.25cpu_128m_r2 c16 oom=false running=true restarts=0 limit=134217728 max_usage=69894144 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.25cpu_128m_r3 ready startup_s=2.018450865
+rustrinoqw_0.25cpu_128m_r3 idle60 VmHWM: 37984 kB VmRSS: 37980 kB  limit=134217728 max_usage=12402688 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.25cpu_128m_r3 c1 oom=false running=true restarts=0 limit=134217728 max_usage=21159936 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.25cpu_128m_r3 c8 oom=false running=true restarts=0 limit=134217728 max_usage=55296000 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.25cpu_128m_r3 c16 oom=false running=true restarts=0 limit=134217728 max_usage=68673536 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.5cpu_256m_r1 ready startup_s=.937831039
+rustrinoqw_0.5cpu_256m_r1 idle60 VmHWM: 37332 kB VmRSS: 37328 kB  limit=268435456 max_usage=12668928 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.5cpu_256m_r1 c1 oom=false running=true restarts=0 limit=268435456 max_usage=23113728 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.5cpu_256m_r1 c8 oom=false running=true restarts=0 limit=268435456 max_usage=57049088 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.5cpu_256m_r1 c16 oom=false running=true restarts=0 limit=268435456 max_usage=83447808 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.5cpu_256m_r2 ready startup_s=.946126511
+rustrinoqw_0.5cpu_256m_r2 idle60 VmHWM: 37520 kB VmRSS: 37516 kB  limit=268435456 max_usage=12578816 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.5cpu_256m_r2 c1 oom=false running=true restarts=0 limit=268435456 max_usage=21237760 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.5cpu_256m_r2 c8 oom=false running=true restarts=0 limit=268435456 max_usage=68050944 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.5cpu_256m_r2 c16 oom=false running=true restarts=0 limit=268435456 max_usage=82055168 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.5cpu_256m_r3 ready startup_s=.925715634
+rustrinoqw_0.5cpu_256m_r3 idle60 VmHWM: 37132 kB VmRSS: 37128 kB  limit=268435456 max_usage=12718080 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.5cpu_256m_r3 c1 oom=false running=true restarts=0 limit=268435456 max_usage=20762624 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.5cpu_256m_r3 c8 oom=false running=true restarts=0 limit=268435456 max_usage=55869440 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_0.5cpu_256m_r3 c16 oom=false running=true restarts=0 limit=268435456 max_usage=90472448 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_1cpu_512m_r1 ready startup_s=.944677660
+rustrinoqw_1cpu_512m_r1 idle60 VmHWM: 37328 kB VmRSS: 37324 kB  limit=536870912 max_usage=12509184 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_1cpu_512m_r1 c1 oom=false running=true restarts=0 limit=536870912 max_usage=24399872 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_1cpu_512m_r1 c8 oom=false running=true restarts=0 limit=536870912 max_usage=81108992 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_1cpu_512m_r1 c16 oom=false running=true restarts=0 limit=536870912 max_usage=98553856 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_1cpu_512m_r2 ready startup_s=.950015867
+rustrinoqw_1cpu_512m_r2 idle60 VmHWM: 37804 kB VmRSS: 37800 kB  limit=536870912 max_usage=12435456 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_1cpu_512m_r2 c1 oom=false running=true restarts=0 limit=536870912 max_usage=27561984 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_1cpu_512m_r2 c8 oom=false running=true restarts=0 limit=536870912 max_usage=74137600 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_1cpu_512m_r2 c16 oom=false running=true restarts=0 limit=536870912 max_usage=96169984 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_1cpu_512m_r3 ready startup_s=.951021578
+rustrinoqw_1cpu_512m_r3 idle60 VmHWM: 37192 kB VmRSS: 37188 kB  limit=536870912 max_usage=12455936 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_1cpu_512m_r3 c1 oom=false running=true restarts=0 limit=536870912 max_usage=21295104 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_1cpu_512m_r3 c8 oom=false running=true restarts=0 limit=536870912 max_usage=80601088 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_1cpu_512m_r3 c16 oom=false running=true restarts=0 limit=536870912 max_usage=99717120 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_2cpu_2g_r1 ready startup_s=.903680239
+rustrinoqw_2cpu_2g_r1 idle60 VmHWM: 36816 kB VmRSS: 36812 kB  limit=2147483648 max_usage=13565952 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_2cpu_2g_r1 c1 oom=false running=true restarts=0 limit=2147483648 max_usage=26906624 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_2cpu_2g_r1 c8 oom=false running=true restarts=0 limit=2147483648 max_usage=52563968 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_2cpu_2g_r1 c16 oom=false running=true restarts=0 limit=2147483648 max_usage=99897344 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_2cpu_2g_r2 ready startup_s=.950387639
+rustrinoqw_2cpu_2g_r2 idle60 VmHWM: 37232 kB VmRSS: 37228 kB  limit=2147483648 max_usage=13152256 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_2cpu_2g_r2 c1 oom=false running=true restarts=0 limit=2147483648 max_usage=27226112 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_2cpu_2g_r2 c8 oom=false running=true restarts=0 limit=2147483648 max_usage=52682752 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_2cpu_2g_r2 c16 oom=false running=true restarts=0 limit=2147483648 max_usage=85839872 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_2cpu_2g_r3 ready startup_s=.949801375
+rustrinoqw_2cpu_2g_r3 idle60 VmHWM: 37172 kB VmRSS: 37168 kB  limit=2147483648 max_usage=13148160 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_2cpu_2g_r3 c1 oom=false running=true restarts=0 limit=2147483648 max_usage=29233152 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_2cpu_2g_r3 c8 oom=false running=true restarts=0 limit=2147483648 max_usage=53575680 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrinoqw_2cpu_2g_r3 c16 oom=false running=true restarts=0 limit=2147483648 max_usage=99958784 failcnt=0 oom_kill_disable=0 oom_kill=0 
+QWDONE

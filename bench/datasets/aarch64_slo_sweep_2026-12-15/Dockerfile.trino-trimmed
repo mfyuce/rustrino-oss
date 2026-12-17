@@ -1,0 +1,6 @@
+# Trino 479 with every plugin except PostgreSQL (and geospatial, which its Geometry type mapping requires) removed: the most favourable minimal
+# coordinator for this workload (answers "Trino only fails because it loads 60+ plugins").
+FROM trinodb/trino:479
+USER root
+RUN cd /usr/lib/trino/plugin && for d in *; do [ "$d" = postgresql ] || [ "$d" = geospatial ] || rm -rf "$d"; done && ls /usr/lib/trino/plugin
+USER trino

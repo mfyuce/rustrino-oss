@@ -1,0 +1,78 @@
+# Apples-to-apples Rust-engine comparison: common PG + CSV federation workload.
+# Engines are profile-gated so each is measured alone:
+#   docker compose --profile rustrino up -d   (then bench, then down)
+#   docker compose --profile spice up -d
+#   docker compose --profile roapi up -d
+name: rust-engine-bench
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: bench
+      POSTGRES_DB: benchdb
+    volumes:
+      - ./seed/postgres:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "25432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d benchdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  rustrino:
+    image: rustrino:dev
+    profiles: [rustrino]
+    environment:
+      RUSTRINO_HTTP_ADDR: "0.0.0.0:8765"
+      RUSTRINO_PG_ADDR: "0.0.0.0:5433"
+      RUSTRINO_CONN_DIR: "/etc/rustrino/connectors"
+      RUSTRINO_PG_PASSWORD: bench
+      RUST_LOG: "warn"
+    volumes:
+      - ./connectors:/etc/rustrino/connectors:ro
+      - ./seed/csv:/data:ro
+    ports:
+      - "8765:8765"
+      - "5433:5433"
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  spice:
+    image: spiceai/spiceai:latest
+    profiles: [spice]
+    command: ["--http", "0.0.0.0:8090", "--flight", "0.0.0.0:50051"]
+    working_dir: /app
+    volumes:
+      - ./spicepod:/app:ro
+      - ./seed/csv:/data:ro
+    ports:
+      - "8090:8090"
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  roapi:
+    image: ghcr.io/roapi/roapi:v0.12.0   # :latest panics at startup (UI router bug)
+    profiles: [roapi]
+    command:
+      - "-a"
+      - "0.0.0.0:8084"
+      - "-p"
+      - "0.0.0.0:5434"
+      # NOTE: postgres source panics in every shipped image we tried
+      # (v0.10.0 + v0.12.0: connectorx "Cannot start a runtime from within a
+      # runtime"; :latest dies earlier in the UI router). CSV-only => roapi
+      # runs q3 only; it pre-loads tables into memory (to_mem_table), so it
+      # does NOT do live federation by design.
+      - "-t"
+      - "devices=/data/devices.csv"
+      - "-t"
+      - "readings=/data/readings.csv"
+    volumes:
+      - ./seed/csv:/data:ro
+    ports:
+      - "8084:8084"
+      - "5434:5434"
+    depends_on:
+      postgres: {condition: service_healthy}

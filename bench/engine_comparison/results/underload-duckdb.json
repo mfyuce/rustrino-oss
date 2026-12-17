@@ -1,0 +1,42 @@
+{
+  "engine": "duckdb-embedded",
+  "proto": "in-process",
+  "clients": 8,
+  "duration_s": 60,
+  "idle_rss_kb": 91512,
+  "load_rss_kb": {
+    "peak": 544000,
+    "mean": 495103
+  },
+  "note": "single process, 8 threads, one duckdb connection each; RSS includes the python host process",
+  "queries": {
+    "q1_pg_filter": {
+      "n": 122,
+      "errors": 0,
+      "p50_ms": 375.5,
+      "p99_ms": 832.5,
+      "mean_ms": 384.3
+    },
+    "q2_pg_group": {
+      "n": 125,
+      "errors": 0,
+      "p50_ms": 1117.8,
+      "p99_ms": 2310.6,
+      "mean_ms": 1175.5
+    },
+    "q3_csv_group": {
+      "n": 120,
+      "errors": 0,
+      "p50_ms": 1557.5,
+      "p99_ms": 2511.1,
+      "mean_ms": 1628.8
+    },
+    "q4_fed_join": {
+      "n": 122,
+      "errors": 0,
+      "p50_ms": 803.7,
+      "p99_ms": 1458.0,
+      "mean_ms": 813.9
+    }
+  }
+}

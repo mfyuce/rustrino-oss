@@ -1,0 +1,931 @@
+2026-12-14 17:37:30.709 UTC [135] LOG:  statement: SELECT 'MARK rustrino q1_pg_filter begin'
+2026-12-14 17:37:30.713 UTC [121] LOG:  statement: 
+2026-12-14 17:37:30.718 UTC [121] LOG:  execute s7: 
+	WITH custom_type_details AS (
+	SELECT
+	t.typname,
+	t.typtype,
+	CASE
+	    WHEN t.typtype = 'e' THEN
+	        jsonb_build_object(
+	            'type', 'enum',
+	            'values', (
+	                SELECT jsonb_agg(e.enumlabel ORDER BY e.enumsortorder)
+	                FROM pg_enum e
+	                WHERE e.enumtypid = t.oid
+	            )
+	        )
+	    WHEN t.typtype = 'c' THEN
+	        jsonb_build_object(
+	            'type', 'composite',
+	            'attributes', (
+	                SELECT jsonb_agg(
+	                    jsonb_build_object(
+	                        'name', a2.attname,
+	                        'type', pg_catalog.format_type(a2.atttypid, a2.atttypmod)
+	                    )
+	                    ORDER BY a2.attnum
+	                )
+	                FROM pg_attribute a2
+	                WHERE a2.attrelid = t.typrelid
+	                AND a2.attnum > 0
+	                AND NOT a2.attisdropped
+	            )
+	        )
+	END as type_details
+	FROM pg_type t
+	JOIN pg_namespace n ON t.typnamespace = n.oid
+	WHERE n.nspname = $1
+	)
+	SELECT
+	    a.attname AS column_name,
+	    CASE
+	    -- when an array type is encountered, label as 'array'
+	    WHEN t.typcategory = 'A' THEN 'array'
+	    -- if it’s a user-defined enum or composite type then output that specific string
+	    WHEN t.typtype = 'e' THEN 'enum'
+	    WHEN t.typtype = 'c' THEN 'composite'
+	    ELSE pg_catalog.format_type(a.atttypid, a.atttypmod)
+	    END AS data_type,
+	    CASE WHEN a.attnotnull THEN 'NO' ELSE 'YES' END AS is_nullable,
+	    CASE
+	    WHEN t.typcategory = 'A' THEN
+	        jsonb_build_object(
+	        'type', 'array',
+	        'element_type', (
+	            SELECT pg_catalog.format_type(et.oid, a.atttypmod)
+	            FROM pg_type t2
+	            JOIN pg_type et ON t2.typelem = et.oid
+	            WHERE t2.oid = a.atttypid
+	        )
+	        )
+	    ELSE custom.type_details
+	    END AS type_details
+	FROM pg_class cls
+	JOIN pg_namespace ns ON cls.relnamespace = ns.oid
+	JOIN pg_attribute a ON a.attrelid = cls.oid
+	LEFT JOIN pg_type t ON t.oid = a.atttypid
+	LEFT JOIN custom_type_details custom ON custom.typname = t.typname
+	WHERE ns.nspname = $1
+	    AND cls.relname = $2
+	    AND cls.relkind IN ('r','v','m','p')  -- tables, views, materialized views, partitioned tables
+	    AND a.attnum > 0
+	    AND NOT a.attisdropped
+	ORDER BY a.attnum;
+	
+2026-12-14 17:37:30.718 UTC [121] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:37:30.720 UTC [121] LOG:  statement: 
+2026-12-14 17:37:30.722 UTC [121] LOG:  execute s8: SELECT events.event_id FROM "public".events WHERE (events.severity = 'error')
+2026-12-14 17:37:31.897 UTC [142] LOG:  statement: SELECT 'MARK rustrino q1_pg_filter end'
+2026-12-14 17:37:31.902 UTC [121] LOG:  statement: 
+2026-12-14 17:37:31.907 UTC [121] LOG:  execute s9: 
+	WITH custom_type_details AS (
+	SELECT
+	t.typname,
+	t.typtype,
+	CASE
+	    WHEN t.typtype = 'e' THEN
+	        jsonb_build_object(
+	            'type', 'enum',
+	            'values', (
+	                SELECT jsonb_agg(e.enumlabel ORDER BY e.enumsortorder)
+	                FROM pg_enum e
+	                WHERE e.enumtypid = t.oid
+	            )
+	        )
+	    WHEN t.typtype = 'c' THEN
+	        jsonb_build_object(
+	            'type', 'composite',
+	            'attributes', (
+	                SELECT jsonb_agg(
+	                    jsonb_build_object(
+	                        'name', a2.attname,
+	                        'type', pg_catalog.format_type(a2.atttypid, a2.atttypmod)
+	                    )
+	                    ORDER BY a2.attnum
+	                )
+	                FROM pg_attribute a2
+	                WHERE a2.attrelid = t.typrelid
+	                AND a2.attnum > 0
+	                AND NOT a2.attisdropped
+	            )
+	        )
+	END as type_details
+	FROM pg_type t
+	JOIN pg_namespace n ON t.typnamespace = n.oid
+	WHERE n.nspname = $1
+	)
+	SELECT
+	    a.attname AS column_name,
+	    CASE
+	    -- when an array type is encountered, label as 'array'
+	    WHEN t.typcategory = 'A' THEN 'array'
+	    -- if it’s a user-defined enum or composite type then output that specific string
+	    WHEN t.typtype = 'e' THEN 'enum'
+	    WHEN t.typtype = 'c' THEN 'composite'
+	    ELSE pg_catalog.format_type(a.atttypid, a.atttypmod)
+	    END AS data_type,
+	    CASE WHEN a.attnotnull THEN 'NO' ELSE 'YES' END AS is_nullable,
+	    CASE
+	    WHEN t.typcategory = 'A' THEN
+	        jsonb_build_object(
+	        'type', 'array',
+	        'element_type', (
+	            SELECT pg_catalog.format_type(et.oid, a.atttypmod)
+	            FROM pg_type t2
+	            JOIN pg_type et ON t2.typelem = et.oid
+	            WHERE t2.oid = a.atttypid
+	        )
+	        )
+	    ELSE custom.type_details
+	    END AS type_details
+	FROM pg_class cls
+	JOIN pg_namespace ns ON cls.relnamespace = ns.oid
+	JOIN pg_attribute a ON a.attrelid = cls.oid
+	LEFT JOIN pg_type t ON t.oid = a.atttypid
+	LEFT JOIN custom_type_details custom ON custom.typname = t.typname
+	WHERE ns.nspname = $1
+	    AND cls.relname = $2
+	    AND cls.relkind IN ('r','v','m','p')  -- tables, views, materialized views, partitioned tables
+	    AND a.attnum > 0
+	    AND NOT a.attisdropped
+	ORDER BY a.attnum;
+	
+2026-12-14 17:37:31.907 UTC [121] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:37:32.011 UTC [149] LOG:  statement: SELECT 'MARK rustrino q2_pg_group begin'
+2026-12-14 17:37:32.017 UTC [121] LOG:  statement: 
+2026-12-14 17:37:32.020 UTC [121] LOG:  execute s10: 
+	WITH custom_type_details AS (
+	SELECT
+	t.typname,
+	t.typtype,
+	CASE
+	    WHEN t.typtype = 'e' THEN
+	        jsonb_build_object(
+	            'type', 'enum',
+	            'values', (
+	                SELECT jsonb_agg(e.enumlabel ORDER BY e.enumsortorder)
+	                FROM pg_enum e
+	                WHERE e.enumtypid = t.oid
+	            )
+	        )
+	    WHEN t.typtype = 'c' THEN
+	        jsonb_build_object(
+	            'type', 'composite',
+	            'attributes', (
+	                SELECT jsonb_agg(
+	                    jsonb_build_object(
+	                        'name', a2.attname,
+	                        'type', pg_catalog.format_type(a2.atttypid, a2.atttypmod)
+	                    )
+	                    ORDER BY a2.attnum
+	                )
+	                FROM pg_attribute a2
+	                WHERE a2.attrelid = t.typrelid
+	                AND a2.attnum > 0
+	                AND NOT a2.attisdropped
+	            )
+	        )
+	END as type_details
+	FROM pg_type t
+	JOIN pg_namespace n ON t.typnamespace = n.oid
+	WHERE n.nspname = $1
+	)
+	SELECT
+	    a.attname AS column_name,
+	    CASE
+	    -- when an array type is encountered, label as 'array'
+	    WHEN t.typcategory = 'A' THEN 'array'
+	    -- if it’s a user-defined enum or composite type then output that specific string
+	    WHEN t.typtype = 'e' THEN 'enum'
+	    WHEN t.typtype = 'c' THEN 'composite'
+	    ELSE pg_catalog.format_type(a.atttypid, a.atttypmod)
+	    END AS data_type,
+	    CASE WHEN a.attnotnull THEN 'NO' ELSE 'YES' END AS is_nullable,
+	    CASE
+	    WHEN t.typcategory = 'A' THEN
+	        jsonb_build_object(
+	        'type', 'array',
+	        'element_type', (
+	            SELECT pg_catalog.format_type(et.oid, a.atttypmod)
+	            FROM pg_type t2
+	            JOIN pg_type et ON t2.typelem = et.oid
+	            WHERE t2.oid = a.atttypid
+	        )
+	        )
+	    ELSE custom.type_details
+	    END AS type_details
+	FROM pg_class cls
+	JOIN pg_namespace ns ON cls.relnamespace = ns.oid
+	JOIN pg_attribute a ON a.attrelid = cls.oid
+	LEFT JOIN pg_type t ON t.oid = a.atttypid
+	LEFT JOIN custom_type_details custom ON custom.typname = t.typname
+	WHERE ns.nspname = $1
+	    AND cls.relname = $2
+	    AND cls.relkind IN ('r','v','m','p')  -- tables, views, materialized views, partitioned tables
+	    AND a.attnum > 0
+	    AND NOT a.attisdropped
+	ORDER BY a.attnum;
+	
+2026-12-14 17:37:32.020 UTC [121] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:37:32.022 UTC [121] LOG:  statement: 
+2026-12-14 17:37:32.022 UTC [121] LOG:  execute s11: SELECT events.event_id, events.severity FROM "public".events
+2026-12-14 17:37:33.461 UTC [156] LOG:  statement: SELECT 'MARK rustrino q2_pg_group end'
+2026-12-14 17:37:33.466 UTC [119] LOG:  statement: 
+2026-12-14 17:37:33.475 UTC [119] LOG:  execute s12: 
+	WITH custom_type_details AS (
+	SELECT
+	t.typname,
+	t.typtype,
+	CASE
+	    WHEN t.typtype = 'e' THEN
+	        jsonb_build_object(
+	            'type', 'enum',
+	            'values', (
+	                SELECT jsonb_agg(e.enumlabel ORDER BY e.enumsortorder)
+	                FROM pg_enum e
+	                WHERE e.enumtypid = t.oid
+	            )
+	        )
+	    WHEN t.typtype = 'c' THEN
+	        jsonb_build_object(
+	            'type', 'composite',
+	            'attributes', (
+	                SELECT jsonb_agg(
+	                    jsonb_build_object(
+	                        'name', a2.attname,
+	                        'type', pg_catalog.format_type(a2.atttypid, a2.atttypmod)
+	                    )
+	                    ORDER BY a2.attnum
+	                )
+	                FROM pg_attribute a2
+	                WHERE a2.attrelid = t.typrelid
+	                AND a2.attnum > 0
+	                AND NOT a2.attisdropped
+	            )
+	        )
+	END as type_details
+	FROM pg_type t
+	JOIN pg_namespace n ON t.typnamespace = n.oid
+	WHERE n.nspname = $1
+	)
+	SELECT
+	    a.attname AS column_name,
+	    CASE
+	    -- when an array type is encountered, label as 'array'
+	    WHEN t.typcategory = 'A' THEN 'array'
+	    -- if it’s a user-defined enum or composite type then output that specific string
+	    WHEN t.typtype = 'e' THEN 'enum'
+	    WHEN t.typtype = 'c' THEN 'composite'
+	    ELSE pg_catalog.format_type(a.atttypid, a.atttypmod)
+	    END AS data_type,
+	    CASE WHEN a.attnotnull THEN 'NO' ELSE 'YES' END AS is_nullable,
+	    CASE
+	    WHEN t.typcategory = 'A' THEN
+	        jsonb_build_object(
+	        'type', 'array',
+	        'element_type', (
+	            SELECT pg_catalog.format_type(et.oid, a.atttypmod)
+	            FROM pg_type t2
+	            JOIN pg_type et ON t2.typelem = et.oid
+	            WHERE t2.oid = a.atttypid
+	        )
+	        )
+	    ELSE custom.type_details
+	    END AS type_details
+	FROM pg_class cls
+	JOIN pg_namespace ns ON cls.relnamespace = ns.oid
+	JOIN pg_attribute a ON a.attrelid = cls.oid
+	LEFT JOIN pg_type t ON t.oid = a.atttypid
+	LEFT JOIN custom_type_details custom ON custom.typname = t.typname
+	WHERE ns.nspname = $1
+	    AND cls.relname = $2
+	    AND cls.relkind IN ('r','v','m','p')  -- tables, views, materialized views, partitioned tables
+	    AND a.attnum > 0
+	    AND NOT a.attisdropped
+	ORDER BY a.attnum;
+	
+2026-12-14 17:37:33.475 UTC [119] DETAIL:  parameters: $1 = 'public', $2 = 'readings'
+2026-12-14 17:37:33.575 UTC [163] LOG:  statement: SELECT 'MARK rustrino q3_src2_group begin'
+2026-12-14 17:37:33.580 UTC [119] LOG:  statement: 
+2026-12-14 17:37:33.583 UTC [119] LOG:  execute s13: 
+	WITH custom_type_details AS (
+	SELECT
+	t.typname,
+	t.typtype,
+	CASE
+	    WHEN t.typtype = 'e' THEN
+	        jsonb_build_object(
+	            'type', 'enum',
+	            'values', (
+	                SELECT jsonb_agg(e.enumlabel ORDER BY e.enumsortorder)
+	                FROM pg_enum e
+	                WHERE e.enumtypid = t.oid
+	            )
+	        )
+	    WHEN t.typtype = 'c' THEN
+	        jsonb_build_object(
+	            'type', 'composite',
+	            'attributes', (
+	                SELECT jsonb_agg(
+	                    jsonb_build_object(
+	                        'name', a2.attname,
+	                        'type', pg_catalog.format_type(a2.atttypid, a2.atttypmod)
+	                    )
+	                    ORDER BY a2.attnum
+	                )
+	                FROM pg_attribute a2
+	                WHERE a2.attrelid = t.typrelid
+	                AND a2.attnum > 0
+	                AND NOT a2.attisdropped
+	            )
+	        )
+	END as type_details
+	FROM pg_type t
+	JOIN pg_namespace n ON t.typnamespace = n.oid
+	WHERE n.nspname = $1
+	)
+	SELECT
+	    a.attname AS column_name,
+	    CASE
+	    -- when an array type is encountered, label as 'array'
+	    WHEN t.typcategory = 'A' THEN 'array'
+	    -- if it’s a user-defined enum or composite type then output that specific string
+	    WHEN t.typtype = 'e' THEN 'enum'
+	    WHEN t.typtype = 'c' THEN 'composite'
+	    ELSE pg_catalog.format_type(a.atttypid, a.atttypmod)
+	    END AS data_type,
+	    CASE WHEN a.attnotnull THEN 'NO' ELSE 'YES' END AS is_nullable,
+	    CASE
+	    WHEN t.typcategory = 'A' THEN
+	        jsonb_build_object(
+	        'type', 'array',
+	        'element_type', (
+	            SELECT pg_catalog.format_type(et.oid, a.atttypmod)
+	            FROM pg_type t2
+	            JOIN pg_type et ON t2.typelem = et.oid
+	            WHERE t2.oid = a.atttypid
+	        )
+	        )
+	    ELSE custom.type_details
+	    END AS type_details
+	FROM pg_class cls
+	JOIN pg_namespace ns ON cls.relnamespace = ns.oid
+	JOIN pg_attribute a ON a.attrelid = cls.oid
+	LEFT JOIN pg_type t ON t.oid = a.atttypid
+	LEFT JOIN custom_type_details custom ON custom.typname = t.typname
+	WHERE ns.nspname = $1
+	    AND cls.relname = $2
+	    AND cls.relkind IN ('r','v','m','p')  -- tables, views, materialized views, partitioned tables
+	    AND a.attnum > 0
+	    AND NOT a.attisdropped
+	ORDER BY a.attnum;
+	
+2026-12-14 17:37:33.583 UTC [119] DETAIL:  parameters: $1 = 'public', $2 = 'readings'
+2026-12-14 17:37:33.586 UTC [119] LOG:  statement: 
+2026-12-14 17:37:33.586 UTC [119] LOG:  execute s14: SELECT readings.device_id, readings."metric", readings."value" FROM "public".readings
+2026-12-14 17:37:35.069 UTC [177] LOG:  statement: SELECT 'MARK rustrino q3_src2_group end'
+2026-12-14 17:37:35.075 UTC [119] LOG:  statement: 
+2026-12-14 17:37:35.081 UTC [119] LOG:  execute s15: 
+	WITH custom_type_details AS (
+	SELECT
+	t.typname,
+	t.typtype,
+	CASE
+	    WHEN t.typtype = 'e' THEN
+	        jsonb_build_object(
+	            'type', 'enum',
+	            'values', (
+	                SELECT jsonb_agg(e.enumlabel ORDER BY e.enumsortorder)
+	                FROM pg_enum e
+	                WHERE e.enumtypid = t.oid
+	            )
+	        )
+	    WHEN t.typtype = 'c' THEN
+	        jsonb_build_object(
+	            'type', 'composite',
+	            'attributes', (
+	                SELECT jsonb_agg(
+	                    jsonb_build_object(
+	                        'name', a2.attname,
+	                        'type', pg_catalog.format_type(a2.atttypid, a2.atttypmod)
+	                    )
+	                    ORDER BY a2.attnum
+	                )
+	                FROM pg_attribute a2
+	                WHERE a2.attrelid = t.typrelid
+	                AND a2.attnum > 0
+	                AND NOT a2.attisdropped
+	            )
+	        )
+	END as type_details
+	FROM pg_type t
+	JOIN pg_namespace n ON t.typnamespace = n.oid
+	WHERE n.nspname = $1
+	)
+	SELECT
+	    a.attname AS column_name,
+	    CASE
+	    -- when an array type is encountered, label as 'array'
+	    WHEN t.typcategory = 'A' THEN 'array'
+	    -- if it’s a user-defined enum or composite type then output that specific string
+	    WHEN t.typtype = 'e' THEN 'enum'
+	    WHEN t.typtype = 'c' THEN 'composite'
+	    ELSE pg_catalog.format_type(a.atttypid, a.atttypmod)
+	    END AS data_type,
+	    CASE WHEN a.attnotnull THEN 'NO' ELSE 'YES' END AS is_nullable,
+	    CASE
+	    WHEN t.typcategory = 'A' THEN
+	        jsonb_build_object(
+	        'type', 'array',
+	        'element_type', (
+	            SELECT pg_catalog.format_type(et.oid, a.atttypmod)
+	            FROM pg_type t2
+	            JOIN pg_type et ON t2.typelem = et.oid
+	            WHERE t2.oid = a.atttypid
+	        )
+	        )
+	    ELSE custom.type_details
+	    END AS type_details
+	FROM pg_class cls
+	JOIN pg_namespace ns ON cls.relnamespace = ns.oid
+	JOIN pg_attribute a ON a.attrelid = cls.oid
+	LEFT JOIN pg_type t ON t.oid = a.atttypid
+	LEFT JOIN custom_type_details custom ON custom.typname = t.typname
+	WHERE ns.nspname = $1
+	    AND cls.relname = $2
+	    AND cls.relkind IN ('r','v','m','p')  -- tables, views, materialized views, partitioned tables
+	    AND a.attnum > 0
+	    AND NOT a.attisdropped
+	ORDER BY a.attnum;
+	
+2026-12-14 17:37:35.081 UTC [119] DETAIL:  parameters: $1 = 'public', $2 = 'devices'
+2026-12-14 17:37:35.081 UTC [121] LOG:  statement: 
+2026-12-14 17:37:35.086 UTC [121] LOG:  execute s16: 
+	WITH custom_type_details AS (
+	SELECT
+	t.typname,
+	t.typtype,
+	CASE
+	    WHEN t.typtype = 'e' THEN
+	        jsonb_build_object(
+	            'type', 'enum',
+	            'values', (
+	                SELECT jsonb_agg(e.enumlabel ORDER BY e.enumsortorder)
+	                FROM pg_enum e
+	                WHERE e.enumtypid = t.oid
+	            )
+	        )
+	    WHEN t.typtype = 'c' THEN
+	        jsonb_build_object(
+	            'type', 'composite',
+	            'attributes', (
+	                SELECT jsonb_agg(
+	                    jsonb_build_object(
+	                        'name', a2.attname,
+	                        'type', pg_catalog.format_type(a2.atttypid, a2.atttypmod)
+	                    )
+	                    ORDER BY a2.attnum
+	                )
+	                FROM pg_attribute a2
+	                WHERE a2.attrelid = t.typrelid
+	                AND a2.attnum > 0
+	                AND NOT a2.attisdropped
+	            )
+	        )
+	END as type_details
+	FROM pg_type t
+	JOIN pg_namespace n ON t.typnamespace = n.oid
+	WHERE n.nspname = $1
+	)
+	SELECT
+	    a.attname AS column_name,
+	    CASE
+	    -- when an array type is encountered, label as 'array'
+	    WHEN t.typcategory = 'A' THEN 'array'
+	    -- if it’s a user-defined enum or composite type then output that specific string
+	    WHEN t.typtype = 'e' THEN 'enum'
+	    WHEN t.typtype = 'c' THEN 'composite'
+	    ELSE pg_catalog.format_type(a.atttypid, a.atttypmod)
+	    END AS data_type,
+	    CASE WHEN a.attnotnull THEN 'NO' ELSE 'YES' END AS is_nullable,
+	    CASE
+	    WHEN t.typcategory = 'A' THEN
+	        jsonb_build_object(
+	        'type', 'array',
+	        'element_type', (
+	            SELECT pg_catalog.format_type(et.oid, a.atttypmod)
+	            FROM pg_type t2
+	            JOIN pg_type et ON t2.typelem = et.oid
+	            WHERE t2.oid = a.atttypid
+	        )
+	        )
+	    ELSE custom.type_details
+	    END AS type_details
+	FROM pg_class cls
+	JOIN pg_namespace ns ON cls.relnamespace = ns.oid
+	JOIN pg_attribute a ON a.attrelid = cls.oid
+	LEFT JOIN pg_type t ON t.oid = a.atttypid
+	LEFT JOIN custom_type_details custom ON custom.typname = t.typname
+	WHERE ns.nspname = $1
+	    AND cls.relname = $2
+	    AND cls.relkind IN ('r','v','m','p')  -- tables, views, materialized views, partitioned tables
+	    AND a.attnum > 0
+	    AND NOT a.attisdropped
+	ORDER BY a.attnum;
+	
+2026-12-14 17:37:35.086 UTC [121] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:37:35.193 UTC [184] LOG:  statement: SELECT 'MARK rustrino q4_fed_join begin'
+2026-12-14 17:37:35.197 UTC [119] LOG:  statement: 
+2026-12-14 17:37:35.202 UTC [119] LOG:  execute s17: 
+	WITH custom_type_details AS (
+	SELECT
+	t.typname,
+	t.typtype,
+	CASE
+	    WHEN t.typtype = 'e' THEN
+	        jsonb_build_object(
+	            'type', 'enum',
+	            'values', (
+	                SELECT jsonb_agg(e.enumlabel ORDER BY e.enumsortorder)
+	                FROM pg_enum e
+	                WHERE e.enumtypid = t.oid
+	            )
+	        )
+	    WHEN t.typtype = 'c' THEN
+	        jsonb_build_object(
+	            'type', 'composite',
+	            'attributes', (
+	                SELECT jsonb_agg(
+	                    jsonb_build_object(
+	                        'name', a2.attname,
+	                        'type', pg_catalog.format_type(a2.atttypid, a2.atttypmod)
+	                    )
+	                    ORDER BY a2.attnum
+	                )
+	                FROM pg_attribute a2
+	                WHERE a2.attrelid = t.typrelid
+	                AND a2.attnum > 0
+	                AND NOT a2.attisdropped
+	            )
+	        )
+	END as type_details
+	FROM pg_type t
+	JOIN pg_namespace n ON t.typnamespace = n.oid
+	WHERE n.nspname = $1
+	)
+	SELECT
+	    a.attname AS column_name,
+	    CASE
+	    -- when an array type is encountered, label as 'array'
+	    WHEN t.typcategory = 'A' THEN 'array'
+	    -- if it’s a user-defined enum or composite type then output that specific string
+	    WHEN t.typtype = 'e' THEN 'enum'
+	    WHEN t.typtype = 'c' THEN 'composite'
+	    ELSE pg_catalog.format_type(a.atttypid, a.atttypmod)
+	    END AS data_type,
+	    CASE WHEN a.attnotnull THEN 'NO' ELSE 'YES' END AS is_nullable,
+	    CASE
+	    WHEN t.typcategory = 'A' THEN
+	        jsonb_build_object(
+	        'type', 'array',
+	        'element_type', (
+	            SELECT pg_catalog.format_type(et.oid, a.atttypmod)
+	            FROM pg_type t2
+	            JOIN pg_type et ON t2.typelem = et.oid
+	            WHERE t2.oid = a.atttypid
+	        )
+	        )
+	    ELSE custom.type_details
+	    END AS type_details
+	FROM pg_class cls
+	JOIN pg_namespace ns ON cls.relnamespace = ns.oid
+	JOIN pg_attribute a ON a.attrelid = cls.oid
+	LEFT JOIN pg_type t ON t.oid = a.atttypid
+	LEFT JOIN custom_type_details custom ON custom.typname = t.typname
+	WHERE ns.nspname = $1
+	    AND cls.relname = $2
+	    AND cls.relkind IN ('r','v','m','p')  -- tables, views, materialized views, partitioned tables
+	    AND a.attnum > 0
+	    AND NOT a.attisdropped
+	ORDER BY a.attnum;
+	
+2026-12-14 17:37:35.202 UTC [119] DETAIL:  parameters: $1 = 'public', $2 = 'devices'
+2026-12-14 17:37:35.203 UTC [121] LOG:  statement: 
+2026-12-14 17:37:35.208 UTC [121] LOG:  execute s18: 
+	WITH custom_type_details AS (
+	SELECT
+	t.typname,
+	t.typtype,
+	CASE
+	    WHEN t.typtype = 'e' THEN
+	        jsonb_build_object(
+	            'type', 'enum',
+	            'values', (
+	                SELECT jsonb_agg(e.enumlabel ORDER BY e.enumsortorder)
+	                FROM pg_enum e
+	                WHERE e.enumtypid = t.oid
+	            )
+	        )
+	    WHEN t.typtype = 'c' THEN
+	        jsonb_build_object(
+	            'type', 'composite',
+	            'attributes', (
+	                SELECT jsonb_agg(
+	                    jsonb_build_object(
+	                        'name', a2.attname,
+	                        'type', pg_catalog.format_type(a2.atttypid, a2.atttypmod)
+	                    )
+	                    ORDER BY a2.attnum
+	                )
+	                FROM pg_attribute a2
+	                WHERE a2.attrelid = t.typrelid
+	                AND a2.attnum > 0
+	                AND NOT a2.attisdropped
+	            )
+	        )
+	END as type_details
+	FROM pg_type t
+	JOIN pg_namespace n ON t.typnamespace = n.oid
+	WHERE n.nspname = $1
+	)
+	SELECT
+	    a.attname AS column_name,
+	    CASE
+	    -- when an array type is encountered, label as 'array'
+	    WHEN t.typcategory = 'A' THEN 'array'
+	    -- if it’s a user-defined enum or composite type then output that specific string
+	    WHEN t.typtype = 'e' THEN 'enum'
+	    WHEN t.typtype = 'c' THEN 'composite'
+	    ELSE pg_catalog.format_type(a.atttypid, a.atttypmod)
+	    END AS data_type,
+	    CASE WHEN a.attnotnull THEN 'NO' ELSE 'YES' END AS is_nullable,
+	    CASE
+	    WHEN t.typcategory = 'A' THEN
+	        jsonb_build_object(
+	        'type', 'array',
+	        'element_type', (
+	            SELECT pg_catalog.format_type(et.oid, a.atttypmod)
+	            FROM pg_type t2
+	            JOIN pg_type et ON t2.typelem = et.oid
+	            WHERE t2.oid = a.atttypid
+	        )
+	        )
+	    ELSE custom.type_details
+	    END AS type_details
+	FROM pg_class cls
+	JOIN pg_namespace ns ON cls.relnamespace = ns.oid
+	JOIN pg_attribute a ON a.attrelid = cls.oid
+	LEFT JOIN pg_type t ON t.oid = a.atttypid
+	LEFT JOIN custom_type_details custom ON custom.typname = t.typname
+	WHERE ns.nspname = $1
+	    AND cls.relname = $2
+	    AND cls.relkind IN ('r','v','m','p')  -- tables, views, materialized views, partitioned tables
+	    AND a.attnum > 0
+	    AND NOT a.attisdropped
+	ORDER BY a.attnum;
+	
+2026-12-14 17:37:35.208 UTC [121] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:37:35.214 UTC [121] LOG:  statement: 
+2026-12-14 17:37:35.214 UTC [121] LOG:  execute s19: SELECT events.event_id, events.device_id FROM "public".events WHERE (events.severity <> 'info')
+2026-12-14 17:37:35.345 UTC [119] LOG:  statement: 
+2026-12-14 17:37:35.345 UTC [119] LOG:  execute s20: SELECT devices.device_id, devices."region" FROM "public".devices
+2026-12-14 17:37:36.461 UTC [191] LOG:  statement: SELECT 'MARK rustrino q4_fed_join end'
+2026-12-14 17:38:05.057 UTC [236] LOG:  statement: SET application_name = 'PostgreSQL JDBC Driver'
+2026-12-14 17:38:05.078 UTC [236] LOG:  execute <unnamed>: select current_catalog
+2026-12-14 17:38:05.097 UTC [236] LOG:  execute <unnamed>: SELECT current_database() AS "TABLE_CAT", n.nspname AS "TABLE_SCHEM", c.relname AS "TABLE_NAME",  CASE n.nspname ~ '^pg_' OR n.nspname = 'information_schema'  WHEN true THEN CASE  WHEN n.nspname = 'pg_catalog' OR n.nspname = 'information_schema' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TABLE'   WHEN 'v' THEN 'SYSTEM VIEW'   WHEN 'i' THEN 'SYSTEM INDEX'   ELSE NULL   END  WHEN n.nspname = 'pg_toast' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TOAST TABLE'   WHEN 'i' THEN 'SYSTEM TOAST INDEX'   ELSE NULL   END  ELSE CASE c.relkind   WHEN 'r' THEN 'TEMPORARY TABLE'   WHEN 'p' THEN 'TEMPORARY TABLE'   WHEN 'i' THEN 'TEMPORARY INDEX'   WHEN 'S' THEN 'TEMPORARY SEQUENCE'   WHEN 'v' THEN 'TEMPORARY VIEW'   ELSE NULL   END  END  WHEN false THEN CASE c.relkind  WHEN 'r' THEN 'TABLE'  WHEN 'p' THEN 'PARTITIONED TABLE'  WHEN 'i' THEN 'INDEX'  WHEN 'P' then 'PARTITIONED INDEX'  WHEN 'S' THEN 'SEQUENCE'  WHEN 'v' THEN 'VIEW'  WHEN 'c' THEN 'TYPE'  WHEN 'f' THEN 'FOREIGN TABLE'  WHEN 'm' THEN 'MATERIALIZED VIEW'  ELSE NULL  END  ELSE NULL  END  AS "TABLE_TYPE", d.description AS "REMARKS",  '' as "TYPE_CAT", '' as "TYPE_SCHEM", '' as "TYPE_NAME", '' AS "SELF_REFERENCING_COL_NAME", '' AS "REF_GENERATION"  FROM pg_catalog.pg_namespace n, pg_catalog.pg_class c  LEFT JOIN pg_catalog.pg_description d ON (c.oid = d.objoid AND d.objsubid = 0  and d.classoid = 'pg_class'::regclass)  WHERE c.relnamespace = n.oid  AND n.nspname LIKE $1 AND c.relname LIKE $2 AND (false  OR ( c.relkind = 'r' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'p' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'v' AND n.nspname <> 'pg_catalog' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'm' )  OR ( c.relkind = 'f' ) )  ORDER BY "TABLE_TYPE","TABLE_SCHEM","TABLE_NAME" 
+2026-12-14 17:38:05.097 UTC [236] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:05.145 UTC [236] LOG:  execute <unnamed>: SELECT * FROM (SELECT current_database() AS current_database, n.nspname,c.relname,a.attname,a.atttypid,a.attnotnull  OR (t.typtype = 'd' AND t.typnotnull) AS attnotnull,a.atttypmod,a.attlen,t.typtypmod,row_number() OVER (PARTITION BY a.attrelid ORDER BY a.attnum) AS attnum, nullif(a.attidentity, '') as attidentity,nullif(a.attgenerated, '') as attgenerated,pg_catalog.pg_get_expr(def.adbin, def.adrelid) AS adsrc,dsc.description,t.typbasetype,t.typtype  FROM pg_catalog.pg_namespace n  JOIN pg_catalog.pg_class c ON (c.relnamespace = n.oid)  JOIN pg_catalog.pg_attribute a ON (a.attrelid=c.oid)  JOIN pg_catalog.pg_type t ON (a.atttypid = t.oid)  LEFT JOIN pg_catalog.pg_attrdef def ON (a.attrelid=def.adrelid AND a.attnum = def.adnum)  LEFT JOIN pg_catalog.pg_description dsc ON (c.oid=dsc.objoid AND a.attnum = dsc.objsubid)  LEFT JOIN pg_catalog.pg_class dc ON (dc.oid=dsc.classoid AND dc.relname='pg_class')  LEFT JOIN pg_catalog.pg_namespace dn ON (dc.relnamespace=dn.oid AND dn.nspname='pg_catalog')  WHERE c.relkind in ('r','p','v','f','m') and a.attnum > 0 AND NOT a.attisdropped  AND n.nspname LIKE $1 AND c.relname LIKE $2) c WHERE true  ORDER BY nspname,c.relname,attnum 
+2026-12-14 17:38:05.145 UTC [236] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:05.631 UTC [236] LOG:  execute <unnamed>: SELECT reltuples FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = $1) AND relname = $2
+2026-12-14 17:38:05.631 UTC [236] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:05.649 UTC [236] LOG:  execute <unnamed>: SELECT true FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = $1) AND relname = $2 AND relkind = 'p'
+2026-12-14 17:38:05.649 UTC [236] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:05.658 UTC [236] LOG:  execute <unnamed>: SELECT attname, null_frac, n_distinct, avg_width FROM pg_stats WHERE schemaname = $1 AND tablename = $2
+2026-12-14 17:38:05.658 UTC [236] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:07.181 UTC [243] LOG:  statement: SELECT 'MARK trino q1_pg_filter begin'
+2026-12-14 17:38:07.237 UTC [244] LOG:  statement: SET application_name = 'PostgreSQL JDBC Driver'
+2026-12-14 17:38:07.238 UTC [244] LOG:  execute <unnamed>: select current_catalog
+2026-12-14 17:38:07.247 UTC [244] LOG:  execute <unnamed>: SELECT current_database() AS "TABLE_CAT", n.nspname AS "TABLE_SCHEM", c.relname AS "TABLE_NAME",  CASE n.nspname ~ '^pg_' OR n.nspname = 'information_schema'  WHEN true THEN CASE  WHEN n.nspname = 'pg_catalog' OR n.nspname = 'information_schema' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TABLE'   WHEN 'v' THEN 'SYSTEM VIEW'   WHEN 'i' THEN 'SYSTEM INDEX'   ELSE NULL   END  WHEN n.nspname = 'pg_toast' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TOAST TABLE'   WHEN 'i' THEN 'SYSTEM TOAST INDEX'   ELSE NULL   END  ELSE CASE c.relkind   WHEN 'r' THEN 'TEMPORARY TABLE'   WHEN 'p' THEN 'TEMPORARY TABLE'   WHEN 'i' THEN 'TEMPORARY INDEX'   WHEN 'S' THEN 'TEMPORARY SEQUENCE'   WHEN 'v' THEN 'TEMPORARY VIEW'   ELSE NULL   END  END  WHEN false THEN CASE c.relkind  WHEN 'r' THEN 'TABLE'  WHEN 'p' THEN 'PARTITIONED TABLE'  WHEN 'i' THEN 'INDEX'  WHEN 'P' then 'PARTITIONED INDEX'  WHEN 'S' THEN 'SEQUENCE'  WHEN 'v' THEN 'VIEW'  WHEN 'c' THEN 'TYPE'  WHEN 'f' THEN 'FOREIGN TABLE'  WHEN 'm' THEN 'MATERIALIZED VIEW'  ELSE NULL  END  ELSE NULL  END  AS "TABLE_TYPE", d.description AS "REMARKS",  '' as "TYPE_CAT", '' as "TYPE_SCHEM", '' as "TYPE_NAME", '' AS "SELF_REFERENCING_COL_NAME", '' AS "REF_GENERATION"  FROM pg_catalog.pg_namespace n, pg_catalog.pg_class c  LEFT JOIN pg_catalog.pg_description d ON (c.oid = d.objoid AND d.objsubid = 0  and d.classoid = 'pg_class'::regclass)  WHERE c.relnamespace = n.oid  AND n.nspname LIKE $1 AND c.relname LIKE $2 AND (false  OR ( c.relkind = 'r' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'p' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'v' AND n.nspname <> 'pg_catalog' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'm' )  OR ( c.relkind = 'f' ) )  ORDER BY "TABLE_TYPE","TABLE_SCHEM","TABLE_NAME" 
+2026-12-14 17:38:07.247 UTC [244] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:07.254 UTC [244] LOG:  execute <unnamed>: SELECT * FROM (SELECT current_database() AS current_database, n.nspname,c.relname,a.attname,a.atttypid,a.attnotnull  OR (t.typtype = 'd' AND t.typnotnull) AS attnotnull,a.atttypmod,a.attlen,t.typtypmod,row_number() OVER (PARTITION BY a.attrelid ORDER BY a.attnum) AS attnum, nullif(a.attidentity, '') as attidentity,nullif(a.attgenerated, '') as attgenerated,pg_catalog.pg_get_expr(def.adbin, def.adrelid) AS adsrc,dsc.description,t.typbasetype,t.typtype  FROM pg_catalog.pg_namespace n  JOIN pg_catalog.pg_class c ON (c.relnamespace = n.oid)  JOIN pg_catalog.pg_attribute a ON (a.attrelid=c.oid)  JOIN pg_catalog.pg_type t ON (a.atttypid = t.oid)  LEFT JOIN pg_catalog.pg_attrdef def ON (a.attrelid=def.adrelid AND a.attnum = def.adnum)  LEFT JOIN pg_catalog.pg_description dsc ON (c.oid=dsc.objoid AND a.attnum = dsc.objsubid)  LEFT JOIN pg_catalog.pg_class dc ON (dc.oid=dsc.classoid AND dc.relname='pg_class')  LEFT JOIN pg_catalog.pg_namespace dn ON (dc.relnamespace=dn.oid AND dn.nspname='pg_catalog')  WHERE c.relkind in ('r','p','v','f','m') and a.attnum > 0 AND NOT a.attisdropped  AND n.nspname LIKE $1 AND c.relname LIKE $2) c WHERE true  ORDER BY nspname,c.relname,attnum 
+2026-12-14 17:38:07.254 UTC [244] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:07.303 UTC [244] LOG:  execute <unnamed>: SELECT reltuples FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = $1) AND relname = $2
+2026-12-14 17:38:07.303 UTC [244] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:07.305 UTC [244] LOG:  execute <unnamed>: SELECT true FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = $1) AND relname = $2 AND relkind = 'p'
+2026-12-14 17:38:07.305 UTC [244] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:07.310 UTC [244] LOG:  execute <unnamed>: SELECT attname, null_frac, n_distinct, avg_width FROM pg_stats WHERE schemaname = $1 AND tablename = $2
+2026-12-14 17:38:07.310 UTC [244] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:07.493 UTC [244] LOG:  statement: BEGIN READ ONLY
+2026-12-14 17:38:07.495 UTC [244] LOG:  execute <unnamed>/C_1: SELECT "_pfgnrtd_0" FROM (SELECT count("event_id") AS "_pfgnrtd_0" FROM "benchdb"."public"."events" WHERE "severity" = CAST($1 AS "text")) o
+2026-12-14 17:38:07.495 UTC [244] DETAIL:  parameters: $1 = 'error'
+2026-12-14 17:38:08.689 UTC [251] LOG:  statement: SELECT 'MARK trino q1_pg_filter end'
+2026-12-14 17:38:08.733 UTC [252] LOG:  statement: SET application_name = 'PostgreSQL JDBC Driver'
+2026-12-14 17:38:08.734 UTC [252] LOG:  execute <unnamed>: select current_catalog
+2026-12-14 17:38:08.742 UTC [252] LOG:  execute <unnamed>: SELECT current_database() AS "TABLE_CAT", n.nspname AS "TABLE_SCHEM", c.relname AS "TABLE_NAME",  CASE n.nspname ~ '^pg_' OR n.nspname = 'information_schema'  WHEN true THEN CASE  WHEN n.nspname = 'pg_catalog' OR n.nspname = 'information_schema' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TABLE'   WHEN 'v' THEN 'SYSTEM VIEW'   WHEN 'i' THEN 'SYSTEM INDEX'   ELSE NULL   END  WHEN n.nspname = 'pg_toast' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TOAST TABLE'   WHEN 'i' THEN 'SYSTEM TOAST INDEX'   ELSE NULL   END  ELSE CASE c.relkind   WHEN 'r' THEN 'TEMPORARY TABLE'   WHEN 'p' THEN 'TEMPORARY TABLE'   WHEN 'i' THEN 'TEMPORARY INDEX'   WHEN 'S' THEN 'TEMPORARY SEQUENCE'   WHEN 'v' THEN 'TEMPORARY VIEW'   ELSE NULL   END  END  WHEN false THEN CASE c.relkind  WHEN 'r' THEN 'TABLE'  WHEN 'p' THEN 'PARTITIONED TABLE'  WHEN 'i' THEN 'INDEX'  WHEN 'P' then 'PARTITIONED INDEX'  WHEN 'S' THEN 'SEQUENCE'  WHEN 'v' THEN 'VIEW'  WHEN 'c' THEN 'TYPE'  WHEN 'f' THEN 'FOREIGN TABLE'  WHEN 'm' THEN 'MATERIALIZED VIEW'  ELSE NULL  END  ELSE NULL  END  AS "TABLE_TYPE", d.description AS "REMARKS",  '' as "TYPE_CAT", '' as "TYPE_SCHEM", '' as "TYPE_NAME", '' AS "SELF_REFERENCING_COL_NAME", '' AS "REF_GENERATION"  FROM pg_catalog.pg_namespace n, pg_catalog.pg_class c  LEFT JOIN pg_catalog.pg_description d ON (c.oid = d.objoid AND d.objsubid = 0  and d.classoid = 'pg_class'::regclass)  WHERE c.relnamespace = n.oid  AND n.nspname LIKE $1 AND c.relname LIKE $2 AND (false  OR ( c.relkind = 'r' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'p' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'v' AND n.nspname <> 'pg_catalog' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'm' )  OR ( c.relkind = 'f' ) )  ORDER BY "TABLE_TYPE","TABLE_SCHEM","TABLE_NAME" 
+2026-12-14 17:38:08.742 UTC [252] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:08.748 UTC [252] LOG:  execute <unnamed>: SELECT * FROM (SELECT current_database() AS current_database, n.nspname,c.relname,a.attname,a.atttypid,a.attnotnull  OR (t.typtype = 'd' AND t.typnotnull) AS attnotnull,a.atttypmod,a.attlen,t.typtypmod,row_number() OVER (PARTITION BY a.attrelid ORDER BY a.attnum) AS attnum, nullif(a.attidentity, '') as attidentity,nullif(a.attgenerated, '') as attgenerated,pg_catalog.pg_get_expr(def.adbin, def.adrelid) AS adsrc,dsc.description,t.typbasetype,t.typtype  FROM pg_catalog.pg_namespace n  JOIN pg_catalog.pg_class c ON (c.relnamespace = n.oid)  JOIN pg_catalog.pg_attribute a ON (a.attrelid=c.oid)  JOIN pg_catalog.pg_type t ON (a.atttypid = t.oid)  LEFT JOIN pg_catalog.pg_attrdef def ON (a.attrelid=def.adrelid AND a.attnum = def.adnum)  LEFT JOIN pg_catalog.pg_description dsc ON (c.oid=dsc.objoid AND a.attnum = dsc.objsubid)  LEFT JOIN pg_catalog.pg_class dc ON (dc.oid=dsc.classoid AND dc.relname='pg_class')  LEFT JOIN pg_catalog.pg_namespace dn ON (dc.relnamespace=dn.oid AND dn.nspname='pg_catalog')  WHERE c.relkind in ('r','p','v','f','m') and a.attnum > 0 AND NOT a.attisdropped  AND n.nspname LIKE $1 AND c.relname LIKE $2) c WHERE true  ORDER BY nspname,c.relname,attnum 
+2026-12-14 17:38:08.748 UTC [252] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:08.830 UTC [252] LOG:  execute <unnamed>: SELECT reltuples FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = $1) AND relname = $2
+2026-12-14 17:38:08.830 UTC [252] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:08.833 UTC [252] LOG:  execute <unnamed>: SELECT true FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = $1) AND relname = $2 AND relkind = 'p'
+2026-12-14 17:38:08.833 UTC [252] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:08.839 UTC [252] LOG:  execute <unnamed>: SELECT attname, null_frac, n_distinct, avg_width FROM pg_stats WHERE schemaname = $1 AND tablename = $2
+2026-12-14 17:38:08.839 UTC [252] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:09.089 UTC [259] LOG:  statement: SELECT 'MARK trino q2_pg_group begin'
+2026-12-14 17:38:09.122 UTC [261] LOG:  statement: SET application_name = 'PostgreSQL JDBC Driver'
+2026-12-14 17:38:09.123 UTC [261] LOG:  execute <unnamed>: select current_catalog
+2026-12-14 17:38:09.129 UTC [261] LOG:  execute <unnamed>: SELECT current_database() AS "TABLE_CAT", n.nspname AS "TABLE_SCHEM", c.relname AS "TABLE_NAME",  CASE n.nspname ~ '^pg_' OR n.nspname = 'information_schema'  WHEN true THEN CASE  WHEN n.nspname = 'pg_catalog' OR n.nspname = 'information_schema' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TABLE'   WHEN 'v' THEN 'SYSTEM VIEW'   WHEN 'i' THEN 'SYSTEM INDEX'   ELSE NULL   END  WHEN n.nspname = 'pg_toast' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TOAST TABLE'   WHEN 'i' THEN 'SYSTEM TOAST INDEX'   ELSE NULL   END  ELSE CASE c.relkind   WHEN 'r' THEN 'TEMPORARY TABLE'   WHEN 'p' THEN 'TEMPORARY TABLE'   WHEN 'i' THEN 'TEMPORARY INDEX'   WHEN 'S' THEN 'TEMPORARY SEQUENCE'   WHEN 'v' THEN 'TEMPORARY VIEW'   ELSE NULL   END  END  WHEN false THEN CASE c.relkind  WHEN 'r' THEN 'TABLE'  WHEN 'p' THEN 'PARTITIONED TABLE'  WHEN 'i' THEN 'INDEX'  WHEN 'P' then 'PARTITIONED INDEX'  WHEN 'S' THEN 'SEQUENCE'  WHEN 'v' THEN 'VIEW'  WHEN 'c' THEN 'TYPE'  WHEN 'f' THEN 'FOREIGN TABLE'  WHEN 'm' THEN 'MATERIALIZED VIEW'  ELSE NULL  END  ELSE NULL  END  AS "TABLE_TYPE", d.description AS "REMARKS",  '' as "TYPE_CAT", '' as "TYPE_SCHEM", '' as "TYPE_NAME", '' AS "SELF_REFERENCING_COL_NAME", '' AS "REF_GENERATION"  FROM pg_catalog.pg_namespace n, pg_catalog.pg_class c  LEFT JOIN pg_catalog.pg_description d ON (c.oid = d.objoid AND d.objsubid = 0  and d.classoid = 'pg_class'::regclass)  WHERE c.relnamespace = n.oid  AND n.nspname LIKE $1 AND c.relname LIKE $2 AND (false  OR ( c.relkind = 'r' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'p' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'v' AND n.nspname <> 'pg_catalog' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'm' )  OR ( c.relkind = 'f' ) )  ORDER BY "TABLE_TYPE","TABLE_SCHEM","TABLE_NAME" 
+2026-12-14 17:38:09.129 UTC [261] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:09.135 UTC [261] LOG:  execute <unnamed>: SELECT * FROM (SELECT current_database() AS current_database, n.nspname,c.relname,a.attname,a.atttypid,a.attnotnull  OR (t.typtype = 'd' AND t.typnotnull) AS attnotnull,a.atttypmod,a.attlen,t.typtypmod,row_number() OVER (PARTITION BY a.attrelid ORDER BY a.attnum) AS attnum, nullif(a.attidentity, '') as attidentity,nullif(a.attgenerated, '') as attgenerated,pg_catalog.pg_get_expr(def.adbin, def.adrelid) AS adsrc,dsc.description,t.typbasetype,t.typtype  FROM pg_catalog.pg_namespace n  JOIN pg_catalog.pg_class c ON (c.relnamespace = n.oid)  JOIN pg_catalog.pg_attribute a ON (a.attrelid=c.oid)  JOIN pg_catalog.pg_type t ON (a.atttypid = t.oid)  LEFT JOIN pg_catalog.pg_attrdef def ON (a.attrelid=def.adrelid AND a.attnum = def.adnum)  LEFT JOIN pg_catalog.pg_description dsc ON (c.oid=dsc.objoid AND a.attnum = dsc.objsubid)  LEFT JOIN pg_catalog.pg_class dc ON (dc.oid=dsc.classoid AND dc.relname='pg_class')  LEFT JOIN pg_catalog.pg_namespace dn ON (dc.relnamespace=dn.oid AND dn.nspname='pg_catalog')  WHERE c.relkind in ('r','p','v','f','m') and a.attnum > 0 AND NOT a.attisdropped  AND n.nspname LIKE $1 AND c.relname LIKE $2) c WHERE true  ORDER BY nspname,c.relname,attnum 
+2026-12-14 17:38:09.135 UTC [261] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:09.624 UTC [261] LOG:  statement: BEGIN READ ONLY
+2026-12-14 17:38:09.625 UTC [261] LOG:  execute <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:09.749 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:09.915 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:09.990 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:10.034 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:10.074 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:10.118 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:10.159 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:10.190 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:10.233 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:10.271 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:10.307 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:10.344 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:10.375 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:10.411 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:10.471 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:10.507 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:10.543 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:10.577 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:10.612 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:10.642 UTC [261] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "severity" FROM "benchdb"."public"."events"
+2026-12-14 17:38:11.911 UTC [275] LOG:  statement: SELECT 'MARK trino q2_pg_group end'
+2026-12-14 17:38:11.945 UTC [276] LOG:  statement: SET application_name = 'PostgreSQL JDBC Driver'
+2026-12-14 17:38:11.946 UTC [276] LOG:  execute <unnamed>: select current_catalog
+2026-12-14 17:38:11.953 UTC [276] LOG:  execute <unnamed>: SELECT current_database() AS "TABLE_CAT", n.nspname AS "TABLE_SCHEM", c.relname AS "TABLE_NAME",  CASE n.nspname ~ '^pg_' OR n.nspname = 'information_schema'  WHEN true THEN CASE  WHEN n.nspname = 'pg_catalog' OR n.nspname = 'information_schema' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TABLE'   WHEN 'v' THEN 'SYSTEM VIEW'   WHEN 'i' THEN 'SYSTEM INDEX'   ELSE NULL   END  WHEN n.nspname = 'pg_toast' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TOAST TABLE'   WHEN 'i' THEN 'SYSTEM TOAST INDEX'   ELSE NULL   END  ELSE CASE c.relkind   WHEN 'r' THEN 'TEMPORARY TABLE'   WHEN 'p' THEN 'TEMPORARY TABLE'   WHEN 'i' THEN 'TEMPORARY INDEX'   WHEN 'S' THEN 'TEMPORARY SEQUENCE'   WHEN 'v' THEN 'TEMPORARY VIEW'   ELSE NULL   END  END  WHEN false THEN CASE c.relkind  WHEN 'r' THEN 'TABLE'  WHEN 'p' THEN 'PARTITIONED TABLE'  WHEN 'i' THEN 'INDEX'  WHEN 'P' then 'PARTITIONED INDEX'  WHEN 'S' THEN 'SEQUENCE'  WHEN 'v' THEN 'VIEW'  WHEN 'c' THEN 'TYPE'  WHEN 'f' THEN 'FOREIGN TABLE'  WHEN 'm' THEN 'MATERIALIZED VIEW'  ELSE NULL  END  ELSE NULL  END  AS "TABLE_TYPE", d.description AS "REMARKS",  '' as "TYPE_CAT", '' as "TYPE_SCHEM", '' as "TYPE_NAME", '' AS "SELF_REFERENCING_COL_NAME", '' AS "REF_GENERATION"  FROM pg_catalog.pg_namespace n, pg_catalog.pg_class c  LEFT JOIN pg_catalog.pg_description d ON (c.oid = d.objoid AND d.objsubid = 0  and d.classoid = 'pg_class'::regclass)  WHERE c.relnamespace = n.oid  AND n.nspname LIKE $1 AND c.relname LIKE $2 AND (false  OR ( c.relkind = 'r' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'p' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'v' AND n.nspname <> 'pg_catalog' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'm' )  OR ( c.relkind = 'f' ) )  ORDER BY "TABLE_TYPE","TABLE_SCHEM","TABLE_NAME" 
+2026-12-14 17:38:11.953 UTC [276] DETAIL:  parameters: $1 = 'public', $2 = 'readings'
+2026-12-14 17:38:11.959 UTC [276] LOG:  execute <unnamed>: SELECT * FROM (SELECT current_database() AS current_database, n.nspname,c.relname,a.attname,a.atttypid,a.attnotnull  OR (t.typtype = 'd' AND t.typnotnull) AS attnotnull,a.atttypmod,a.attlen,t.typtypmod,row_number() OVER (PARTITION BY a.attrelid ORDER BY a.attnum) AS attnum, nullif(a.attidentity, '') as attidentity,nullif(a.attgenerated, '') as attgenerated,pg_catalog.pg_get_expr(def.adbin, def.adrelid) AS adsrc,dsc.description,t.typbasetype,t.typtype  FROM pg_catalog.pg_namespace n  JOIN pg_catalog.pg_class c ON (c.relnamespace = n.oid)  JOIN pg_catalog.pg_attribute a ON (a.attrelid=c.oid)  JOIN pg_catalog.pg_type t ON (a.atttypid = t.oid)  LEFT JOIN pg_catalog.pg_attrdef def ON (a.attrelid=def.adrelid AND a.attnum = def.adnum)  LEFT JOIN pg_catalog.pg_description dsc ON (c.oid=dsc.objoid AND a.attnum = dsc.objsubid)  LEFT JOIN pg_catalog.pg_class dc ON (dc.oid=dsc.classoid AND dc.relname='pg_class')  LEFT JOIN pg_catalog.pg_namespace dn ON (dc.relnamespace=dn.oid AND dn.nspname='pg_catalog')  WHERE c.relkind in ('r','p','v','f','m') and a.attnum > 0 AND NOT a.attisdropped  AND n.nspname LIKE $1 AND c.relname LIKE $2) c WHERE true  ORDER BY nspname,c.relname,attnum 
+2026-12-14 17:38:11.959 UTC [276] DETAIL:  parameters: $1 = 'public', $2 = 'readings'
+2026-12-14 17:38:11.999 UTC [276] LOG:  execute <unnamed>: SELECT reltuples FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = $1) AND relname = $2
+2026-12-14 17:38:11.999 UTC [276] DETAIL:  parameters: $1 = 'public', $2 = 'readings'
+2026-12-14 17:38:12.001 UTC [276] LOG:  execute <unnamed>: SELECT true FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = $1) AND relname = $2 AND relkind = 'p'
+2026-12-14 17:38:12.001 UTC [276] DETAIL:  parameters: $1 = 'public', $2 = 'readings'
+2026-12-14 17:38:12.005 UTC [276] LOG:  execute <unnamed>: SELECT attname, null_frac, n_distinct, avg_width FROM pg_stats WHERE schemaname = $1 AND tablename = $2
+2026-12-14 17:38:12.005 UTC [276] DETAIL:  parameters: $1 = 'public', $2 = 'readings'
+2026-12-14 17:38:12.197 UTC [283] LOG:  statement: SELECT 'MARK trino q3_src2_group begin'
+2026-12-14 17:38:12.224 UTC [284] LOG:  statement: SET application_name = 'PostgreSQL JDBC Driver'
+2026-12-14 17:38:12.225 UTC [284] LOG:  execute <unnamed>: select current_catalog
+2026-12-14 17:38:12.232 UTC [284] LOG:  execute <unnamed>: SELECT current_database() AS "TABLE_CAT", n.nspname AS "TABLE_SCHEM", c.relname AS "TABLE_NAME",  CASE n.nspname ~ '^pg_' OR n.nspname = 'information_schema'  WHEN true THEN CASE  WHEN n.nspname = 'pg_catalog' OR n.nspname = 'information_schema' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TABLE'   WHEN 'v' THEN 'SYSTEM VIEW'   WHEN 'i' THEN 'SYSTEM INDEX'   ELSE NULL   END  WHEN n.nspname = 'pg_toast' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TOAST TABLE'   WHEN 'i' THEN 'SYSTEM TOAST INDEX'   ELSE NULL   END  ELSE CASE c.relkind   WHEN 'r' THEN 'TEMPORARY TABLE'   WHEN 'p' THEN 'TEMPORARY TABLE'   WHEN 'i' THEN 'TEMPORARY INDEX'   WHEN 'S' THEN 'TEMPORARY SEQUENCE'   WHEN 'v' THEN 'TEMPORARY VIEW'   ELSE NULL   END  END  WHEN false THEN CASE c.relkind  WHEN 'r' THEN 'TABLE'  WHEN 'p' THEN 'PARTITIONED TABLE'  WHEN 'i' THEN 'INDEX'  WHEN 'P' then 'PARTITIONED INDEX'  WHEN 'S' THEN 'SEQUENCE'  WHEN 'v' THEN 'VIEW'  WHEN 'c' THEN 'TYPE'  WHEN 'f' THEN 'FOREIGN TABLE'  WHEN 'm' THEN 'MATERIALIZED VIEW'  ELSE NULL  END  ELSE NULL  END  AS "TABLE_TYPE", d.description AS "REMARKS",  '' as "TYPE_CAT", '' as "TYPE_SCHEM", '' as "TYPE_NAME", '' AS "SELF_REFERENCING_COL_NAME", '' AS "REF_GENERATION"  FROM pg_catalog.pg_namespace n, pg_catalog.pg_class c  LEFT JOIN pg_catalog.pg_description d ON (c.oid = d.objoid AND d.objsubid = 0  and d.classoid = 'pg_class'::regclass)  WHERE c.relnamespace = n.oid  AND n.nspname LIKE $1 AND c.relname LIKE $2 AND (false  OR ( c.relkind = 'r' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'p' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'v' AND n.nspname <> 'pg_catalog' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'm' )  OR ( c.relkind = 'f' ) )  ORDER BY "TABLE_TYPE","TABLE_SCHEM","TABLE_NAME" 
+2026-12-14 17:38:12.232 UTC [284] DETAIL:  parameters: $1 = 'public', $2 = 'readings'
+2026-12-14 17:38:12.239 UTC [284] LOG:  execute <unnamed>: SELECT * FROM (SELECT current_database() AS current_database, n.nspname,c.relname,a.attname,a.atttypid,a.attnotnull  OR (t.typtype = 'd' AND t.typnotnull) AS attnotnull,a.atttypmod,a.attlen,t.typtypmod,row_number() OVER (PARTITION BY a.attrelid ORDER BY a.attnum) AS attnum, nullif(a.attidentity, '') as attidentity,nullif(a.attgenerated, '') as attgenerated,pg_catalog.pg_get_expr(def.adbin, def.adrelid) AS adsrc,dsc.description,t.typbasetype,t.typtype  FROM pg_catalog.pg_namespace n  JOIN pg_catalog.pg_class c ON (c.relnamespace = n.oid)  JOIN pg_catalog.pg_attribute a ON (a.attrelid=c.oid)  JOIN pg_catalog.pg_type t ON (a.atttypid = t.oid)  LEFT JOIN pg_catalog.pg_attrdef def ON (a.attrelid=def.adrelid AND a.attnum = def.adnum)  LEFT JOIN pg_catalog.pg_description dsc ON (c.oid=dsc.objoid AND a.attnum = dsc.objsubid)  LEFT JOIN pg_catalog.pg_class dc ON (dc.oid=dsc.classoid AND dc.relname='pg_class')  LEFT JOIN pg_catalog.pg_namespace dn ON (dc.relnamespace=dn.oid AND dn.nspname='pg_catalog')  WHERE c.relkind in ('r','p','v','f','m') and a.attnum > 0 AND NOT a.attisdropped  AND n.nspname LIKE $1 AND c.relname LIKE $2) c WHERE true  ORDER BY nspname,c.relname,attnum 
+2026-12-14 17:38:12.239 UTC [284] DETAIL:  parameters: $1 = 'public', $2 = 'readings'
+2026-12-14 17:38:12.434 UTC [284] LOG:  statement: BEGIN READ ONLY
+2026-12-14 17:38:12.434 UTC [284] LOG:  execute <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:12.558 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:12.662 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:12.731 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:12.775 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:12.831 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:12.901 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:12.962 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.025 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.081 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.138 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.202 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.237 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.287 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.340 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.390 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.428 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.476 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.531 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.569 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.602 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.637 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.673 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.708 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.744 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.780 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.816 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.852 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.888 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.924 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:13.975 UTC [284] LOG:  execute fetch from <unnamed>/C_1: SELECT "device_id", "metric", "value" FROM "filesdb"."public"."readings"
+2026-12-14 17:38:15.201 UTC [298] LOG:  statement: SELECT 'MARK trino q3_src2_group end'
+2026-12-14 17:38:15.237 UTC [299] LOG:  statement: SET application_name = 'PostgreSQL JDBC Driver'
+2026-12-14 17:38:15.238 UTC [299] LOG:  execute <unnamed>: select current_catalog
+2026-12-14 17:38:15.245 UTC [299] LOG:  execute <unnamed>: SELECT current_database() AS "TABLE_CAT", n.nspname AS "TABLE_SCHEM", c.relname AS "TABLE_NAME",  CASE n.nspname ~ '^pg_' OR n.nspname = 'information_schema'  WHEN true THEN CASE  WHEN n.nspname = 'pg_catalog' OR n.nspname = 'information_schema' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TABLE'   WHEN 'v' THEN 'SYSTEM VIEW'   WHEN 'i' THEN 'SYSTEM INDEX'   ELSE NULL   END  WHEN n.nspname = 'pg_toast' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TOAST TABLE'   WHEN 'i' THEN 'SYSTEM TOAST INDEX'   ELSE NULL   END  ELSE CASE c.relkind   WHEN 'r' THEN 'TEMPORARY TABLE'   WHEN 'p' THEN 'TEMPORARY TABLE'   WHEN 'i' THEN 'TEMPORARY INDEX'   WHEN 'S' THEN 'TEMPORARY SEQUENCE'   WHEN 'v' THEN 'TEMPORARY VIEW'   ELSE NULL   END  END  WHEN false THEN CASE c.relkind  WHEN 'r' THEN 'TABLE'  WHEN 'p' THEN 'PARTITIONED TABLE'  WHEN 'i' THEN 'INDEX'  WHEN 'P' then 'PARTITIONED INDEX'  WHEN 'S' THEN 'SEQUENCE'  WHEN 'v' THEN 'VIEW'  WHEN 'c' THEN 'TYPE'  WHEN 'f' THEN 'FOREIGN TABLE'  WHEN 'm' THEN 'MATERIALIZED VIEW'  ELSE NULL  END  ELSE NULL  END  AS "TABLE_TYPE", d.description AS "REMARKS",  '' as "TYPE_CAT", '' as "TYPE_SCHEM", '' as "TYPE_NAME", '' AS "SELF_REFERENCING_COL_NAME", '' AS "REF_GENERATION"  FROM pg_catalog.pg_namespace n, pg_catalog.pg_class c  LEFT JOIN pg_catalog.pg_description d ON (c.oid = d.objoid AND d.objsubid = 0  and d.classoid = 'pg_class'::regclass)  WHERE c.relnamespace = n.oid  AND n.nspname LIKE $1 AND c.relname LIKE $2 AND (false  OR ( c.relkind = 'r' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'p' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'v' AND n.nspname <> 'pg_catalog' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'm' )  OR ( c.relkind = 'f' ) )  ORDER BY "TABLE_TYPE","TABLE_SCHEM","TABLE_NAME" 
+2026-12-14 17:38:15.245 UTC [299] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:15.251 UTC [299] LOG:  execute <unnamed>: SELECT * FROM (SELECT current_database() AS current_database, n.nspname,c.relname,a.attname,a.atttypid,a.attnotnull  OR (t.typtype = 'd' AND t.typnotnull) AS attnotnull,a.atttypmod,a.attlen,t.typtypmod,row_number() OVER (PARTITION BY a.attrelid ORDER BY a.attnum) AS attnum, nullif(a.attidentity, '') as attidentity,nullif(a.attgenerated, '') as attgenerated,pg_catalog.pg_get_expr(def.adbin, def.adrelid) AS adsrc,dsc.description,t.typbasetype,t.typtype  FROM pg_catalog.pg_namespace n  JOIN pg_catalog.pg_class c ON (c.relnamespace = n.oid)  JOIN pg_catalog.pg_attribute a ON (a.attrelid=c.oid)  JOIN pg_catalog.pg_type t ON (a.atttypid = t.oid)  LEFT JOIN pg_catalog.pg_attrdef def ON (a.attrelid=def.adrelid AND a.attnum = def.adnum)  LEFT JOIN pg_catalog.pg_description dsc ON (c.oid=dsc.objoid AND a.attnum = dsc.objsubid)  LEFT JOIN pg_catalog.pg_class dc ON (dc.oid=dsc.classoid AND dc.relname='pg_class')  LEFT JOIN pg_catalog.pg_namespace dn ON (dc.relnamespace=dn.oid AND dn.nspname='pg_catalog')  WHERE c.relkind in ('r','p','v','f','m') and a.attnum > 0 AND NOT a.attisdropped  AND n.nspname LIKE $1 AND c.relname LIKE $2) c WHERE true  ORDER BY nspname,c.relname,attnum 
+2026-12-14 17:38:15.251 UTC [299] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:15.261 UTC [300] LOG:  statement: SET application_name = 'PostgreSQL JDBC Driver'
+2026-12-14 17:38:15.262 UTC [300] LOG:  execute <unnamed>: select current_catalog
+2026-12-14 17:38:15.269 UTC [300] LOG:  execute <unnamed>: SELECT current_database() AS "TABLE_CAT", n.nspname AS "TABLE_SCHEM", c.relname AS "TABLE_NAME",  CASE n.nspname ~ '^pg_' OR n.nspname = 'information_schema'  WHEN true THEN CASE  WHEN n.nspname = 'pg_catalog' OR n.nspname = 'information_schema' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TABLE'   WHEN 'v' THEN 'SYSTEM VIEW'   WHEN 'i' THEN 'SYSTEM INDEX'   ELSE NULL   END  WHEN n.nspname = 'pg_toast' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TOAST TABLE'   WHEN 'i' THEN 'SYSTEM TOAST INDEX'   ELSE NULL   END  ELSE CASE c.relkind   WHEN 'r' THEN 'TEMPORARY TABLE'   WHEN 'p' THEN 'TEMPORARY TABLE'   WHEN 'i' THEN 'TEMPORARY INDEX'   WHEN 'S' THEN 'TEMPORARY SEQUENCE'   WHEN 'v' THEN 'TEMPORARY VIEW'   ELSE NULL   END  END  WHEN false THEN CASE c.relkind  WHEN 'r' THEN 'TABLE'  WHEN 'p' THEN 'PARTITIONED TABLE'  WHEN 'i' THEN 'INDEX'  WHEN 'P' then 'PARTITIONED INDEX'  WHEN 'S' THEN 'SEQUENCE'  WHEN 'v' THEN 'VIEW'  WHEN 'c' THEN 'TYPE'  WHEN 'f' THEN 'FOREIGN TABLE'  WHEN 'm' THEN 'MATERIALIZED VIEW'  ELSE NULL  END  ELSE NULL  END  AS "TABLE_TYPE", d.description AS "REMARKS",  '' as "TYPE_CAT", '' as "TYPE_SCHEM", '' as "TYPE_NAME", '' AS "SELF_REFERENCING_COL_NAME", '' AS "REF_GENERATION"  FROM pg_catalog.pg_namespace n, pg_catalog.pg_class c  LEFT JOIN pg_catalog.pg_description d ON (c.oid = d.objoid AND d.objsubid = 0  and d.classoid = 'pg_class'::regclass)  WHERE c.relnamespace = n.oid  AND n.nspname LIKE $1 AND c.relname LIKE $2 AND (false  OR ( c.relkind = 'r' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'p' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'v' AND n.nspname <> 'pg_catalog' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'm' )  OR ( c.relkind = 'f' ) )  ORDER BY "TABLE_TYPE","TABLE_SCHEM","TABLE_NAME" 
+2026-12-14 17:38:15.269 UTC [300] DETAIL:  parameters: $1 = 'public', $2 = 'devices'
+2026-12-14 17:38:15.275 UTC [300] LOG:  execute <unnamed>: SELECT * FROM (SELECT current_database() AS current_database, n.nspname,c.relname,a.attname,a.atttypid,a.attnotnull  OR (t.typtype = 'd' AND t.typnotnull) AS attnotnull,a.atttypmod,a.attlen,t.typtypmod,row_number() OVER (PARTITION BY a.attrelid ORDER BY a.attnum) AS attnum, nullif(a.attidentity, '') as attidentity,nullif(a.attgenerated, '') as attgenerated,pg_catalog.pg_get_expr(def.adbin, def.adrelid) AS adsrc,dsc.description,t.typbasetype,t.typtype  FROM pg_catalog.pg_namespace n  JOIN pg_catalog.pg_class c ON (c.relnamespace = n.oid)  JOIN pg_catalog.pg_attribute a ON (a.attrelid=c.oid)  JOIN pg_catalog.pg_type t ON (a.atttypid = t.oid)  LEFT JOIN pg_catalog.pg_attrdef def ON (a.attrelid=def.adrelid AND a.attnum = def.adnum)  LEFT JOIN pg_catalog.pg_description dsc ON (c.oid=dsc.objoid AND a.attnum = dsc.objsubid)  LEFT JOIN pg_catalog.pg_class dc ON (dc.oid=dsc.classoid AND dc.relname='pg_class')  LEFT JOIN pg_catalog.pg_namespace dn ON (dc.relnamespace=dn.oid AND dn.nspname='pg_catalog')  WHERE c.relkind in ('r','p','v','f','m') and a.attnum > 0 AND NOT a.attisdropped  AND n.nspname LIKE $1 AND c.relname LIKE $2) c WHERE true  ORDER BY nspname,c.relname,attnum 
+2026-12-14 17:38:15.275 UTC [300] DETAIL:  parameters: $1 = 'public', $2 = 'devices'
+2026-12-14 17:38:15.386 UTC [299] LOG:  execute <unnamed>: SELECT reltuples FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = $1) AND relname = $2
+2026-12-14 17:38:15.386 UTC [299] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:15.389 UTC [299] LOG:  execute <unnamed>: SELECT true FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = $1) AND relname = $2 AND relkind = 'p'
+2026-12-14 17:38:15.389 UTC [299] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:15.396 UTC [299] LOG:  execute <unnamed>: SELECT attname, null_frac, n_distinct, avg_width FROM pg_stats WHERE schemaname = $1 AND tablename = $2
+2026-12-14 17:38:15.396 UTC [299] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:15.404 UTC [300] LOG:  execute <unnamed>: SELECT reltuples FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = $1) AND relname = $2
+2026-12-14 17:38:15.404 UTC [300] DETAIL:  parameters: $1 = 'public', $2 = 'devices'
+2026-12-14 17:38:15.407 UTC [300] LOG:  execute <unnamed>: SELECT true FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = $1) AND relname = $2 AND relkind = 'p'
+2026-12-14 17:38:15.407 UTC [300] DETAIL:  parameters: $1 = 'public', $2 = 'devices'
+2026-12-14 17:38:15.412 UTC [300] LOG:  execute <unnamed>: SELECT attname, null_frac, n_distinct, avg_width FROM pg_stats WHERE schemaname = $1 AND tablename = $2
+2026-12-14 17:38:15.412 UTC [300] DETAIL:  parameters: $1 = 'public', $2 = 'devices'
+2026-12-14 17:38:15.689 UTC [307] LOG:  statement: SELECT 'MARK trino q4_fed_join begin'
+2026-12-14 17:38:15.719 UTC [308] LOG:  statement: SET application_name = 'PostgreSQL JDBC Driver'
+2026-12-14 17:38:15.720 UTC [308] LOG:  execute <unnamed>: select current_catalog
+2026-12-14 17:38:15.726 UTC [308] LOG:  execute <unnamed>: SELECT current_database() AS "TABLE_CAT", n.nspname AS "TABLE_SCHEM", c.relname AS "TABLE_NAME",  CASE n.nspname ~ '^pg_' OR n.nspname = 'information_schema'  WHEN true THEN CASE  WHEN n.nspname = 'pg_catalog' OR n.nspname = 'information_schema' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TABLE'   WHEN 'v' THEN 'SYSTEM VIEW'   WHEN 'i' THEN 'SYSTEM INDEX'   ELSE NULL   END  WHEN n.nspname = 'pg_toast' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TOAST TABLE'   WHEN 'i' THEN 'SYSTEM TOAST INDEX'   ELSE NULL   END  ELSE CASE c.relkind   WHEN 'r' THEN 'TEMPORARY TABLE'   WHEN 'p' THEN 'TEMPORARY TABLE'   WHEN 'i' THEN 'TEMPORARY INDEX'   WHEN 'S' THEN 'TEMPORARY SEQUENCE'   WHEN 'v' THEN 'TEMPORARY VIEW'   ELSE NULL   END  END  WHEN false THEN CASE c.relkind  WHEN 'r' THEN 'TABLE'  WHEN 'p' THEN 'PARTITIONED TABLE'  WHEN 'i' THEN 'INDEX'  WHEN 'P' then 'PARTITIONED INDEX'  WHEN 'S' THEN 'SEQUENCE'  WHEN 'v' THEN 'VIEW'  WHEN 'c' THEN 'TYPE'  WHEN 'f' THEN 'FOREIGN TABLE'  WHEN 'm' THEN 'MATERIALIZED VIEW'  ELSE NULL  END  ELSE NULL  END  AS "TABLE_TYPE", d.description AS "REMARKS",  '' as "TYPE_CAT", '' as "TYPE_SCHEM", '' as "TYPE_NAME", '' AS "SELF_REFERENCING_COL_NAME", '' AS "REF_GENERATION"  FROM pg_catalog.pg_namespace n, pg_catalog.pg_class c  LEFT JOIN pg_catalog.pg_description d ON (c.oid = d.objoid AND d.objsubid = 0  and d.classoid = 'pg_class'::regclass)  WHERE c.relnamespace = n.oid  AND n.nspname LIKE $1 AND c.relname LIKE $2 AND (false  OR ( c.relkind = 'r' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'p' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'v' AND n.nspname <> 'pg_catalog' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'm' )  OR ( c.relkind = 'f' ) )  ORDER BY "TABLE_TYPE","TABLE_SCHEM","TABLE_NAME" 
+2026-12-14 17:38:15.726 UTC [308] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:15.732 UTC [308] LOG:  execute <unnamed>: SELECT * FROM (SELECT current_database() AS current_database, n.nspname,c.relname,a.attname,a.atttypid,a.attnotnull  OR (t.typtype = 'd' AND t.typnotnull) AS attnotnull,a.atttypmod,a.attlen,t.typtypmod,row_number() OVER (PARTITION BY a.attrelid ORDER BY a.attnum) AS attnum, nullif(a.attidentity, '') as attidentity,nullif(a.attgenerated, '') as attgenerated,pg_catalog.pg_get_expr(def.adbin, def.adrelid) AS adsrc,dsc.description,t.typbasetype,t.typtype  FROM pg_catalog.pg_namespace n  JOIN pg_catalog.pg_class c ON (c.relnamespace = n.oid)  JOIN pg_catalog.pg_attribute a ON (a.attrelid=c.oid)  JOIN pg_catalog.pg_type t ON (a.atttypid = t.oid)  LEFT JOIN pg_catalog.pg_attrdef def ON (a.attrelid=def.adrelid AND a.attnum = def.adnum)  LEFT JOIN pg_catalog.pg_description dsc ON (c.oid=dsc.objoid AND a.attnum = dsc.objsubid)  LEFT JOIN pg_catalog.pg_class dc ON (dc.oid=dsc.classoid AND dc.relname='pg_class')  LEFT JOIN pg_catalog.pg_namespace dn ON (dc.relnamespace=dn.oid AND dn.nspname='pg_catalog')  WHERE c.relkind in ('r','p','v','f','m') and a.attnum > 0 AND NOT a.attisdropped  AND n.nspname LIKE $1 AND c.relname LIKE $2) c WHERE true  ORDER BY nspname,c.relname,attnum 
+2026-12-14 17:38:15.732 UTC [308] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:15.743 UTC [309] LOG:  statement: SET application_name = 'PostgreSQL JDBC Driver'
+2026-12-14 17:38:15.744 UTC [309] LOG:  execute <unnamed>: select current_catalog
+2026-12-14 17:38:15.751 UTC [309] LOG:  execute <unnamed>: SELECT current_database() AS "TABLE_CAT", n.nspname AS "TABLE_SCHEM", c.relname AS "TABLE_NAME",  CASE n.nspname ~ '^pg_' OR n.nspname = 'information_schema'  WHEN true THEN CASE  WHEN n.nspname = 'pg_catalog' OR n.nspname = 'information_schema' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TABLE'   WHEN 'v' THEN 'SYSTEM VIEW'   WHEN 'i' THEN 'SYSTEM INDEX'   ELSE NULL   END  WHEN n.nspname = 'pg_toast' THEN CASE c.relkind   WHEN 'r' THEN 'SYSTEM TOAST TABLE'   WHEN 'i' THEN 'SYSTEM TOAST INDEX'   ELSE NULL   END  ELSE CASE c.relkind   WHEN 'r' THEN 'TEMPORARY TABLE'   WHEN 'p' THEN 'TEMPORARY TABLE'   WHEN 'i' THEN 'TEMPORARY INDEX'   WHEN 'S' THEN 'TEMPORARY SEQUENCE'   WHEN 'v' THEN 'TEMPORARY VIEW'   ELSE NULL   END  END  WHEN false THEN CASE c.relkind  WHEN 'r' THEN 'TABLE'  WHEN 'p' THEN 'PARTITIONED TABLE'  WHEN 'i' THEN 'INDEX'  WHEN 'P' then 'PARTITIONED INDEX'  WHEN 'S' THEN 'SEQUENCE'  WHEN 'v' THEN 'VIEW'  WHEN 'c' THEN 'TYPE'  WHEN 'f' THEN 'FOREIGN TABLE'  WHEN 'm' THEN 'MATERIALIZED VIEW'  ELSE NULL  END  ELSE NULL  END  AS "TABLE_TYPE", d.description AS "REMARKS",  '' as "TYPE_CAT", '' as "TYPE_SCHEM", '' as "TYPE_NAME", '' AS "SELF_REFERENCING_COL_NAME", '' AS "REF_GENERATION"  FROM pg_catalog.pg_namespace n, pg_catalog.pg_class c  LEFT JOIN pg_catalog.pg_description d ON (c.oid = d.objoid AND d.objsubid = 0  and d.classoid = 'pg_class'::regclass)  WHERE c.relnamespace = n.oid  AND n.nspname LIKE $1 AND c.relname LIKE $2 AND (false  OR ( c.relkind = 'r' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'p' AND n.nspname !~ '^pg_' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'v' AND n.nspname <> 'pg_catalog' AND n.nspname <> 'information_schema' )  OR ( c.relkind = 'm' )  OR ( c.relkind = 'f' ) )  ORDER BY "TABLE_TYPE","TABLE_SCHEM","TABLE_NAME" 
+2026-12-14 17:38:15.751 UTC [309] DETAIL:  parameters: $1 = 'public', $2 = 'devices'
+2026-12-14 17:38:15.757 UTC [309] LOG:  execute <unnamed>: SELECT * FROM (SELECT current_database() AS current_database, n.nspname,c.relname,a.attname,a.atttypid,a.attnotnull  OR (t.typtype = 'd' AND t.typnotnull) AS attnotnull,a.atttypmod,a.attlen,t.typtypmod,row_number() OVER (PARTITION BY a.attrelid ORDER BY a.attnum) AS attnum, nullif(a.attidentity, '') as attidentity,nullif(a.attgenerated, '') as attgenerated,pg_catalog.pg_get_expr(def.adbin, def.adrelid) AS adsrc,dsc.description,t.typbasetype,t.typtype  FROM pg_catalog.pg_namespace n  JOIN pg_catalog.pg_class c ON (c.relnamespace = n.oid)  JOIN pg_catalog.pg_attribute a ON (a.attrelid=c.oid)  JOIN pg_catalog.pg_type t ON (a.atttypid = t.oid)  LEFT JOIN pg_catalog.pg_attrdef def ON (a.attrelid=def.adrelid AND a.attnum = def.adnum)  LEFT JOIN pg_catalog.pg_description dsc ON (c.oid=dsc.objoid AND a.attnum = dsc.objsubid)  LEFT JOIN pg_catalog.pg_class dc ON (dc.oid=dsc.classoid AND dc.relname='pg_class')  LEFT JOIN pg_catalog.pg_namespace dn ON (dc.relnamespace=dn.oid AND dn.nspname='pg_catalog')  WHERE c.relkind in ('r','p','v','f','m') and a.attnum > 0 AND NOT a.attisdropped  AND n.nspname LIKE $1 AND c.relname LIKE $2) c WHERE true  ORDER BY nspname,c.relname,attnum 
+2026-12-14 17:38:15.757 UTC [309] DETAIL:  parameters: $1 = 'public', $2 = 'devices'
+2026-12-14 17:38:15.816 UTC [308] LOG:  execute <unnamed>: SELECT reltuples FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = $1) AND relname = $2
+2026-12-14 17:38:15.816 UTC [308] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:15.818 UTC [308] LOG:  execute <unnamed>: SELECT true FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = $1) AND relname = $2 AND relkind = 'p'
+2026-12-14 17:38:15.818 UTC [308] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:15.822 UTC [308] LOG:  execute <unnamed>: SELECT attname, null_frac, n_distinct, avg_width FROM pg_stats WHERE schemaname = $1 AND tablename = $2
+2026-12-14 17:38:15.822 UTC [308] DETAIL:  parameters: $1 = 'public', $2 = 'events'
+2026-12-14 17:38:15.826 UTC [309] LOG:  execute <unnamed>: SELECT reltuples FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = $1) AND relname = $2
+2026-12-14 17:38:15.826 UTC [309] DETAIL:  parameters: $1 = 'public', $2 = 'devices'
+2026-12-14 17:38:15.828 UTC [309] LOG:  execute <unnamed>: SELECT true FROM pg_class WHERE relnamespace = (SELECT oid FROM pg_namespace WHERE nspname = $1) AND relname = $2 AND relkind = 'p'
+2026-12-14 17:38:15.828 UTC [309] DETAIL:  parameters: $1 = 'public', $2 = 'devices'
+2026-12-14 17:38:15.835 UTC [309] LOG:  execute <unnamed>: SELECT attname, null_frac, n_distinct, avg_width FROM pg_stats WHERE schemaname = $1 AND tablename = $2
+2026-12-14 17:38:15.835 UTC [309] DETAIL:  parameters: $1 = 'public', $2 = 'devices'
+2026-12-14 17:38:15.996 UTC [309] LOG:  statement: BEGIN READ ONLY
+2026-12-14 17:38:15.997 UTC [309] LOG:  execute <unnamed>/C_1: SELECT "device_id", "region" FROM "filesdb"."public"."devices"
+2026-12-14 17:38:16.512 UTC [308] LOG:  statement: BEGIN READ ONLY
+2026-12-14 17:38:16.513 UTC [308] LOG:  execute <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:16.513 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:16.551 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:16.551 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:16.631 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:16.631 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:16.663 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:16.663 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:16.690 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:16.690 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:16.728 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:16.728 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:16.765 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:16.765 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:16.795 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:16.795 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:16.821 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:16.821 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:16.859 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:16.859 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:16.888 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:16.888 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:16.918 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:16.918 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:16.944 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:16.944 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:16.979 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:16.979 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:17.007 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:17.007 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:17.033 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:17.033 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:17.066 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:17.066 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:17.095 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:17.095 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:17.124 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:17.124 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:17.150 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:17.150 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:17.184 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:17.184 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:17.213 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:17.213 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:17.241 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:17.241 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:17.266 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:17.266 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:17.300 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:17.300 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:17.332 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:17.332 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:17.364 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:17.364 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:17.390 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:17.390 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:17.423 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:17.423 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:17.456 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:17.456 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:17.482 UTC [308] LOG:  execute fetch from <unnamed>/C_1: SELECT "event_id", "device_id", "severity" FROM "benchdb"."public"."events" WHERE ("device_id" >= $1 AND "device_id" <= $2)
+2026-12-14 17:38:17.482 UTC [308] DETAIL:  parameters: $1 = '1', $2 = '10000'
+2026-12-14 17:38:18.717 UTC [316] LOG:  statement: SELECT 'MARK trino q4_fed_join end'

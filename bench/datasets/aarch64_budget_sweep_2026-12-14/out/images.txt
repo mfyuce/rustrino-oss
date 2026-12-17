@@ -1,0 +1,2 @@
+rustrino-arm-bench:0cde0d0 arm64 202767367
+trinodb/trino:479 arm64 1356763444

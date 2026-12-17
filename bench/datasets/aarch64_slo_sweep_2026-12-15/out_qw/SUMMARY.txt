@@ -1,0 +1,10 @@
+engine      budget      start_s          idleRSS  | c1 / c8 / c16: pass(reps) worst-p99-s errs completed
+rustrinoqw  0.25:128m   1,1,2            36,36,37 | PASS(3/3) 0.1s e0 n1272 | PASS(3/3) 0.6s e0 n1953 | PASS(3/3) 1.1s e0 n1445
+rustrinoqw  0.5:256m    1,1,1            36,36,36 | PASS(3/3) 0.1s e0 n1741 | PASS(3/3) 0.3s e0 n4186 | PASS(3/3) 0.5s e0 n3166
+rustrinoqw  1:512m      1,1,1            36,36,36 | PASS(3/3) 0.1s e0 n1720 | PASS(3/3) 0.1s e0 n8865 | PASS(3/3) 0.2s e0 n6732
+rustrinoqw  2:2g        1,1,1            35,36,36 | PASS(3/3) 0.1s e0 n1692 | PASS(3/3) 0.1s e0 n14714 | PASS(3/3) 0.1s e0 n12195
+
+Smallest budget meeting the SLO (all reps):
+  rustrinoqw  c1   0.25:128m
+  rustrinoqw  c8   0.25:128m
+  rustrinoqw  c16  0.25:128m

@@ -1,0 +1,18 @@
+# Grafana auto-provisioning: Rustrino pgwire as a standard PostgreSQL data source.
+# The `rustrino` service DNS name resolves inside the compose network.
+apiVersion: 1
+datasources:
+  - name: Rustrino
+    uid: rustrino
+    type: postgres
+    access: proxy
+    url: rustrino:5433
+    database: rustrino
+    user: rustrino
+    secureJsonData:
+      password: "ignored"
+    jsonData:
+      sslmode: disable
+      postgresVersion: 1500
+    isDefault: true
+    editable: true

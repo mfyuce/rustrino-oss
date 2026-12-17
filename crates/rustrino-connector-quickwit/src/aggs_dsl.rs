@@ -426,7 +426,7 @@ fn compile_dsl_to_json(dsl: &str) -> Result<String> {
     let metrics_index: HashMap<&str, &Metric> =
         metrics.iter().map(|(id, m)| (id.as_str(), m)).collect();
 
-    for (_lvl, mid) in order_needs.iter() {
+    for mid in order_needs.values() {
         if !metrics_index.contains_key(mid.as_str()) {
             return Err(anyhow!(
                 "terms(order=id:{mid}) but metric id '{mid}' is not defined in DSL"

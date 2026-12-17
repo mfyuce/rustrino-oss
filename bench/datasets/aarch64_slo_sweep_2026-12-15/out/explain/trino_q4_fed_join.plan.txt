@@ -1,0 +1,74 @@
+Trino version: 479
+Fragment 0 [SINGLE]
+    Output layout: [region, count]
+    Output partitioning: SINGLE []
+    Output[columnNames = [region, n]]
+    │   Layout: [region:varchar, count:bigint]
+    │   Estimates: {rows: 5 (100B), cpu: 0, memory: 0B, network: 0B}
+    │   n := count
+    └─ RemoteMerge[sourceFragmentIds = [1]]
+           Layout: [region:varchar, count:bigint]
+
+Fragment 1 [ROUND_ROBIN]
+    Output layout: [region, count]
+    Output partitioning: SINGLE []
+    LocalMerge[orderBy = [count DESC NULLS LAST]]
+    │   Layout: [region:varchar, count:bigint]
+    │   Estimates: {rows: 5 (100B), cpu: 0, memory: 0B, network: 0B}
+    └─ PartialSort[orderBy = [count DESC NULLS LAST]]
+       │   Layout: [region:varchar, count:bigint]
+       │   Estimates: {rows: 5 (100B), cpu: ?, memory: ?, network: ?}
+       └─ RemoteSource[sourceFragmentIds = [2]]
+              Layout: [region:varchar, count:bigint]
+
+Fragment 2 [HASH]
+    Output layout: [region, count]
+    Output partitioning: ROUND_ROBIN []
+    Aggregate[type = FINAL, keys = [region]]
+    │   Layout: [region:varchar, count:bigint]
+    │   Estimates: {rows: 5 (100B), cpu: 12.72M, memory: 100B, network: 0B}
+    │   count := count(count_1)
+    └─ LocalExchange[partitioning = HASH, arguments = [region::varchar]]
+       │   Layout: [region:varchar, count_1:bigint]
+       │   Estimates: {rows: 666667 (12.72MB), cpu: 12.72M, memory: 0B, network: 0B}
+       └─ RemoteSource[sourceFragmentIds = [3]]
+              Layout: [region:varchar, count_1:bigint]
+
+Fragment 3 [SOURCE]
+    Output layout: [region, count_1]
+    Output partitioning: HASH [region]
+    Aggregate[type = INTERMEDIATE, keys = [region]]
+    │   Layout: [region:varchar, count_1:bigint]
+    │   Estimates: {rows: 666667 (12.72MB), cpu: ?, memory: ?, network: ?}
+    │   count_1 := count(count_1)
+    └─ InnerJoin[criteria = (device_id = device_id_0), distribution = REPLICATED]
+       │   Layout: [count_1:bigint, region:varchar]
+       │   Estimates: {rows: 666667 (12.72MB), cpu: 21.77M, memory: 156.25kB, network: 0B}
+       │   Distribution: REPLICATED
+       │   dynamicFilterAssignments = {device_id_0 -> #df_534}
+       ├─ Aggregate[type = PARTIAL, keys = [device_id]]
+       │  │   Layout: [device_id:integer, count_1:bigint]
+       │  │   Estimates: {rows: 666667 (8.90MB), cpu: ?, memory: ?, network: ?}
+       │  │   count_1 := count(event_id)
+       │  └─ ScanFilterProject[table = pg:public.events benchdb.public.events columns=[event_id:bigint:int8, device_id:integer:int4, severity:varchar:text], filterPredicate = (severity <> varchar 'info'), dynamicFilters = {device_id = #df_534}]
+       │         Layout: [event_id:bigint, device_id:integer]
+       │         Estimates: {rows: 1000000 (13.35MB), cpu: 22.89M, memory: 0B, network: 0B}/{rows: 666667 (8.90MB), cpu: 22.89M, memory: 0B, network: 0B}/{rows: 666667 (8.90MB), cpu: 8.90M, memory: 0B, network: 0B}
+       │         event_id := event_id:bigint:int8
+       │         severity := severity:varchar:text
+       │         device_id := device_id:integer:int4
+       └─ LocalExchange[partitioning = SINGLE]
+          │   Layout: [device_id_0:integer, region:varchar]
+          │   Estimates: {rows: 10000 (156.25kB), cpu: 0, memory: 0B, network: 0B}
+          └─ RemoteSource[sourceFragmentIds = [4]]
+                 Layout: [device_id_0:integer, region:varchar]
+
+Fragment 4 [SOURCE]
+    Output layout: [device_id_0, region]
+    Output partitioning: BROADCAST []
+    TableScan[table = data:public.devices filesdb.public.devices columns=[device_id:integer:int4, region:varchar:text]]
+        Layout: [device_id_0:integer, region:varchar]
+        Estimates: {rows: 10000 (156.25kB), cpu: 156.25k, memory: 0B, network: 0B}
+        device_id_0 := device_id:integer:int4
+        region := region:varchar:text
+
+

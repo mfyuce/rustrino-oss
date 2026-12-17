@@ -1,0 +1,33 @@
+ready 2026-12-14T13:01:30Z
+t=0 throwaway: VmHWM: 223976 kB VmRSS: 123032 kB  | production: VmHWM: 214892 kB VmRSS: 70756 kB 
+t=60 throwaway: VmHWM: 223976 kB VmRSS: 123032 kB  | production: VmHWM: 214892 kB VmRSS: 70756 kB 
+t=120 throwaway: VmHWM: 237348 kB VmRSS: 237348 kB  | production: VmHWM: 214892 kB VmRSS: 70756 kB 
+t=180 throwaway: VmHWM: 241116 kB VmRSS: 129144 kB  | production: VmHWM: 214892 kB VmRSS: 70756 kB 
+t=240 throwaway: VmHWM: 241116 kB VmRSS: 129196 kB  | production: VmHWM: 214892 kB VmRSS: 70756 kB 
+t=300 throwaway: VmHWM: 241116 kB VmRSS: 129200 kB  | production: VmHWM: 214892 kB VmRSS: 70756 kB 
+t=360 throwaway: VmHWM: 241116 kB VmRSS: 129200 kB  | production: VmHWM: 214892 kB VmRSS: 70756 kB 
+t=420 throwaway: VmHWM: 241116 kB VmRSS: 164488 kB  | production: VmHWM: 214892 kB VmRSS: 70756 kB 
+t=480 throwaway: VmHWM: 241116 kB VmRSS: 151912 kB  | production: VmHWM: 214892 kB VmRSS: 70756 kB 
+t=540 throwaway: VmHWM: 241116 kB VmRSS: 148816 kB  | production: VmHWM: 214892 kB VmRSS: 70756 kB 
+t=600 throwaway: VmHWM: 241116 kB VmRSS: 148844 kB  | production: VmHWM: 214892 kB VmRSS: 108520 kB 
+t=660 throwaway: VmHWM: 241116 kB VmRSS: 148844 kB  | production: VmHWM: 214892 kB VmRSS: 66028 kB 
+t=720 throwaway: VmHWM: 241116 kB VmRSS: 148844 kB  | production: VmHWM: 214892 kB VmRSS: 66028 kB 
+t=780 throwaway: VmHWM: 241116 kB VmRSS: 148844 kB  | production: VmHWM: 214892 kB VmRSS: 49728 kB 
+t=840 throwaway: VmHWM: 241116 kB VmRSS: 148844 kB  | production: VmHWM: 214892 kB VmRSS: 49728 kB 
+t=900 throwaway: VmHWM: 241116 kB VmRSS: 148844 kB  | production: VmHWM: 214892 kB VmRSS: 49728 kB 
+t=960 throwaway: VmHWM: 241116 kB VmRSS: 191472 kB  | production: VmHWM: 214892 kB VmRSS: 49728 kB 
+t=1020 throwaway: VmHWM: 241116 kB VmRSS: 131600 kB  | production: VmHWM: 214892 kB VmRSS: 49728 kB 
+t=1080 throwaway: VmHWM: 241116 kB VmRSS: 127820 kB  | production: VmHWM: 214892 kB VmRSS: 49728 kB 
+t=1140 throwaway: VmHWM: 241116 kB VmRSS: 127820 kB  | production: VmHWM: 214892 kB VmRSS: 49728 kB 
+t=1200 throwaway: VmHWM: 241116 kB VmRSS: 127820 kB  | production: VmHWM: 214892 kB VmRSS: 49728 kB 
+t=1260 throwaway: VmHWM: 241116 kB VmRSS: 127820 kB  | production: VmHWM: 214892 kB VmRSS: 49728 kB 
+t=1320 throwaway: VmHWM: 241116 kB VmRSS: 127820 kB  | production: VmHWM: 214892 kB VmRSS: 49728 kB 
+t=1380 throwaway: VmHWM: 241116 kB VmRSS: 127820 kB  | production: VmHWM: 214892 kB VmRSS: 49728 kB 
+t=1440 throwaway: VmHWM: 241116 kB VmRSS: 127820 kB  | production: VmHWM: 214892 kB VmRSS: 49728 kB 
+t=1500 throwaway: VmHWM: 241116 kB VmRSS: 127820 kB  | production: VmHWM: 214892 kB VmRSS: 49728 kB 
+t=1560 throwaway: VmHWM: 241116 kB VmRSS: 127820 kB  | production: VmHWM: 214892 kB VmRSS: 69460 kB 
+t=1620 throwaway: VmHWM: 241116 kB VmRSS: 127820 kB  | production: VmHWM: 214892 kB VmRSS: 69460 kB 
+t=1680 throwaway: VmHWM: 241116 kB VmRSS: 127820 kB  | production: VmHWM: 214892 kB VmRSS: 69468 kB 
+t=1740 throwaway: VmHWM: 241116 kB VmRSS: 127820 kB  | production: VmHWM: 214892 kB VmRSS: 69468 kB 
+t=1800 throwaway: VmHWM: 241116 kB VmRSS: 127820 kB  | production: VmHWM: 214892 kB VmRSS: 66116 kB 
+DONE

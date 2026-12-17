@@ -1,0 +1,36 @@
+engine      budget      start_s          idleRSS  | c1 / c8 / c16: pass(reps) worst-p99-s errs completed
+rustrino    0.25:128m   9,7,7            30,30,30 | PASS(3/3) 7.4s e0 n13 | fail(0/3) 60.4s e5 n21 | fail(0/3) 99.3s e24 n15
+trino       0.25:128m   NOSTART oom,NOSTART oom,NOSTART oom          | - | - | -
+trinotuned  0.25:128m   NOSTART oom,NOSTART oom,NOSTART oom          | - | - | -
+rustrino    0.5:256m    5,4,5            29,29,30 | PASS(3/3) 3.6s e0 n24 | fail(0/3) 80.6s e5 n38 | fail(0/3) 83.9s e11 n25
+trino       0.5:256m    NOSTART oom,NOSTART oom,NOSTART oom          | - | - | -
+trinotuned  0.5:256m    NOSTART oom,NOSTART oom,NOSTART oom          | - | - | -
+rustrino    1:512m      3,4,4            30,30,29 | PASS(3/3) 2.5s e0 n34 | fail(0/3) 51.8s e5 n61 | fail(0/3) 69.8s e9 n49
+trino       1:512m      NOSTART oom,NOSTART oom,NOSTART oom          | - | - | -
+trinotuned  1:512m      168,177,173      360,361,363 | fail(0/3) infs e0 n3 | fail(0/3) infs e1197 n0 | -
+rustrino    2:768m      4,4,4            30,30,30 | PASS(3/3) 3.0s e0 n27 | fail(0/3) 19.9s e0 n70 | fail(0/3) 42.9s e0 n46
+trino       2:768m      113,106,108      596,593,594 | fail(0/3) 13.6s e0 n6 | fail(0/3) infs e1194 n0 | -
+trinotuned  2:768m      97,93,90         408,414,400 | fail(0/3) 13.5s e0 n6 | fail(0/3) infs e8 n4 | fail(0/3) infs e541 n0
+
+Smallest budget meeting the SLO (all reps):
+  rustrino    c1   0.25:128m
+  rustrino    c8   none
+  rustrino    c16  none
+  trino       c1   none
+  trino       c8   none
+  trino       c16  none
+  trinotuned  c1   none
+  trinotuned  c8   none
+  trinotuned  c16  none
+
+== SQLite variant (2026-12-15, Rustrino only, no DB server; first attempt lost: ro mount + container uid could not write the .db, catalogs silently unregistered)
+engine      budget      start_s          idleRSS  | c1 / c8 / c16: pass(reps) worst-p99-s errs completed
+rustrino_sqlite 0.25:128m   2,1,1            25,24,24 | fail(0/3) infs e252 n0 | - | -
+rustrino_sqlite 0.5:256m    1,1,1            23,23,23 | PASS(3/3) 4.5s e0 n20 | fail(0/3) 44.8s e0 n31 | fail(0/3) 83.9s e0 n28
+rustrino_sqlite 1:512m      1,1,1            23,23,24 | PASS(3/3) 2.2s e0 n38 | fail(0/3) 20.0s e0 n54 | fail(0/3) 44.7s e0 n48
+rustrino_sqlite 2:768m      1,2,2            24,25,22 | PASS(3/3) 2.9s e0 n29 | fail(0/3) 16.1s e0 n70 | fail(0/3) 34.2s e0 n66
+
+Smallest budget meeting the SLO (all reps):
+  rustrino_sqlite c1   0.5:256m
+  rustrino_sqlite c8   none
+  rustrino_sqlite c16  none

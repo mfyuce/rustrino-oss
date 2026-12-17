@@ -1,0 +1,15 @@
+2026-12-14T14:33:46.842Z	INFO	main	io.trino.server.PluginManager	Registering connector exasol
+2026-12-14T14:33:46.890Z	INFO	main	io.trino.server.PluginManager	-- Finished loading plugin exasol --
+2026-12-14T14:33:46.891Z	INFO	main	io.trino.server.PluginManager	-- Loading plugin exchange-filesystem --
+2026-12-14T14:33:50.200Z	WARN	Notification Thread	io.airlift.stats.JmxGcMonitor	Major GC: application 2599ms, stopped 2447ms: 163.62MB -> 160.13MB (only recovered 2.1% of heap memory)
+2026-12-14T14:33:53.188Z	WARN	Notification Thread	io.airlift.stats.JmxGcMonitor	Major GC: application 856ms, stopped 2219ms: 163.61MB -> 160.26MB (only recovered 2.0% of heap memory)
+2026-12-14T14:33:53.206Z	INFO	main	io.trino.server.PluginManager	Installing io.trino.plugin.exchange.filesystem.FileSystemExchangePlugin
+2026-12-14T14:33:53.787Z	WARN	http-client-memory-manager-39	io.trino.memory.RemoteNodeMemory	Error fetching memory info from http://<docker-bridge-ip>:8080/v1/memory returned status 503
+2026-12-14T14:33:53.848Z	INFO	main	io.trino.server.PluginManager	Registering exchange manager filesystem
+2026-12-14T14:33:53.899Z	INFO	main	io.trino.server.PluginManager	-- Finished loading plugin exchange-filesystem --
+2026-12-14T14:33:53.900Z	INFO	main	io.trino.server.PluginManager	-- Loading plugin exchange-hdfs --
+2026-12-14T14:33:57.588Z	WARN	Notification Thread	io.airlift.stats.JmxGcMonitor	Major GC: application 1679ms, stopped 2705ms: 163.83MB -> 160.70MB (only recovered 1.9% of heap memory)
+java.lang.OutOfMemoryError: Java heap space
+Dumping heap to java_pid1.hprof ...
+Heap dump file created [102328281 bytes in 9.909 secs]
+Terminating due to java.lang.OutOfMemoryError: Java heap space

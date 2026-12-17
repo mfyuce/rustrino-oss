@@ -1,0 +1,56 @@
+start 2026-11-20T05:02:44Z device=<cpe> budgets=[0.25:128m 0.5:256m 1:512m 2:768m] reps=3
+rustrino_sqlite_0.25cpu_128m_r1 ready startup_s=1.52
+rustrino_sqlite_0.25cpu_128m_r1 idle60 VmHWM: 25944 kB VmRSS: 25944 kB  max=134217728 current=7299072 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_0.25cpu_128m_r1 c1 oom=true running=false max= current= 
+rustrino_sqlite_0.25cpu_128m_r2 ready startup_s=1.32
+rustrino_sqlite_0.25cpu_128m_r2 idle60 VmHWM: 25424 kB VmRSS: 25424 kB  max=134217728 current=10080256 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_0.25cpu_128m_r2 c1 oom=true running=false max= current= 
+rustrino_sqlite_0.25cpu_128m_r3 ready startup_s=1.27
+rustrino_sqlite_0.25cpu_128m_r3 idle60 VmHWM: 24908 kB VmRSS: 24908 kB  max=134217728 current=18022400 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_0.25cpu_128m_r3 c1 oom=true running=false max= current= 
+rustrino_sqlite_0.5cpu_256m_r1 ready startup_s=1.38
+rustrino_sqlite_0.5cpu_256m_r1 idle60 VmHWM: 24248 kB VmRSS: 24244 kB  max=268435456 current=15155200 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_0.5cpu_256m_r1 c1 oom=false running=true max=268435456 current=223842304 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_0.5cpu_256m_r1 c8 oom=false running=true max=268435456 current=212836352 low=0 high=0 max=4 oom=0 oom_kill=0=
+rustrino_sqlite_0.5cpu_256m_r1 c16 oom=false running=true max=268435456 current=202747904 low=0 high=0 max=39 oom=0 oom_kill=0=
+rustrino_sqlite_0.5cpu_256m_r2 ready startup_s=1.29
+rustrino_sqlite_0.5cpu_256m_r2 idle60 VmHWM: 23952 kB VmRSS: 23952 kB  max=268435456 current=25550848 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_0.5cpu_256m_r2 c1 oom=false running=true max=268435456 current=121851904 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_0.5cpu_256m_r2 c8 oom=false running=true max=268435456 current=132485120 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_0.5cpu_256m_r2 c16 oom=false running=true max=268435456 current=131878912 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_0.5cpu_256m_r3 ready startup_s=1.25
+rustrino_sqlite_0.5cpu_256m_r3 idle60 VmHWM: 24544 kB VmRSS: 24544 kB  max=268435456 current=20062208 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_0.5cpu_256m_r3 c1 oom=false running=true max=268435456 current=127131648 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_0.5cpu_256m_r3 c8 oom=false running=true max=268435456 current=146305024 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_0.5cpu_256m_r3 c16 oom=false running=true max=268435456 current=176553984 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_1cpu_512m_r1 ready startup_s=1.39
+rustrino_sqlite_1cpu_512m_r1 idle60 VmHWM: 23880 kB VmRSS: 23880 kB  max=536870912 current=29548544 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_1cpu_512m_r1 c1 oom=false running=true max=536870912 current=132067328 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_1cpu_512m_r1 c8 oom=false running=true max=536870912 current=135061504 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_1cpu_512m_r1 c16 oom=false running=true max=536870912 current=150700032 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_1cpu_512m_r2 ready startup_s=0.72
+rustrino_sqlite_1cpu_512m_r2 idle60 VmHWM: 24548 kB VmRSS: 24548 kB  max=536870912 current=10055680 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_1cpu_512m_r2 c1 oom=false running=true max=536870912 current=116523008 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_1cpu_512m_r2 c8 oom=false running=true max=536870912 current=126410752 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_1cpu_512m_r2 c16 oom=false running=true max=536870912 current=148283392 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_1cpu_512m_r3 ready startup_s=1.32
+rustrino_sqlite_1cpu_512m_r3 idle60 VmHWM: 25364 kB VmRSS: 25364 kB  max=536870912 current=10448896 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_1cpu_512m_r3 c1 oom=false running=true max=536870912 current=115859456 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_1cpu_512m_r3 c8 oom=false running=true max=536870912 current=125186048 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_1cpu_512m_r3 c16 oom=false running=true max=536870912 current=140820480 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_2cpu_768m_r1 ready startup_s=1.26
+rustrino_sqlite_2cpu_768m_r1 idle60 VmHWM: 25312 kB VmRSS: 25244 kB  max=805306368 current=13537280 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_2cpu_768m_r1 c1 oom=false running=true max=805306368 current=126881792 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_2cpu_768m_r1 c8 oom=false running=true max=805306368 current=110264320 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_2cpu_768m_r1 c16 oom=false running=true max=805306368 current=168972288 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_2cpu_768m_r2 ready startup_s=1.95
+rustrino_sqlite_2cpu_768m_r2 idle60 VmHWM: 25864 kB VmRSS: 25864 kB  max=805306368 current=15519744 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_2cpu_768m_r2 c1 oom=false running=true max=805306368 current=126967808 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_2cpu_768m_r2 c8 oom=false running=true max=805306368 current=128929792 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_2cpu_768m_r2 c16 oom=false running=true max=805306368 current=139083776 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_2cpu_768m_r3 ready startup_s=2.35
+rustrino_sqlite_2cpu_768m_r3 idle60 VmHWM: 23392 kB VmRSS: 23392 kB  max=805306368 current=25755648 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_2cpu_768m_r3 c1 oom=false running=true max=805306368 current=124493824 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_2cpu_768m_r3 c8 oom=false running=true max=805306368 current=166670336 low=0 high=0 max=0 oom=0 oom_kill=0=
+rustrino_sqlite_2cpu_768m_r3 c16 oom=false running=true max=805306368 current=169107456 low=0 high=0 max=0 oom=0 oom_kill=0=
+SQLITEDONE 2026-11-20T06:03:06Z

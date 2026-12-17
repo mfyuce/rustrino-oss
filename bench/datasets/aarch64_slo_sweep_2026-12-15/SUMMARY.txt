@@ -1,0 +1,33 @@
+engine      budget      start_s          idleRSS  | c1 / c8 / c16: pass(reps) worst-p99-s errs completed
+rustrino    0.25:128m   1,1,1            31,31,31 | PASS(3/3) 1.6s e0 n65 | fail(0/3) 16.6s e0 n93 | fail(0/3) 41.0s e0 n75
+trino       0.25:128m   NOSTART,NOSTART,NOSTART          | - | - | -
+trinotuned  0.25:128m   173,182,192      114,119,117 | fail(0/3) infs e0 n1 | fail(0/3) infs e0 n0 | fail(0/3) infs e0 n0
+rustrino    0.5:256m    1,1,1            31,31,31 | PASS(3/3) 0.7s e0 n141 | PASS(3/3) 7.2s e0 n196 | fail(0/3) 18.0s e0 n158
+trino       0.5:256m    59,59,59         240,239,238 | fail(0/3) 21.3s e0 n5 | fail(0/3) infs e0 n0 | fail(0/3) infs e0 n0
+trinotuned  0.5:256m    44,46,42         244,244,243 | fail(0/3) 12.8s e0 n9 | fail(0/3) infs e0 n0 | fail(0/3) infs e0 n4
+rustrino    1:512m      1,1,1            31,31,31 | PASS(3/3) 0.3s e0 n241 | PASS(3/3) 3.4s e0 n414 | PASS(3/3) 8.1s e0 n318
+trino       1:512m      23,25,24         493,493,490 | PASS(3/3) 4.1s e0 n37 | fail(0/3) 49.0s e0 n27 | fail(0/3) 264.7s e0 n15
+trinotuned  1:512m      20,19,20         362,365,363 | PASS(3/3) 2.3s e0 n37 | fail(0/3) 38.1s e11 n25 | fail(0/3) infs e18 n0
+rustrino    1:1g        1,1,1            31,31,31 | PASS(3/3) 0.3s e0 n245 | PASS(3/3) 3.1s e0 n414 | PASS(3/3) 7.9s e0 n320
+trino       1:1g        23,23,23         658,656,658 | PASS(3/3) 2.1s e0 n40 | fail(0/3) 22.4s e0 n55 | fail(0/3) 50.7s e0 n53
+trinotuned  1:1g        20,19,19         454,456,452 | PASS(3/3) 2.2s e0 n38 | fail(0/3) 25.0s e0 n53 | fail(0/3) 51.6s e0 n36
+rustrino    2:2g        1,1,1            31,32,31 | PASS(3/3) 0.4s e0 n201 | PASS(3/3) 1.7s e0 n773 | PASS(3/3) 3.7s e0 n600
+trino       2:2g        12,12,12         786,787,782 | PASS(3/3) 1.4s e0 n53 | PASS(3/3) 9.4s e0 n151 | fail(0/3) 15.8s e0 n134
+trinotuned  2:2g        10,10,10         611,611,609 | PASS(3/3) 1.6s e0 n52 | PASS(3/3) 6.6s e0 n138 | fail(0/3) 25.6s e0 n117
+rustrino    4:4g        1,1,1            31,31,31 | PASS(3/3) 0.5s e0 n167 | PASS(3/3) 0.9s e0 n1478 | PASS(3/3) 1.8s e0 n1174
+trino       4:4g        10,11,11         803,891,829 | PASS(3/3) 1.4s e0 n57 | PASS(3/3) 2.8s e0 n339 | PASS(3/3) 8.8s e0 n273
+trinotuned  4:4g        10,9,9           714,711,726 | PASS(3/3) 1.6s e0 n55 | PASS(3/3) 3.3s e0 n312 | PASS(3/3) 6.7s e0 n231
+rustrino    8:8g        1,1,1            31,31,31 | PASS(3/3) 0.5s e0 n173 | PASS(3/3) 0.7s e0 n1639 | PASS(3/3) 0.9s e0 n2173
+trino       8:8g        10,10,11         712,842,845 | PASS(3/3) 1.2s e0 n57 | PASS(3/3) 1.3s e0 n613 | PASS(3/3) 2.4s e0 n565
+trinotuned  8:8g        9,9,9            777,810,807 | PASS(3/3) 1.6s e0 n55 | PASS(3/3) 2.2s e0 n515 | PASS(3/3) 3.5s e0 n470
+
+Smallest budget meeting the SLO (all reps):
+  rustrino    c1   0.25:128m
+  rustrino    c8   0.5:256m
+  rustrino    c16  1:512m
+  trino       c1   1:512m
+  trino       c8   2:2g
+  trino       c16  4:4g
+  trinotuned  c1   1:512m
+  trinotuned  c8   2:2g
+  trinotuned  c16  4:4g

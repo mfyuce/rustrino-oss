@@ -1,0 +1,305 @@
+start 2026-12-14T17:59:08Z budgets=[0.25:128m 0.5:256m 1:512m 1:1g 2:2g 4:4g 8:8g] engines=[rustrino trino trinotuned] reps=3
+rustrino_0.25cpu_128m_r1 ready startup_s=1.492758258
+rustrino_0.25cpu_128m_r1 idle60 VmHWM: 32260 kB VmRSS: 32256 kB  limit=134217728 max_usage=10616832 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.25cpu_128m_r1 c1 oom=false running=true restarts=0 limit=134217728 max_usage=17108992 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.25cpu_128m_r1 c8 oom=false running=true restarts=0 limit=134217728 max_usage=28852224 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.25cpu_128m_r1 c16 oom=false running=true restarts=0 limit=134217728 max_usage=37093376 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_0.25cpu_128m_r1 NOSTART after 231.321754858s oom=false running=false exit=3 limit= max_usage= failcnt= 
+trinotuned_0.25cpu_128m_r1 ready startup_s=173.367338157
+trinotuned_0.25cpu_128m_r1 idle60 VmHWM: 141012 kB VmRSS: 117692 kB  limit=134217728 max_usage=134221824 failcnt=156052 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.25cpu_128m_r1 c1 oom=false running=true restarts=0 limit=134217728 max_usage=134221824 failcnt=1038960 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.25cpu_128m_r1 c8 oom=false running=true restarts=0 limit=134217728 max_usage=134221824 failcnt=2342078 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.25cpu_128m_r1 c16 oom=false running=true restarts=0 limit=134217728 max_usage=134221824 failcnt=4355943 oom_kill_disable=0 oom_kill=0 
+rustrino_0.25cpu_128m_r2 ready startup_s=1.477271861
+rustrino_0.25cpu_128m_r2 idle60 VmHWM: 31848 kB VmRSS: 31844 kB  limit=134217728 max_usage=10813440 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.25cpu_128m_r2 c1 oom=false running=true restarts=0 limit=134217728 max_usage=17498112 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.25cpu_128m_r2 c8 oom=false running=true restarts=0 limit=134217728 max_usage=29237248 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.25cpu_128m_r2 c16 oom=false running=true restarts=0 limit=134217728 max_usage=34181120 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_0.25cpu_128m_r2 NOSTART after 227.224218449s oom=false running=false exit=3 limit= max_usage= failcnt= 
+trinotuned_0.25cpu_128m_r2 ready startup_s=182.465726053
+trinotuned_0.25cpu_128m_r2 idle60 VmHWM: 147036 kB VmRSS: 121876 kB  limit=134217728 max_usage=134217728 failcnt=150272 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.25cpu_128m_r2 c1 oom=false running=true restarts=0 limit=134217728 max_usage=134217728 failcnt=979165 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.25cpu_128m_r2 c8 oom=false running=true restarts=0 limit=134217728 max_usage=134221824 failcnt=3012893 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.25cpu_128m_r2 c16 oom=false running=true restarts=0 limit=134217728 max_usage=134221824 failcnt=5047830 oom_kill_disable=0 oom_kill=0 
+rustrino_0.25cpu_128m_r3 ready startup_s=1.476443012
+rustrino_0.25cpu_128m_r3 idle60 VmHWM: 32436 kB VmRSS: 32432 kB  limit=134217728 max_usage=10432512 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.25cpu_128m_r3 c1 oom=false running=true restarts=0 limit=134217728 max_usage=17473536 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.25cpu_128m_r3 c8 oom=false running=true restarts=0 limit=134217728 max_usage=31199232 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.25cpu_128m_r3 c16 oom=false running=true restarts=0 limit=134217728 max_usage=36478976 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_0.25cpu_128m_r3 NOSTART after 265.834462384s oom=false running=false exit=1 limit= max_usage= failcnt= 
+trinotuned_0.25cpu_128m_r3 ready startup_s=192.158335296
+trinotuned_0.25cpu_128m_r3 idle60 VmHWM: 141584 kB VmRSS: 120044 kB  limit=134217728 max_usage=134217728 failcnt=186733 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.25cpu_128m_r3 c1 oom=false running=true restarts=0 limit=134217728 max_usage=134221824 failcnt=1049759 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.25cpu_128m_r3 c8 oom=false running=true restarts=0 limit=134217728 max_usage=134221824 failcnt=2976722 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.25cpu_128m_r3 c16 oom=false running=true restarts=0 limit=134217728 max_usage=134221824 failcnt=5110650 oom_kill_disable=0 oom_kill=0 
+rustrino_0.5cpu_256m_r1 ready startup_s=.945319337
+rustrino_0.5cpu_256m_r1 idle60 VmHWM: 32088 kB VmRSS: 32084 kB  limit=268435456 max_usage=10391552 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.5cpu_256m_r1 c1 oom=false running=true restarts=0 limit=268435456 max_usage=17612800 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.5cpu_256m_r1 c8 oom=false running=true restarts=0 limit=268435456 max_usage=29294592 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.5cpu_256m_r1 c16 oom=false running=true restarts=0 limit=268435456 max_usage=38785024 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_0.5cpu_256m_r1 ready startup_s=58.529945766
+trino_0.5cpu_256m_r1 idle60 VmHWM: 260748 kB VmRSS: 246320 kB  limit=268435456 max_usage=268435456 failcnt=58083 oom_kill_disable=0 oom_kill=0 
+trino_0.5cpu_256m_r1 c1 oom=false running=true restarts=0 limit=268435456 max_usage=268435456 failcnt=303226 oom_kill_disable=0 oom_kill=0 
+trino_0.5cpu_256m_r1 c8 oom=false running=true restarts=0 limit=268435456 max_usage=268435456 failcnt=958038 oom_kill_disable=0 oom_kill=0 
+trino_0.5cpu_256m_r1 c16 oom=false running=true restarts=0 limit=268435456 max_usage=268439552 failcnt=3257581 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.5cpu_256m_r1 ready startup_s=44.036962593
+trinotuned_0.5cpu_256m_r1 idle60 VmHWM: 261484 kB VmRSS: 250440 kB  limit=268435456 max_usage=268435456 failcnt=13725 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.5cpu_256m_r1 c1 oom=false running=true restarts=0 limit=268435456 max_usage=268435456 failcnt=230774 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.5cpu_256m_r1 c8 oom=false running=true restarts=0 limit=268435456 max_usage=268435456 failcnt=780894 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.5cpu_256m_r1 c16 oom=false running=true restarts=0 limit=268435456 max_usage=268435456 failcnt=2287050 oom_kill_disable=0 oom_kill=0 
+rustrino_0.5cpu_256m_r2 ready startup_s=.948054929
+rustrino_0.5cpu_256m_r2 idle60 VmHWM: 31848 kB VmRSS: 31844 kB  limit=268435456 max_usage=10235904 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.5cpu_256m_r2 c1 oom=false running=true restarts=0 limit=268435456 max_usage=17821696 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.5cpu_256m_r2 c8 oom=false running=true restarts=0 limit=268435456 max_usage=33898496 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.5cpu_256m_r2 c16 oom=false running=true restarts=0 limit=268435456 max_usage=38121472 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_0.5cpu_256m_r2 ready startup_s=58.565795576
+trino_0.5cpu_256m_r2 idle60 VmHWM: 259468 kB VmRSS: 245092 kB  limit=268435456 max_usage=268435456 failcnt=56143 oom_kill_disable=0 oom_kill=0 
+trino_0.5cpu_256m_r2 c1 oom=false running=true restarts=0 limit=268435456 max_usage=268435456 failcnt=303553 oom_kill_disable=0 oom_kill=0 
+trino_0.5cpu_256m_r2 c8 oom=false running=true restarts=0 limit=268435456 max_usage=268435456 failcnt=890635 oom_kill_disable=0 oom_kill=0 
+trino_0.5cpu_256m_r2 c16 oom=false running=true restarts=0 limit=268435456 max_usage=268439552 failcnt=3148330 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.5cpu_256m_r2 ready startup_s=45.608481727
+trinotuned_0.5cpu_256m_r2 idle60 VmHWM: 260152 kB VmRSS: 249880 kB  limit=268435456 max_usage=268435456 failcnt=16452 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.5cpu_256m_r2 c1 oom=false running=true restarts=0 limit=268435456 max_usage=268435456 failcnt=228327 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.5cpu_256m_r2 c8 oom=false running=true restarts=0 limit=268435456 max_usage=268435456 failcnt=766333 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.5cpu_256m_r2 c16 oom=false running=true restarts=0 limit=268435456 max_usage=268439552 failcnt=2678718 oom_kill_disable=0 oom_kill=0 
+rustrino_0.5cpu_256m_r3 ready startup_s=.942736922
+rustrino_0.5cpu_256m_r3 idle60 VmHWM: 32224 kB VmRSS: 32220 kB  limit=268435456 max_usage=10366976 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.5cpu_256m_r3 c1 oom=false running=true restarts=0 limit=268435456 max_usage=18219008 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.5cpu_256m_r3 c8 oom=false running=true restarts=0 limit=268435456 max_usage=29741056 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_0.5cpu_256m_r3 c16 oom=false running=true restarts=0 limit=268435456 max_usage=36679680 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_0.5cpu_256m_r3 ready startup_s=59.313104996
+trino_0.5cpu_256m_r3 idle60 VmHWM: 258396 kB VmRSS: 244356 kB  limit=268435456 max_usage=268435456 failcnt=54102 oom_kill_disable=0 oom_kill=0 
+trino_0.5cpu_256m_r3 c1 oom=false running=true restarts=0 limit=268435456 max_usage=268435456 failcnt=292657 oom_kill_disable=0 oom_kill=0 
+trino_0.5cpu_256m_r3 c8 oom=false running=true restarts=0 limit=268435456 max_usage=268439552 failcnt=923302 oom_kill_disable=0 oom_kill=0 
+trino_0.5cpu_256m_r3 c16 oom=false running=true restarts=0 limit=268435456 max_usage=268439552 failcnt=3045287 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.5cpu_256m_r3 ready startup_s=41.589898614
+trinotuned_0.5cpu_256m_r3 idle60 VmHWM: 260924 kB VmRSS: 248964 kB  limit=268435456 max_usage=268435456 failcnt=13944 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.5cpu_256m_r3 c1 oom=false running=true restarts=0 limit=268435456 max_usage=268435456 failcnt=210232 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.5cpu_256m_r3 c8 oom=false running=true restarts=0 limit=268435456 max_usage=268435456 failcnt=750180 oom_kill_disable=0 oom_kill=0 
+trinotuned_0.5cpu_256m_r3 c16 oom=false running=true restarts=0 limit=268435456 max_usage=268439552 failcnt=2484664 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_512m_r1 ready startup_s=.950243635
+rustrino_1cpu_512m_r1 idle60 VmHWM: 32464 kB VmRSS: 32460 kB  limit=536870912 max_usage=10571776 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_512m_r1 c1 oom=false running=true restarts=0 limit=536870912 max_usage=20926464 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_512m_r1 c8 oom=false running=true restarts=0 limit=536870912 max_usage=31186944 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_512m_r1 c16 oom=false running=true restarts=0 limit=536870912 max_usage=38989824 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_512m_r1 ready startup_s=23.349203786
+trino_1cpu_512m_r1 idle60 VmHWM: 517148 kB VmRSS: 505400 kB  limit=536870912 max_usage=536870912 failcnt=11214 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_512m_r1 c1 oom=false running=true restarts=0 limit=536870912 max_usage=536870912 failcnt=48055 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_512m_r1 c8 oom=false running=true restarts=0 limit=536870912 max_usage=536870912 failcnt=352111 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_512m_r1 c16 oom=false running=true restarts=0 limit=536870912 max_usage=536870912 failcnt=995610 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_512m_r1 ready startup_s=19.675894839
+trinotuned_1cpu_512m_r1 idle60 VmHWM: 371072 kB VmRSS: 371072 kB  limit=536870912 max_usage=403083264 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_512m_r1 c1 oom=false running=true restarts=0 limit=536870912 max_usage=536870912 failcnt=2687 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_512m_r1 c8 oom=false running=true restarts=0 limit=536870912 max_usage=536870912 failcnt=228362 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_512m_r1 c16 oom=false running=true restarts=0 limit=536870912 max_usage=536870912 failcnt=347494 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_512m_r2 ready startup_s=.955201835
+rustrino_1cpu_512m_r2 idle60 VmHWM: 32188 kB VmRSS: 32184 kB  limit=536870912 max_usage=10805248 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_512m_r2 c1 oom=false running=true restarts=0 limit=536870912 max_usage=19218432 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_512m_r2 c8 oom=false running=true restarts=0 limit=536870912 max_usage=32174080 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_512m_r2 c16 oom=false running=true restarts=0 limit=536870912 max_usage=38387712 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_512m_r2 ready startup_s=24.532864418
+trino_1cpu_512m_r2 idle60 VmHWM: 516452 kB VmRSS: 505732 kB  limit=536870912 max_usage=536870912 failcnt=10192 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_512m_r2 c1 oom=false running=true restarts=0 limit=536870912 max_usage=536870912 failcnt=51651 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_512m_r2 c8 oom=false running=true restarts=0 limit=536870912 max_usage=536875008 failcnt=297345 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_512m_r2 c16 oom=false running=true restarts=0 limit=536870912 max_usage=536875008 failcnt=1037406 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_512m_r2 ready startup_s=19.473903250
+trinotuned_1cpu_512m_r2 idle60 VmHWM: 374132 kB VmRSS: 374132 kB  limit=536870912 max_usage=405757952 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_512m_r2 c1 oom=false running=true restarts=0 limit=536870912 max_usage=536870912 failcnt=1437 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_512m_r2 c8 oom=false running=true restarts=0 limit=536870912 max_usage=536870912 failcnt=201488 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_512m_r2 c16 oom=false running=true restarts=0 limit=536870912 max_usage=536870912 failcnt=344406 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_512m_r3 ready startup_s=.980247989
+rustrino_1cpu_512m_r3 idle60 VmHWM: 31968 kB VmRSS: 31964 kB  limit=536870912 max_usage=10756096 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_512m_r3 c1 oom=false running=true restarts=0 limit=536870912 max_usage=19283968 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_512m_r3 c8 oom=false running=true restarts=0 limit=536870912 max_usage=32669696 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_512m_r3 c16 oom=false running=true restarts=0 limit=536870912 max_usage=42065920 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_512m_r3 ready startup_s=23.535096703
+trino_1cpu_512m_r3 idle60 VmHWM: 516184 kB VmRSS: 502596 kB  limit=536870912 max_usage=536870912 failcnt=10643 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_512m_r3 c1 oom=false running=true restarts=0 limit=536870912 max_usage=536870912 failcnt=44619 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_512m_r3 c8 oom=false running=true restarts=0 limit=536870912 max_usage=536870912 failcnt=293737 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_512m_r3 c16 oom=false running=true restarts=0 limit=536870912 max_usage=536870912 failcnt=1083284 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_512m_r3 ready startup_s=19.517858715
+trinotuned_1cpu_512m_r3 idle60 VmHWM: 372088 kB VmRSS: 372088 kB  limit=536870912 max_usage=400719872 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_512m_r3 c1 oom=false running=true restarts=0 limit=536870912 max_usage=536870912 failcnt=3212 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_512m_r3 c8 oom=false running=true restarts=0 limit=536870912 max_usage=536870912 failcnt=191757 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_512m_r3 c16 oom=false running=true restarts=0 limit=536870912 max_usage=536870912 failcnt=302178 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_1g_r1 ready startup_s=.940175516
+rustrino_1cpu_1g_r1 idle60 VmHWM: 32460 kB VmRSS: 32456 kB  limit=1073741824 max_usage=10948608 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_1g_r1 c1 oom=false running=true restarts=0 limit=1073741824 max_usage=21233664 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_1g_r1 c8 oom=false running=true restarts=0 limit=1073741824 max_usage=30937088 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_1g_r1 c16 oom=false running=true restarts=0 limit=1073741824 max_usage=40271872 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_1g_r1 ready startup_s=22.645323898
+trino_1cpu_1g_r1 idle60 VmHWM: 674692 kB VmRSS: 674692 kB  limit=1073741824 max_usage=720871424 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_1g_r1 c1 oom=false running=true restarts=0 limit=1073741824 max_usage=906760192 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_1g_r1 c8 oom=false running=true restarts=0 limit=1073741824 max_usage=1073741824 failcnt=56401 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_1g_r1 c16 oom=false running=true restarts=0 limit=1073741824 max_usage=1073741824 failcnt=133560 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_1g_r1 ready startup_s=19.560892014
+trinotuned_1cpu_1g_r1 idle60 VmHWM: 465256 kB VmRSS: 465256 kB  limit=1073741824 max_usage=497737728 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_1g_r1 c1 oom=false running=true restarts=0 limit=1073741824 max_usage=642945024 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_1g_r1 c8 oom=false running=true restarts=0 limit=1073741824 max_usage=1057898496 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_1g_r1 c16 oom=false running=true restarts=0 limit=1073741824 max_usage=1073741824 failcnt=1909 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_1g_r2 ready startup_s=.944576041
+rustrino_1cpu_1g_r2 idle60 VmHWM: 32112 kB VmRSS: 32108 kB  limit=1073741824 max_usage=10584064 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_1g_r2 c1 oom=false running=true restarts=0 limit=1073741824 max_usage=19709952 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_1g_r2 c8 oom=false running=true restarts=0 limit=1073741824 max_usage=32043008 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_1g_r2 c16 oom=false running=true restarts=0 limit=1073741824 max_usage=41947136 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_1g_r2 ready startup_s=22.699989042
+trino_1cpu_1g_r2 idle60 VmHWM: 672276 kB VmRSS: 672276 kB  limit=1073741824 max_usage=718954496 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_1g_r2 c1 oom=false running=true restarts=0 limit=1073741824 max_usage=912728064 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_1g_r2 c8 oom=false running=true restarts=0 limit=1073741824 max_usage=1073741824 failcnt=58828 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_1g_r2 c16 oom=false running=true restarts=0 limit=1073741824 max_usage=1073741824 failcnt=133402 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_1g_r2 ready startup_s=19.492727625
+trinotuned_1cpu_1g_r2 idle60 VmHWM: 467832 kB VmRSS: 467832 kB  limit=1073741824 max_usage=501813248 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_1g_r2 c1 oom=false running=true restarts=0 limit=1073741824 max_usage=648986624 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_1g_r2 c8 oom=false running=true restarts=0 limit=1073741824 max_usage=1046360064 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_1g_r2 c16 oom=false running=true restarts=0 limit=1073741824 max_usage=1073741824 failcnt=1765 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_1g_r3 ready startup_s=.963772907
+rustrino_1cpu_1g_r3 idle60 VmHWM: 32112 kB VmRSS: 32108 kB  limit=1073741824 max_usage=10461184 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_1g_r3 c1 oom=false running=true restarts=0 limit=1073741824 max_usage=20910080 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_1g_r3 c8 oom=false running=true restarts=0 limit=1073741824 max_usage=31875072 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_1cpu_1g_r3 c16 oom=false running=true restarts=0 limit=1073741824 max_usage=38342656 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_1g_r3 ready startup_s=22.639493225
+trino_1cpu_1g_r3 idle60 VmHWM: 674256 kB VmRSS: 674256 kB  limit=1073741824 max_usage=718479360 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_1g_r3 c1 oom=false running=true restarts=0 limit=1073741824 max_usage=904634368 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_1g_r3 c8 oom=false running=true restarts=0 limit=1073741824 max_usage=1073741824 failcnt=52588 oom_kill_disable=0 oom_kill=0 
+trino_1cpu_1g_r3 c16 oom=false running=true restarts=0 limit=1073741824 max_usage=1073741824 failcnt=122355 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_1g_r3 ready startup_s=18.894845883
+trinotuned_1cpu_1g_r3 idle60 VmHWM: 463328 kB VmRSS: 463328 kB  limit=1073741824 max_usage=497524736 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_1g_r3 c1 oom=false running=true restarts=0 limit=1073741824 max_usage=648495104 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_1g_r3 c8 oom=false running=true restarts=0 limit=1073741824 max_usage=1049968640 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_1cpu_1g_r3 c16 oom=false running=true restarts=0 limit=1073741824 max_usage=1073741824 failcnt=1271 oom_kill_disable=0 oom_kill=0 
+rustrino_2cpu_2g_r1 ready startup_s=.961567184
+rustrino_2cpu_2g_r1 idle60 VmHWM: 32196 kB VmRSS: 32192 kB  limit=2147483648 max_usage=10919936 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_2cpu_2g_r1 c1 oom=false running=true restarts=0 limit=2147483648 max_usage=20692992 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_2cpu_2g_r1 c8 oom=false running=true restarts=0 limit=2147483648 max_usage=42090496 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_2cpu_2g_r1 c16 oom=false running=true restarts=0 limit=2147483648 max_usage=54763520 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_2cpu_2g_r1 ready startup_s=12.062340482
+trino_2cpu_2g_r1 idle60 VmHWM: 804932 kB VmRSS: 804932 kB  limit=2147483648 max_usage=858120192 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_2cpu_2g_r1 c1 oom=false running=true restarts=0 limit=2147483648 max_usage=1045323776 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_2cpu_2g_r1 c8 oom=false running=true restarts=0 limit=2147483648 max_usage=1846390784 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_2cpu_2g_r1 c16 oom=false running=true restarts=0 limit=2147483648 max_usage=2088656896 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_2cpu_2g_r1 ready startup_s=10.229779981
+trinotuned_2cpu_2g_r1 idle60 VmHWM: 625772 kB VmRSS: 625772 kB  limit=2147483648 max_usage=662900736 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_2cpu_2g_r1 c1 oom=false running=true restarts=0 limit=2147483648 max_usage=834785280 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_2cpu_2g_r1 c8 oom=false running=true restarts=0 limit=2147483648 max_usage=1422340096 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_2cpu_2g_r1 c16 oom=false running=true restarts=0 limit=2147483648 max_usage=1800773632 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_2cpu_2g_r2 ready startup_s=.955161762
+rustrino_2cpu_2g_r2 idle60 VmHWM: 33212 kB VmRSS: 33208 kB  limit=2147483648 max_usage=10584064 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_2cpu_2g_r2 c1 oom=false running=true restarts=0 limit=2147483648 max_usage=20721664 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_2cpu_2g_r2 c8 oom=false running=true restarts=0 limit=2147483648 max_usage=40718336 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_2cpu_2g_r2 c16 oom=false running=true restarts=0 limit=2147483648 max_usage=55648256 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_2cpu_2g_r2 ready startup_s=12.379728815
+trino_2cpu_2g_r2 idle60 VmHWM: 806688 kB VmRSS: 806688 kB  limit=2147483648 max_usage=857305088 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_2cpu_2g_r2 c1 oom=false running=true restarts=0 limit=2147483648 max_usage=983302144 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_2cpu_2g_r2 c8 oom=false running=true restarts=0 limit=2147483648 max_usage=1917497344 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_2cpu_2g_r2 c16 oom=false running=true restarts=0 limit=2147483648 max_usage=2095210496 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_2cpu_2g_r2 ready startup_s=10.265346899
+trinotuned_2cpu_2g_r2 idle60 VmHWM: 625872 kB VmRSS: 625872 kB  limit=2147483648 max_usage=661774336 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_2cpu_2g_r2 c1 oom=false running=true restarts=0 limit=2147483648 max_usage=832815104 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_2cpu_2g_r2 c8 oom=false running=true restarts=0 limit=2147483648 max_usage=1332211712 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_2cpu_2g_r2 c16 oom=false running=true restarts=0 limit=2147483648 max_usage=1764184064 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_2cpu_2g_r3 ready startup_s=.938159862
+rustrino_2cpu_2g_r3 idle60 VmHWM: 32560 kB VmRSS: 32556 kB  limit=2147483648 max_usage=10719232 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_2cpu_2g_r3 c1 oom=false running=true restarts=0 limit=2147483648 max_usage=20881408 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_2cpu_2g_r3 c8 oom=false running=true restarts=0 limit=2147483648 max_usage=42393600 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_2cpu_2g_r3 c16 oom=false running=true restarts=0 limit=2147483648 max_usage=54665216 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_2cpu_2g_r3 ready startup_s=12.034651923
+trino_2cpu_2g_r3 idle60 VmHWM: 801740 kB VmRSS: 801740 kB  limit=2147483648 max_usage=851439616 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_2cpu_2g_r3 c1 oom=false running=true restarts=0 limit=2147483648 max_usage=976904192 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_2cpu_2g_r3 c8 oom=false running=true restarts=0 limit=2147483648 max_usage=1919406080 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_2cpu_2g_r3 c16 oom=false running=true restarts=0 limit=2147483648 max_usage=2147483648 failcnt=3753 oom_kill_disable=0 oom_kill=0 
+trinotuned_2cpu_2g_r3 ready startup_s=10.228583864
+trinotuned_2cpu_2g_r3 idle60 VmHWM: 623672 kB VmRSS: 623672 kB  limit=2147483648 max_usage=658268160 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_2cpu_2g_r3 c1 oom=false running=true restarts=0 limit=2147483648 max_usage=834703360 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_2cpu_2g_r3 c8 oom=false running=true restarts=0 limit=2147483648 max_usage=1267499008 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_2cpu_2g_r3 c16 oom=false running=true restarts=0 limit=2147483648 max_usage=1784561664 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_4cpu_4g_r1 ready startup_s=.951867913
+rustrino_4cpu_4g_r1 idle60 VmHWM: 32260 kB VmRSS: 32256 kB  limit=4294967296 max_usage=11603968 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_4cpu_4g_r1 c1 oom=false running=true restarts=0 limit=4294967296 max_usage=27414528 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_4cpu_4g_r1 c8 oom=false running=true restarts=0 limit=4294967296 max_usage=58212352 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_4cpu_4g_r1 c16 oom=false running=true restarts=0 limit=4294967296 max_usage=75796480 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_4cpu_4g_r1 ready startup_s=10.017704058
+trino_4cpu_4g_r1 idle60 VmHWM: 823108 kB VmRSS: 823108 kB  limit=4294967296 max_usage=873488384 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_4cpu_4g_r1 c1 oom=false running=true restarts=0 limit=4294967296 max_usage=1102909440 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_4cpu_4g_r1 c8 oom=false running=true restarts=0 limit=4294967296 max_usage=2997145600 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_4cpu_4g_r1 c16 oom=false running=true restarts=0 limit=4294967296 max_usage=3487744000 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_4cpu_4g_r1 ready startup_s=9.520406326
+trinotuned_4cpu_4g_r1 idle60 VmHWM: 733708 kB VmRSS: 731468 kB  limit=4294967296 max_usage=771371008 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_4cpu_4g_r1 c1 oom=false running=true restarts=0 limit=4294967296 max_usage=1275863040 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_4cpu_4g_r1 c8 oom=false running=true restarts=0 limit=4294967296 max_usage=2034905088 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_4cpu_4g_r1 c16 oom=false running=true restarts=0 limit=4294967296 max_usage=2919587840 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_4cpu_4g_r2 ready startup_s=.921105086
+rustrino_4cpu_4g_r2 idle60 VmHWM: 32224 kB VmRSS: 32220 kB  limit=4294967296 max_usage=11821056 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_4cpu_4g_r2 c1 oom=false running=true restarts=0 limit=4294967296 max_usage=28356608 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_4cpu_4g_r2 c8 oom=false running=true restarts=0 limit=4294967296 max_usage=57475072 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_4cpu_4g_r2 c16 oom=false running=true restarts=0 limit=4294967296 max_usage=79052800 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_4cpu_4g_r2 ready startup_s=10.510415281
+trino_4cpu_4g_r2 idle60 VmHWM: 913392 kB VmRSS: 913392 kB  limit=4294967296 max_usage=968904704 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_4cpu_4g_r2 c1 oom=false running=true restarts=0 limit=4294967296 max_usage=2066440192 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_4cpu_4g_r2 c8 oom=false running=true restarts=0 limit=4294967296 max_usage=2744573952 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_4cpu_4g_r2 c16 oom=false running=true restarts=0 limit=4294967296 max_usage=3391488000 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_4cpu_4g_r2 ready startup_s=9.328097938
+trinotuned_4cpu_4g_r2 idle60 VmHWM: 729356 kB VmRSS: 728372 kB  limit=4294967296 max_usage=770301952 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_4cpu_4g_r2 c1 oom=false running=true restarts=0 limit=4294967296 max_usage=1280851968 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_4cpu_4g_r2 c8 oom=false running=true restarts=0 limit=4294967296 max_usage=1993310208 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_4cpu_4g_r2 c16 oom=false running=true restarts=0 limit=4294967296 max_usage=3112689664 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_4cpu_4g_r3 ready startup_s=.944818141
+rustrino_4cpu_4g_r3 idle60 VmHWM: 32512 kB VmRSS: 32508 kB  limit=4294967296 max_usage=11276288 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_4cpu_4g_r3 c1 oom=false running=true restarts=0 limit=4294967296 max_usage=27402240 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_4cpu_4g_r3 c8 oom=false running=true restarts=0 limit=4294967296 max_usage=57786368 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_4cpu_4g_r3 c16 oom=false running=true restarts=0 limit=4294967296 max_usage=76201984 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_4cpu_4g_r3 ready startup_s=10.579184637
+trino_4cpu_4g_r3 idle60 VmHWM: 849652 kB VmRSS: 849652 kB  limit=4294967296 max_usage=904196096 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_4cpu_4g_r3 c1 oom=false running=true restarts=0 limit=4294967296 max_usage=2067759104 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_4cpu_4g_r3 c8 oom=false running=true restarts=0 limit=4294967296 max_usage=2939207680 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_4cpu_4g_r3 c16 oom=false running=true restarts=0 limit=4294967296 max_usage=3555762176 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_4cpu_4g_r3 ready startup_s=9.342938943
+trinotuned_4cpu_4g_r3 idle60 VmHWM: 744304 kB VmRSS: 744304 kB  limit=4294967296 max_usage=784261120 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_4cpu_4g_r3 c1 oom=false running=true restarts=0 limit=4294967296 max_usage=1288155136 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_4cpu_4g_r3 c8 oom=false running=true restarts=0 limit=4294967296 max_usage=2043940864 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_4cpu_4g_r3 c16 oom=false running=true restarts=0 limit=4294967296 max_usage=3088498688 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_8cpu_8g_r1 ready startup_s=.942629218
+rustrino_8cpu_8g_r1 idle60 VmHWM: 32300 kB VmRSS: 32296 kB  limit=8589934592 max_usage=13008896 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_8cpu_8g_r1 c1 oom=false running=true restarts=0 limit=8589934592 max_usage=49651712 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_8cpu_8g_r1 c8 oom=false running=true restarts=0 limit=8589934592 max_usage=83763200 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_8cpu_8g_r1 c16 oom=false running=true restarts=0 limit=8589934592 max_usage=120094720 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_8cpu_8g_r1 ready startup_s=9.986320207
+trino_8cpu_8g_r1 idle60 VmHWM: 729168 kB VmRSS: 729168 kB  limit=8589934592 max_usage=780308480 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_8cpu_8g_r1 c1 oom=false running=true restarts=0 limit=8589934592 max_usage=1412628480 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_8cpu_8g_r1 c8 oom=false running=true restarts=0 limit=8589934592 max_usage=4430307328 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_8cpu_8g_r1 c16 oom=false running=true restarts=0 limit=8589934592 max_usage=5115473920 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_8cpu_8g_r1 ready startup_s=8.679884134
+trinotuned_8cpu_8g_r1 idle60 VmHWM: 809796 kB VmRSS: 795872 kB  limit=8589934592 max_usage=844992512 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_8cpu_8g_r1 c1 oom=false running=true restarts=0 limit=8589934592 max_usage=2075041792 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_8cpu_8g_r1 c8 oom=false running=true restarts=0 limit=8589934592 max_usage=2947379200 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_8cpu_8g_r1 c16 oom=false running=true restarts=0 limit=8589934592 max_usage=3879370752 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_8cpu_8g_r2 ready startup_s=.969131160
+rustrino_8cpu_8g_r2 idle60 VmHWM: 32188 kB VmRSS: 32184 kB  limit=8589934592 max_usage=13131776 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_8cpu_8g_r2 c1 oom=false running=true restarts=0 limit=8589934592 max_usage=50720768 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_8cpu_8g_r2 c8 oom=false running=true restarts=0 limit=8589934592 max_usage=81342464 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_8cpu_8g_r2 c16 oom=false running=true restarts=0 limit=8589934592 max_usage=123121664 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_8cpu_8g_r2 ready startup_s=9.960608459
+trino_8cpu_8g_r2 idle60 VmHWM: 862892 kB VmRSS: 862892 kB  limit=8589934592 max_usage=914866176 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_8cpu_8g_r2 c1 oom=false running=true restarts=0 limit=8589934592 max_usage=3252031488 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_8cpu_8g_r2 c8 oom=false running=true restarts=0 limit=8589934592 max_usage=4720713728 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_8cpu_8g_r2 c16 oom=false running=true restarts=0 limit=8589934592 max_usage=5192359936 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_8cpu_8g_r2 ready startup_s=9.077329099
+trinotuned_8cpu_8g_r2 idle60 VmHWM: 829448 kB VmRSS: 829448 kB  limit=8589934592 max_usage=875212800 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_8cpu_8g_r2 c1 oom=false running=true restarts=0 limit=8589934592 max_usage=2085883904 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_8cpu_8g_r2 c8 oom=false running=true restarts=0 limit=8589934592 max_usage=3014250496 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_8cpu_8g_r2 c16 oom=false running=true restarts=0 limit=8589934592 max_usage=3907760128 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_8cpu_8g_r3 ready startup_s=1.002265959
+rustrino_8cpu_8g_r3 idle60 VmHWM: 32708 kB VmRSS: 32704 kB  limit=8589934592 max_usage=13139968 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_8cpu_8g_r3 c1 oom=false running=true restarts=0 limit=8589934592 max_usage=50896896 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_8cpu_8g_r3 c8 oom=false running=true restarts=0 limit=8589934592 max_usage=85848064 failcnt=0 oom_kill_disable=0 oom_kill=0 
+rustrino_8cpu_8g_r3 c16 oom=false running=true restarts=0 limit=8589934592 max_usage=120262656 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_8cpu_8g_r3 ready startup_s=10.640052398
+trino_8cpu_8g_r3 idle60 VmHWM: 865412 kB VmRSS: 865412 kB  limit=8589934592 max_usage=922550272 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_8cpu_8g_r3 c1 oom=false running=true restarts=0 limit=8589934592 max_usage=3276247040 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_8cpu_8g_r3 c8 oom=false running=true restarts=0 limit=8589934592 max_usage=4662792192 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trino_8cpu_8g_r3 c16 oom=false running=true restarts=0 limit=8589934592 max_usage=5264023552 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_8cpu_8g_r3 ready startup_s=8.871712452
+trinotuned_8cpu_8g_r3 idle60 VmHWM: 832632 kB VmRSS: 826956 kB  limit=8589934592 max_usage=871481344 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_8cpu_8g_r3 c1 oom=false running=true restarts=0 limit=8589934592 max_usage=2135257088 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_8cpu_8g_r3 c8 oom=false running=true restarts=0 limit=8589934592 max_usage=3018362880 failcnt=0 oom_kill_disable=0 oom_kill=0 
+trinotuned_8cpu_8g_r3 c16 oom=false running=true restarts=0 limit=8589934592 max_usage=3906166784 failcnt=0 oom_kill_disable=0 oom_kill=0 
+SLODONE

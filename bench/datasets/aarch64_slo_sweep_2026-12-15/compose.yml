@@ -1,0 +1,36 @@
+# Matched-budget workload: the same two PostgreSQL catalogs and the same SQL for both engines.
+# Budgets are applied by an override file (cpus, mem_limit) identical for both engines.
+name: matched-bench
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: {POSTGRES_PASSWORD: bench, POSTGRES_DB: benchdb}
+    volumes:
+      - ./seed:/docker-entrypoint-initdb.d:ro
+      - ../engine_comparison/seed/csv:/csv:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d benchdb"]
+      interval: 5s
+      retries: 60
+  rustrino:
+    image: rustrino-arm-bench:0cde0d0
+    profiles: [rustrino]
+    environment:
+      RUSTRINO_HTTP_ADDR: "0.0.0.0:8765"
+      RUSTRINO_PG_ADDR: "0.0.0.0:5433"
+      RUSTRINO_CONN_DIR: "/etc/rustrino/connectors"
+      RUSTRINO_PG_PASSWORD: bench
+      RUST_LOG: "warn"
+      MALLOC_CONF: "background_thread:true,dirty_decay_ms:1000,muzzy_decay_ms:5000"
+    volumes: ["./rr_connectors:/etc/rustrino/connectors:ro"]
+    ports: ["8765:8765", "5433:5433"]
+  trino:
+    image: trinodb/trino:479
+    profiles: [trino]
+    volumes: ["./trino_catalog:/etc/trino/catalog:ro"]
+    ports: ["8080:8080"]
+  quickwit:                     # W4 mixed-source sweep only (synthetic log index, see seed_qw.py)
+    image: quickwit/quickwit:0.8.2
+    profiles: [qw]
+    command: run
+    ports: ["7280:7280"]

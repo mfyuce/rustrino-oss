@@ -1,0 +1,407 @@
+{
+  "uid": "repro-010",
+  "title": "Synthetic Repro Dashboard 010",
+  "tags": [
+    "repro",
+    "synthetic"
+  ],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "PG: devices by status",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "rustrino"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT status, count(device_id) AS n FROM pg.public.devices GROUP BY status ORDER BY status",
+          "datasource": {
+            "type": "postgres",
+            "uid": "rustrino"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "PG: devices by region",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "rustrino"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT s.region, count(d.device_id) AS n FROM pg.public.devices d JOIN pg.public.sites s USING(site_id) GROUP BY s.region ORDER BY s.region",
+          "datasource": {
+            "type": "postgres",
+            "uid": "rustrino"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "PG: devices by role",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "rustrino"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT role, count(device_id) AS n FROM pg.public.devices GROUP BY role ORDER BY role",
+          "datasource": {
+            "type": "postgres",
+            "uid": "rustrino"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "PG: events by severity",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "rustrino"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT severity, count(event_id) AS n FROM pg.public.events GROUP BY severity ORDER BY severity",
+          "datasource": {
+            "type": "postgres",
+            "uid": "rustrino"
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "PG: recent events",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 16
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "rustrino"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT ts, severity, message FROM pg.public.events ORDER BY ts DESC LIMIT 50",
+          "datasource": {
+            "type": "postgres",
+            "uid": "rustrino"
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "PG: devices in region 'site-charlie'",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 16
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "rustrino"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT d.hostname, d.role, d.status FROM pg.public.devices d JOIN pg.public.sites s USING(site_id) WHERE s.site_name = 'site-charlie' ORDER BY d.hostname LIMIT 50",
+          "datasource": {
+            "type": "postgres",
+            "uid": "rustrino"
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "QW (SQL): logs by severity",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 24
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "rustrino"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT severity, count(*) AS n FROM qw.default.logs GROUP BY severity ORDER BY severity",
+          "datasource": {
+            "type": "postgres",
+            "uid": "rustrino"
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "QW (SQL): logs by site",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 24
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "rustrino"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT site, count(*) AS n FROM qw.default.logs GROUP BY site ORDER BY site",
+          "datasource": {
+            "type": "postgres",
+            "uid": "rustrino"
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "QW (SQL): warn logs sample",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 32
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "rustrino"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT severity, site, value FROM qw.default.logs WHERE severity = 'warn' LIMIT 100",
+          "datasource": {
+            "type": "postgres",
+            "uid": "rustrino"
+          }
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "QW (TVF): raw hits",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 32
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "rustrino"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT severity, site, value FROM qw_raw('logs', '*', 100, 0, 9999999999) LIMIT 100",
+          "datasource": {
+            "type": "postgres",
+            "uid": "rustrino"
+          }
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "QW (TVF): qw_agg hourly histogram",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 40
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "rustrino"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT * FROM qw_agg('logs', '[histogram(field=timestamp, interval=1h, id=1)]', 0, 9999999999)",
+          "datasource": {
+            "type": "postgres",
+            "uid": "rustrino"
+          }
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Prom: device_up",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 40
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "rustrino"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT * FROM prom_query('device_up', $__unixEpochFrom(), $__unixEpochTo(), '5m')",
+          "datasource": {
+            "type": "postgres",
+            "uid": "rustrino"
+          }
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Prom: request_latency_ms",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 48
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "rustrino"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT * FROM prom_query('request_latency_ms', $__unixEpochFrom(), $__unixEpochTo(), '5m')",
+          "datasource": {
+            "type": "postgres",
+            "uid": "rustrino"
+          }
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "OA: devices (REST)",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 48
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "rustrino"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT id, hostname, role, status FROM oa_get('/devices.json') ORDER BY id",
+          "datasource": {
+            "type": "postgres",
+            "uid": "rustrino"
+          }
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "OA: devices by role",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 56
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "rustrino"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT role, count(id) AS n FROM oa_get('/devices.json') GROUP BY role ORDER BY role",
+          "datasource": {
+            "type": "postgres",
+            "uid": "rustrino"
+          }
+        }
+      ]
+    }
+  ]
+}

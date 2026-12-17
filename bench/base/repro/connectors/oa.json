@@ -1,0 +1,7 @@
+{
+  "kind": "openapi",
+  "catalog": "oa",
+  "options": {
+    "url": "http://openapi-mock:80"
+  }
+}

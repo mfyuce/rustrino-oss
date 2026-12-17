@@ -1,0 +1,10 @@
+logical_plan	Projection: count(pg.public.events.event_id) AS n
+  Aggregate: groupBy=[[]], aggr=[[count(pg.public.events.event_id)]]
+    TableScan: pg.public.events projection=[event_id], full_filters=[pg.public.events.severity = Utf8("error")]
+physical_plan	ProjectionExec: expr=[count(pg.public.events.event_id)@0 as n]
+  AggregateExec: mode=Final, gby=[], aggr=[count(pg.public.events.event_id)]
+    CoalescePartitionsExec
+      AggregateExec: mode=Partial, gby=[], aggr=[count(pg.public.events.event_id)]
+        RepartitionExec: partitioning=RoundRobinBatch(2), input_partitions=1
+          SqlExec sql=SELECT events.event_id FROM "public".events WHERE (events.severity = 'error')
+

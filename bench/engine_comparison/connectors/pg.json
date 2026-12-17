@@ -1,0 +1,14 @@
+{
+  "kind": "postgres",
+  "catalog": "pg",
+  "options": {
+    "params": {
+      "host": "postgres",
+      "user": "postgres",
+      "db": "benchdb",
+      "port": "5432",
+      "sslmode": "disable"
+    },
+    "password_env": "RUSTRINO_PG_PASSWORD"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "prometheus",
+  "catalog": "prom",
+  "options": {
+    "url": "http://prometheus:9090",
+    "connect_timeout_ms": 3000,
+    "read_timeout_ms": 15000
+  }
+}

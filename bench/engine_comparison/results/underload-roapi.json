@@ -1,0 +1,20 @@
+{
+  "engine": "roapi",
+  "proto": "http",
+  "clients": 8,
+  "duration_s": 60,
+  "idle_rss_kb": 65536,
+  "load_rss_kb": {
+    "peak": 113920,
+    "mean": 112157
+  },
+  "queries": {
+    "q3_csv_group": {
+      "n": 4895,
+      "errors": 0,
+      "p50_ms": 94.1,
+      "p99_ms": 195.8,
+      "mean_ms": 98.3
+    }
+  }
+}

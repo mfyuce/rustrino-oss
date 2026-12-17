@@ -1,0 +1,133 @@
+postgres seeded 2026-12-14T11:47:24Z
+rustrino_2cpu_4g_r1 ready startup_s=.937529321
+rustrino_2cpu_4g_r1 idle120 VmHWM: 32492 kB VmRSS: 32488 kB 
+rustrino_2cpu_4g_r1 after oom=false running=true exit=0 restarts=0
+trino_2cpu_4g_r1 ready startup_s=12.079424328
+trino_2cpu_4g_r1 idle120 VmHWM: 971956 kB VmRSS: 622944 kB 
+trino_2cpu_4g_r1 after oom=false running=true exit=0 restarts=0
+rustrino_2cpu_4g_r2 ready startup_s=.946133383
+rustrino_2cpu_4g_r2 idle120 VmHWM: 32236 kB VmRSS: 32232 kB 
+rustrino_2cpu_4g_r2 after oom=false running=true exit=0 restarts=0
+trino_2cpu_4g_r2 ready startup_s=12.121380234
+trino_2cpu_4g_r2 idle120 VmHWM: 887276 kB VmRSS: 887276 kB 
+trino_2cpu_4g_r2 after oom=false running=true exit=0 restarts=0
+rustrino_2cpu_4g_r3 ready startup_s=.952646898
+rustrino_2cpu_4g_r3 idle120 VmHWM: 32260 kB VmRSS: 32256 kB 
+rustrino_2cpu_4g_r3 after oom=false running=true exit=0 restarts=0
+trino_2cpu_4g_r3 ready startup_s=12.233468021
+trino_2cpu_4g_r3 idle120 VmHWM: 880552 kB VmRSS: 880552 kB 
+trino_2cpu_4g_r3 after oom=false running=true exit=0 restarts=0
+rustrino_2cpu_2g_r1 ready startup_s=.953024947
+rustrino_2cpu_2g_r1 idle120 VmHWM: 33040 kB VmRSS: 33036 kB 
+rustrino_2cpu_2g_r1 after oom=false running=true exit=0 restarts=0
+trino_2cpu_2g_r1 ready startup_s=12.329754014
+trino_2cpu_2g_r1 idle120 VmHWM: 819660 kB VmRSS: 819660 kB 
+trino_2cpu_2g_r1 after oom=false running=true exit=0 restarts=0
+rustrino_2cpu_2g_r2 ready startup_s=.967369965
+rustrino_2cpu_2g_r2 idle120 VmHWM: 31940 kB VmRSS: 31936 kB 
+rustrino_2cpu_2g_r2 after oom=false running=true exit=0 restarts=0
+trino_2cpu_2g_r2 ready startup_s=12.285033792
+trino_2cpu_2g_r2 idle120 VmHWM: 812324 kB VmRSS: 812324 kB 
+trino_2cpu_2g_r2 after oom=false running=true exit=0 restarts=0
+rustrino_2cpu_2g_r3 ready startup_s=.937390781
+rustrino_2cpu_2g_r3 idle120 VmHWM: 33116 kB VmRSS: 33112 kB 
+rustrino_2cpu_2g_r3 after oom=false running=true exit=0 restarts=0
+trino_2cpu_2g_r3 ready startup_s=12.071506778
+trino_2cpu_2g_r3 idle120 VmHWM: 867644 kB VmRSS: 560288 kB 
+trino_2cpu_2g_r3 after oom=false running=true exit=0 restarts=0
+rustrino_1cpu_1g_r1 ready startup_s=.946093234
+rustrino_1cpu_1g_r1 idle120 VmHWM: 32104 kB VmRSS: 32100 kB 
+rustrino_1cpu_1g_r1 after oom=false running=true exit=0 restarts=0
+trino_1cpu_1g_r1 ready startup_s=22.923443475
+trino_1cpu_1g_r1 idle120 VmHWM: 676868 kB VmRSS: 676868 kB 
+trino_1cpu_1g_r1 after oom=false running=true exit=0 restarts=0
+rustrino_1cpu_1g_r2 ready startup_s=.941052516
+rustrino_1cpu_1g_r2 idle120 VmHWM: 32116 kB VmRSS: 32112 kB 
+rustrino_1cpu_1g_r2 after oom=false running=true exit=0 restarts=0
+trino_1cpu_1g_r2 ready startup_s=22.722921237
+trino_1cpu_1g_r2 idle120 VmHWM: 677332 kB VmRSS: 677332 kB 
+trino_1cpu_1g_r2 after oom=false running=true exit=0 restarts=0
+rustrino_1cpu_1g_r3 ready startup_s=.960400094
+rustrino_1cpu_1g_r3 idle120 VmHWM: 32972 kB VmRSS: 32968 kB 
+rustrino_1cpu_1g_r3 after oom=false running=true exit=0 restarts=0
+trino_1cpu_1g_r3 ready startup_s=23.018100438
+trino_1cpu_1g_r3 idle120 VmHWM: 679060 kB VmRSS: 679060 kB 
+trino_1cpu_1g_r3 after oom=false running=true exit=0 restarts=0
+rustrino_1cpu_512m_r1 ready startup_s=.942896356
+rustrino_1cpu_512m_r1 idle120 VmHWM: 32908 kB VmRSS: 32904 kB 
+rustrino_1cpu_512m_r1 after oom=false running=true exit=0 restarts=0
+trino_1cpu_512m_r1 ready startup_s=24.429383010
+trino_1cpu_512m_r1 idle120 VmHWM: 516536 kB VmRSS: 501012 kB 
+trino_1cpu_512m_r1 after oom=false running=true exit=0 restarts=0
+rustrino_1cpu_512m_r2 ready startup_s=.943618659
+rustrino_1cpu_512m_r2 idle120 VmHWM: 33240 kB VmRSS: 33236 kB 
+rustrino_1cpu_512m_r2 after oom=false running=true exit=0 restarts=0
+trino_1cpu_512m_r2 ready startup_s=23.035760679
+trino_1cpu_512m_r2 idle120 VmHWM: 517824 kB VmRSS: 503824 kB 
+trino_1cpu_512m_r2 after oom=false running=true exit=0 restarts=0
+rustrino_1cpu_512m_r3 ready startup_s=.943963992
+rustrino_1cpu_512m_r3 idle120 VmHWM: 32328 kB VmRSS: 32324 kB 
+rustrino_1cpu_512m_r3 after oom=false running=true exit=0 restarts=0
+trino_1cpu_512m_r3 ready startup_s=24.124712670
+trino_1cpu_512m_r3 idle120 VmHWM: 518088 kB VmRSS: 502856 kB 
+trino_1cpu_512m_r3 after oom=false running=true exit=0 restarts=0
+rustrino_0.5cpu_256m_r1 ready startup_s=.948561575
+rustrino_0.5cpu_256m_r1 idle120 VmHWM: 32792 kB VmRSS: 32788 kB 
+rustrino_0.5cpu_256m_r1 after oom=false running=true exit=0 restarts=0
+trino_0.5cpu_256m_r1 ready startup_s=56.201464419
+trino_0.5cpu_256m_r1 idle120 VmHWM: 259964 kB VmRSS: 241108 kB 
+trino_0.5cpu_256m_r1 after oom=false running=true exit=0 restarts=0
+rustrino_0.5cpu_256m_r2 ready startup_s=.945194258
+rustrino_0.5cpu_256m_r2 idle120 VmHWM: 31968 kB VmRSS: 31964 kB 
+rustrino_0.5cpu_256m_r2 after oom=false running=true exit=0 restarts=0
+trino_0.5cpu_256m_r2 ready startup_s=59.566533147
+trino_0.5cpu_256m_r2 idle120 VmHWM: 258040 kB VmRSS: 241908 kB 
+trino_0.5cpu_256m_r2 after oom=false running=true exit=0 restarts=0
+rustrino_0.5cpu_256m_r3 ready startup_s=.946362000
+rustrino_0.5cpu_256m_r3 idle120 VmHWM: 32420 kB VmRSS: 32416 kB 
+rustrino_0.5cpu_256m_r3 after oom=false running=true exit=0 restarts=0
+trino_0.5cpu_256m_r3 ready startup_s=55.606049666
+trino_0.5cpu_256m_r3 idle120 VmHWM: 261276 kB VmRSS: 242892 kB 
+trino_0.5cpu_256m_r3 after oom=false running=true exit=0 restarts=0
+rustrino_0.25cpu_128m_r1 ready startup_s=1.500641498
+rustrino_0.25cpu_128m_r1 idle120 VmHWM: 31968 kB VmRSS: 31964 kB 
+rustrino_0.25cpu_128m_r1 after oom=false running=true exit=0 restarts=0
+trino_0.25cpu_128m_r1 NOSTART after 216.023343300s oom=false running=false exit=3
+rustrino_0.25cpu_128m_r2 ready startup_s=1.472915651
+rustrino_0.25cpu_128m_r2 idle120 VmHWM: 32116 kB VmRSS: 32112 kB 
+rustrino_0.25cpu_128m_r2 after oom=false running=true exit=0 restarts=0
+trino_0.25cpu_128m_r2 NOSTART after 211.743731707s oom=false running=false exit=3
+rustrino_0.25cpu_128m_r3 ready startup_s=1.468228099
+rustrino_0.25cpu_128m_r3 idle120 VmHWM: 32100 kB VmRSS: 32096 kB 
+rustrino_0.25cpu_128m_r3 after oom=false running=true exit=0 restarts=0
+trino_0.25cpu_128m_r3 NOSTART after 267.600942635s oom=false running=false exit=3
+DONE
+sha256:01940f0731396bb56b751a9f5f00df15124cbf4b58126d0538ff1fab61600a04
+trinotrim_1cpu_512m_r1 ready startup_s=19.872496359
+trinotrim_1cpu_512m_r1 idle120 VmHWM: 398960 kB VmRSS: 398960 kB 
+trinotrim_1cpu_512m_r1 after oom=false running=true exit=0 restarts=0
+trinotrim_1cpu_512m_r2 ready startup_s=19.936103088
+trinotrim_1cpu_512m_r2 idle120 VmHWM: 402936 kB VmRSS: 402936 kB 
+trinotrim_1cpu_512m_r2 after oom=false running=true exit=0 restarts=0
+trinotrim_1cpu_512m_r3 ready startup_s=20.071747914
+trinotrim_1cpu_512m_r3 idle120 VmHWM: 404008 kB VmRSS: 404008 kB 
+trinotrim_1cpu_512m_r3 after oom=false running=true exit=0 restarts=0
+trinotrim_0.5cpu_256m_r1 ready startup_s=41.869544070
+trinotrim_0.5cpu_256m_r1 idle120 VmHWM: 259932 kB VmRSS: 243472 kB 
+trinotrim_0.5cpu_256m_r1 after oom=false running=true exit=0 restarts=0
+trinotrim_0.5cpu_256m_r2 ready startup_s=47.012682656
+trinotrim_0.5cpu_256m_r2 idle120 VmHWM: 260456 kB VmRSS: 245220 kB 
+trinotrim_0.5cpu_256m_r2 after oom=false running=true exit=0 restarts=0
+trinotrim_0.5cpu_256m_r3 ready startup_s=41.945793974
+trinotrim_0.5cpu_256m_r3 idle120 VmHWM: 264556 kB VmRSS: 247972 kB 
+trinotrim_0.5cpu_256m_r3 after oom=false running=true exit=0 restarts=0
+trinotrim_0.25cpu_128m_r1 ready startup_s=258.267387898
+trinotrim_0.25cpu_128m_r1 idle120 VmHWM: 141944 kB VmRSS: 115772 kB 
+trinotrim_0.25cpu_128m_r1 after oom=false running=true exit=0 restarts=0
+trinotrim_0.25cpu_128m_r2 ready startup_s=263.423686318
+trinotrim_0.25cpu_128m_r2 idle120 VmHWM: 140580 kB VmRSS: 113776 kB 
+trinotrim_0.25cpu_128m_r2 after oom=false running=true exit=0 restarts=0
+trinotrim_0.25cpu_128m_r3 ready startup_s=269.503009547
+trinotrim_0.25cpu_128m_r3 idle120 VmHWM: 140036 kB VmRSS: 110788 kB 
+trinotrim_0.25cpu_128m_r3 after oom=false running=true exit=0 restarts=0
+TRIMDONE

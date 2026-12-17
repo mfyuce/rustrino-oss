@@ -1,0 +1,8 @@
+{
+  "kind": "postgres",
+  "catalog": "data",
+  "options": {
+    "params": {"host": "127.0.0.1", "user": "postgres", "db": "filesdb", "port": "55432", "sslmode": "disable"},
+    "password_env": "RUSTRINO_PG_PASSWORD"
+  }
+}

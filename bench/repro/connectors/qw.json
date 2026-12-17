@@ -1,0 +1,14 @@
+{
+  "kind": "quickwit",
+  "catalog": "qw",
+  "options": {
+    "url": "http://host.docker.internal:47280",
+    "connect_timeout_ms": 3000,
+    "read_timeout_ms": 10000,
+    "enable_history": true,
+    "history_index": {
+      "flows": "flows-history"
+    },
+    "history_cutoff_hours": 3
+  }
+}

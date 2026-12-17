@@ -1,0 +1,117 @@
+{
+  "engine": "rustrino",
+  "clients": 16,
+  "duration_s": 45,
+  "warmup_s": 15,
+  "pre_probe_rss_kb": 83312,
+  "probe": {
+    "q1_pg_filter": [
+      [
+        50000
+      ]
+    ],
+    "q2_pg_group": [
+      [
+        "info",
+        850000
+      ],
+      [
+        "warn",
+        100000
+      ],
+      [
+        "error",
+        50000
+      ]
+    ],
+    "q3_src2_group": [
+      [
+        "temp",
+        357.3571,
+        200000
+      ],
+      [
+        "tx_bps",
+        357.2143,
+        200000
+      ],
+      [
+        "mem",
+        356.9286,
+        200000
+      ],
+      [
+        "rx_bps",
+        357.0714,
+        200000
+      ],
+      [
+        "cpu",
+        356.7857,
+        200000
+      ]
+    ],
+    "q4_fed_join": [
+      [
+        "south",
+        30000
+      ],
+      [
+        "east",
+        30000
+      ],
+      [
+        "central",
+        30000
+      ],
+      [
+        "north",
+        30000
+      ],
+      [
+        "west",
+        30000
+      ]
+    ]
+  },
+  "queries": {
+    "q1_pg_filter": {
+      "n": 293,
+      "errors": 0,
+      "p50_ms": 68.4,
+      "p99_ms": 872.9,
+      "mean_ms": 191.9
+    },
+    "q2_pg_group": {
+      "n": 296,
+      "errors": 0,
+      "p50_ms": 690.4,
+      "p99_ms": 1512.3,
+      "mean_ms": 794.0
+    },
+    "q3_src2_group": {
+      "n": 293,
+      "errors": 0,
+      "p50_ms": 775.2,
+      "p99_ms": 1798.6,
+      "mean_ms": 938.4
+    },
+    "q4_fed_join": {
+      "n": 294,
+      "errors": 0,
+      "p50_ms": 605.8,
+      "p99_ms": 1499.0,
+      "mean_ms": 561.8
+    }
+  },
+  "unfinished_at_end": 16,
+  "load_rss_kb": {
+    "peak": 114080,
+    "mean": 106618
+  },
+  "cgroup_kb": {
+    "usage_peak": 76564,
+    "rss_peak": 69760
+  },
+  "process_gone_during_load": false
+}
