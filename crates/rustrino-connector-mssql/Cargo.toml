@@ -1,0 +1,20 @@
+[package]
+name = "rustrino-connector-mssql"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "MS SQL Server connector — native TDS driver (tiberius), ODBC sürücüsüne gerek yok"
+
+[dependencies]
+rustrino-core = { path = "../rustrino-core" }
+anyhow.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+tracing.workspace = true
+datafusion.workspace = true
+tokio.workspace = true
+futures.workspace = true
+
+tiberius = { version = "0.12", default-features = false, features = ["rustls", "tds73", "chrono"] }
+tokio-util = { version = "0.7", features = ["compat"] }

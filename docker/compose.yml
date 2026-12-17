@@ -1,0 +1,78 @@
+# Lokal docker-compose: rustrino + grafana. Postgres / Quickwit /
+# Prometheus host'ta çalışıyor (loopback) — `host.docker.internal`
+# ile erişilir; Linux'ta `extra_hosts: host-gateway` mapping zorunlu.
+#
+# Usage (repo root'undan):
+#   # moka cache (default):
+#   RUSTRINO_PG_PASSWORD=<pwd> docker compose -f docker/compose.yml up --build
+#
+#   # redis cache (restart-persistent):
+#   RUSTRINO_PG_PASSWORD=<pwd> docker compose -f docker/compose.yml \
+#     --profile redis up --build
+#
+# Endpoints:
+#   - http://localhost:8765/healthz       Rustrino HTTP
+#   - psql -h localhost -p 5433 -U _ -d _ Rustrino pgwire
+#   - http://localhost:3000               Grafana (admin/admin) —
+#                                         Rustrino datasource pre-wired
+#
+# Connector config'leri `docker/connectors/`'da host.docker.internal'a
+# bakar. Kendi host/port'larına göre düzenle veya volume override et.
+
+services:
+  rustrino:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: rustrino:dev
+    container_name: rustrino
+    ports:
+      - "8765:8765"
+      - "5433:5433"
+    environment:
+      RUSTRINO_HTTP_ADDR: "0.0.0.0:8765"
+      RUSTRINO_PG_ADDR: "0.0.0.0:5433"
+      RUSTRINO_CONN_DIR: "/etc/rustrino/connectors"
+      RUSTRINO_PG_PASSWORD: "${RUSTRINO_PG_PASSWORD:-changeme}"
+      RUST_LOG: "${RUST_LOG:-info}"
+      # Redis cache — --profile redis ile etkinleşir
+      RUSTRINO_CACHE_BACKEND: "${RUSTRINO_CACHE_BACKEND:-moka}"
+      RUSTRINO_REDIS_URL: "${RUSTRINO_REDIS_URL:-redis://redis:6379}"
+      RUSTRINO_REDIS_POOL_SIZE: "${RUSTRINO_REDIS_POOL_SIZE:-10}"
+      RUSTRINO_REDIS_MIN_IDLE: "${RUSTRINO_REDIS_MIN_IDLE:-0}"
+    volumes:
+      - ./connectors:/etc/rustrino/connectors:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8765/healthz || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: rustrino-redis
+    profiles: [redis]
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: rustrino-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: "admin"
+      GF_SECURITY_ADMIN_PASSWORD: "admin"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_DATAPROXY_TIMEOUT: "120"
+    volumes:
+      - ./grafana-provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      rustrino:
+        condition: service_healthy
+    restart: unless-stopped

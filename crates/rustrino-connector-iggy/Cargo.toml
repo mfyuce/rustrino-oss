@@ -1,0 +1,23 @@
+[package]
+name = "rustrino-connector-iggy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Apache Iggy connector — per-topic ring buffer, snapshot TableProvider (TCP/QUIC/TLS)"
+
+[dependencies]
+rustrino-core = { path = "../rustrino-core" }
+anyhow.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+datafusion.workspace = true
+tokio.workspace = true
+futures.workspace = true
+bytes = "1"
+iggy = "=0.10.1-edge.2"
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

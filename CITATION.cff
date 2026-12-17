@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "Rustrino: A Low-Footprint Rust-Native Federated SQL Engine for Resource-Constrained Cloud and Edge Deployments"
+type: software
+authors:
+  - family-names: "Yüce"
+    given-names: "Mehmet Fatih"
+    affiliation: "Ulak Haberleşme A.Ş.; Istanbul Kültür University; Istanbul Gedik University; Boğaziçi University"
+    email: fatih.yuce@ulakhaberlesme.com.tr
+repository-code: "https://github.com/mfyuce/rustrino-oss"
+url: "https://github.com/mfyuce/rustrino-oss"
+doi: 10.5281/zenodo.20603786
+version: 0.0.2-alpha
+date-released: "2026-09-02"
+license: Apache-2.0
+keywords:
+  - federated-query-processing
+  - datafusion
+  - postgresql-wire-protocol
+  - network-observability
+  - software-defined-networking
+  - grafana
+  - rust

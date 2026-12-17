@@ -1,0 +1,15 @@
+[package]
+name = "rustrino-udf-geoip"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "GeoIP scalar UDF'leri — ip_to_country / ip_to_latitude / ip_to_longitude"
+
+[dependencies]
+rustrino-core = { path = "../rustrino-core" }
+anyhow.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+datafusion.workspace = true
+maxminddb = { version = "0.28", features = ["mmap"] }

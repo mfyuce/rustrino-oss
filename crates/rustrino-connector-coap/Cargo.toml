@@ -1,0 +1,26 @@
+[package]
+name = "rustrino-connector-coap"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "CoAP GET connector — coap_get TVF + config-driven TableProvider (CBOR/JSON, block-wise)"
+
+[dependencies]
+rustrino-core = { path = "../rustrino-core" }
+anyhow.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+datafusion.workspace = true
+tokio.workspace = true
+# CoAP over UDP (block-wise, CON/ACK, tokio-native)
+coap = "0.26.0"
+# coap-lite: Packet/CoapOption tiplerine erişim için (coap crate'in iç bağımlılığı)
+coap-lite = "0.13"
+# CBOR decode (content-format 60): ciborium::Value → serde_json::Value
+ciborium = "0.2"
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

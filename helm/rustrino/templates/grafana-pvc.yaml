@@ -1,0 +1,20 @@
+{{- if and .Values.grafana.enabled .Values.grafana.persistence.enabled }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "rustrino.fullname" . }}-grafana-storage
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "rustrino.labels" . | nindent 4 }}
+    app.kubernetes.io/component: grafana
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: {{ .Values.grafana.persistence.size | default "1Gi" }}
+  {{- if .Values.grafana.persistence.storageClass }}
+  storageClassName: {{ .Values.grafana.persistence.storageClass | quote }}
+  {{- end }}
+{{- end }}

@@ -1,0 +1,20 @@
+rustrino kuruldu — release {{ .Release.Name }} (namespace {{ .Release.Namespace }}).
+
+Hızlı doğrulama:
+  kubectl -n {{ .Release.Namespace }} rollout status deploy/{{ include "rustrino.fullname" . }}
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "rustrino.fullname" . }} \
+      {{ .Values.service.httpPort }}:{{ .Values.service.httpPort }} {{ .Values.service.pgwirePort }}:{{ .Values.service.pgwirePort }}
+  curl http://localhost:{{ .Values.service.httpPort }}/healthz
+
+Grafana datasource (Postgres):
+  Host: {{ include "rustrino.fullname" . }}.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.service.pgwirePort }}
+  Database: rustrino
+  SSL Mode: disable
+
+Connector configleri:
+  kubectl -n {{ .Release.Namespace }} edit cm {{ include "rustrino.fullname" . }}-connectors
+  # Düzenleme sonrası pod'u yeniden başlat:
+  kubectl -n {{ .Release.Namespace }} rollout restart deploy/{{ include "rustrino.fullname" . }}
+
+Image:
+  {{ include "rustrino.image" . }}

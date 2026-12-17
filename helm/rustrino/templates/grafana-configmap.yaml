@@ -1,0 +1,61 @@
+{{- if .Values.grafana.enabled }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "rustrino.fullname" . }}-grafana-provisioning
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "rustrino.labels" . | nindent 4 }}
+    app.kubernetes.io/component: grafana
+data:
+  datasources.yaml: |
+    apiVersion: 1
+    datasources:
+      - name: Rustrino
+        type: grafana-postgresql-datasource
+        uid: P6ABDD98807C3F614
+        access: proxy
+        url: {{ include "rustrino.fullname" . }}:{{ .Values.service.pgwirePort }}
+        database: rustrino
+        user: rustrino
+        secureJsonData:
+          password: "ignored"
+        jsonData:
+          sslmode: disable
+          postgresVersion: 1500
+        isDefault: true
+        editable: true
+      {{- range .Values.grafana.extraDatasources }}
+      - {{ toYaml . | nindent 8 | trim }}
+      {{- end }}
+
+  dashboards.yaml: |
+    apiVersion: 1
+    providers:
+      - name: rustrino-dashboards
+        type: file
+        disableDeletion: false
+        updateIntervalSeconds: 30
+        allowUiUpdates: true
+        options:
+          path: /var/lib/grafana/dashboards/rustrino
+          foldersFromFilesStructure: false
+
+{{- if .Values.grafana.dashboards }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "rustrino.fullname" . }}-grafana-dashboards
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "rustrino.labels" . | nindent 4 }}
+    app.kubernetes.io/component: grafana
+data:
+  {{- range $name, $json := .Values.grafana.dashboards }}
+  {{ $name }}: |
+    {{- $json | nindent 4 }}
+  {{- end }}
+{{- end }}
+{{- end }}

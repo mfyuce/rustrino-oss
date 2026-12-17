@@ -1,0 +1,13 @@
+{{- if .Values.connectors }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "rustrino.fullname" . }}-connectors
+  labels:
+    {{- include "rustrino.labels" . | nindent 4 }}
+data:
+{{- range $name, $content := .Values.connectors }}
+  {{ $name }}: |
+{{ $content | indent 4 }}
+{{- end }}
+{{- end }}

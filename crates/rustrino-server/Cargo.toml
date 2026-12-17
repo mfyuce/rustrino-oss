@@ -1,0 +1,106 @@
+[package]
+name = "rustrino-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Rustrino sunucu binary'si — pgwire + HTTP, DataFusion runtime"
+
+[[bin]]
+name = "rustrino"
+path = "src/main.rs"
+
+[dependencies]
+rustrino-core = { path = "../rustrino-core" }
+rustrino-udf-geoip  = { path = "../rustrino-udf-geoip" }
+
+# Connector'lar — hepsi optional; default feature listesinde olanlar compile edilir
+rustrino-connector-quickwit    = { path = "../rustrino-connector-quickwit",    optional = true }
+rustrino-connector-postgres    = { path = "../rustrino-connector-postgres",    optional = true }
+rustrino-connector-prometheus  = { path = "../rustrino-connector-prometheus",  optional = true }
+rustrino-connector-openapi     = { path = "../rustrino-connector-openapi",     optional = true }
+rustrino-connector-graphql     = { path = "../rustrino-connector-graphql",     optional = true }
+rustrino-connector-coap        = { path = "../rustrino-connector-coap",        optional = true }
+rustrino-connector-mqtt        = { path = "../rustrino-connector-mqtt",        optional = true }
+rustrino-connector-sqlite      = { path = "../rustrino-connector-sqlite",      optional = true }
+rustrino-connector-csv         = { path = "../rustrino-connector-csv",         optional = true }
+rustrino-connector-mysql       = { path = "../rustrino-connector-mysql",       optional = true }
+rustrino-connector-clickhouse  = { path = "../rustrino-connector-clickhouse",  optional = true }
+rustrino-connector-odbc        = { path = "../rustrino-connector-odbc",        optional = true }
+rustrino-connector-mssql      = { path = "../rustrino-connector-mssql",       optional = true }
+rustrino-connector-duckdb      = { path = "../rustrino-connector-duckdb",      optional = true }
+rustrino-connector-flight      = { path = "../rustrino-connector-flight",      optional = true }
+rustrino-connector-iggy        = { path = "../rustrino-connector-iggy",        optional = true }
+
+anyhow.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time", "io-util"] }
+tracing.workspace = true
+tracing-subscriber.workspace = true
+datafusion = { workspace = true, default-features = true }
+axum.workspace = true
+datafusion-postgres.workspace = true
+serde_json.workspace = true
+datafusion-functions-json.workspace = true
+async-trait.workspace = true
+futures.workspace = true
+tokio-util.workspace = true
+clap = { version = "4", features = ["derive"] }
+rustyline = "14"
+# pgwire cancel secrets (BackendKeyData) from the OS CSPRNG; already in the
+# dependency graph via ahash, so this adds no new crate to Cargo.lock.
+getrandom = "0.3"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+tikv-jemallocator.workspace = true
+tikv-jemalloc-ctl = { workspace = true, features = ["stats"] }
+mimalloc = { workspace = true, optional = true }
+
+
+[features]
+# Production default — rustrino-ui (Grafana) için gereken connector'lar
+default = [
+    "quickwit",
+    "postgres",
+    "prometheus",
+    "openapi",
+    "sqlite",
+    "csv",
+]
+
+# Bireysel connector feature'lar
+quickwit    = ["dep:rustrino-connector-quickwit"]
+postgres    = ["dep:rustrino-connector-postgres"]
+prometheus  = ["dep:rustrino-connector-prometheus"]
+openapi     = ["dep:rustrino-connector-openapi"]
+graphql     = ["dep:rustrino-connector-graphql"]
+coap        = ["dep:rustrino-connector-coap"]
+mqtt        = ["dep:rustrino-connector-mqtt"]
+sqlite      = ["dep:rustrino-connector-sqlite"]
+csv         = ["dep:rustrino-connector-csv"]
+mysql       = ["dep:rustrino-connector-mysql"]
+clickhouse  = ["dep:rustrino-connector-clickhouse"]
+odbc        = ["dep:rustrino-connector-odbc"]
+mssql       = ["dep:rustrino-connector-mssql"]
+# DuckDB: libduckdb.a ~40-50 MB binary artışı — açıkça seçilmeli
+duckdb      = ["dep:rustrino-connector-duckdb"]
+flight      = ["dep:rustrino-connector-flight"]
+iggy        = ["dep:rustrino-connector-iggy"]
+
+# Tüm connector'lar dahil (CI/test veya tam kurulum için)
+full = ["quickwit", "postgres", "prometheus", "openapi", "graphql", "coap", "mqtt", "sqlite", "csv",
+        "mysql", "clickhouse", "odbc", "mssql", "duckdb", "flight", "iggy"]
+
+# Global allocator seçimi — hiçbiri seçilmezse jemalloc (mevcut/production default).
+# Benchmark amaçlı (TBD-33 #2, allocator comparison); production imajı bunları set etmez.
+alloc-mimalloc = ["dep:mimalloc"]
+alloc-system   = []
+
+[dev-dependencies]
+reqwest.workspace = true
+tokio-postgres = "0.7"
+tempfile = "3"
+serde_json.workspace = true
+mockito.workspace = true
+datafusion-table-providers = { version = "0.11", features = ["duckdb"] }
+duckdb = { version = "=1.4.4", package = "spiceai_duckdb_fork", features = ["bundled"] }
+r2d2 = "0.8"

@@ -1,0 +1,99 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rustrino-core",
+    "crates/rustrino-server",
+    "crates/rustrino-connector-quickwit",
+    "crates/rustrino-connector-postgres",
+    "crates/rustrino-connector-mysql",
+    "crates/rustrino-connector-clickhouse",
+    "crates/rustrino-connector-odbc",
+    "crates/rustrino-connector-mssql",
+    "crates/rustrino-connector-duckdb",
+    "crates/rustrino-connector-prometheus",
+    "crates/rustrino-connector-openapi",
+    "crates/rustrino-connector-graphql",
+    "crates/rustrino-connector-coap",
+    "crates/rustrino-connector-mqtt",
+    "crates/rustrino-connector-sqlite",
+    "crates/rustrino-connector-csv",
+    "crates/rustrino-connector-flight",
+    "crates/rustrino-connector-iggy",
+    "crates/rustrino-udf-geoip",
+]
+exclude = ["vendor", "bench"]
+
+# Rustrino patch'i: datafusion-table-providers'ın postgres pool init'i
+# `verify_postgres_config` → `verify_ns_lookup_and_tcp_connect` çağrıyor;
+# bu da hickory-resolver init'inde kapalı/firewall'lı ortamlarda fail ediyor.
+# vendor/datafusion-table-providers/core/src/util/ns_lookup.rs no-op patch'li.
+# Detay: vendor/datafusion-table-providers/RUSTRINO_PATCH.md
+[patch.crates-io]
+datafusion-table-providers = { path = "vendor/datafusion-table-providers/core" }
+# Rustrino patch: array_element_to_sql wraps Function/BinaryOp/Case/Cast in
+# ast::Expr::Nested so Postgres sees (regexp_match(...))[1] not regexp_match(...)[1].
+# Fixes SQLSTATE 42601 in federated Alarms/Alarms-History queries (D-19).
+datafusion-sql = { path = "vendor/datafusion-sql" }
+# Rustrino patch: arrow-pg is datafusion-postgres' pgwire result encoder. Upstream
+# 0.13.0 panics (process abort under panic = "abort") on decimal lists, structs with
+# an unencodable field, LargeList/FixedSizeList and binary NUMERIC bind parameters.
+# Detail: vendor/arrow-pg/RUSTRINO_PATCH.md
+arrow-pg = { path = "vendor/arrow-pg" }
+
+[workspace.package]
+version = "0.0.2-alpha"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/mfyuce/rustrino-oss"
+authors = ["Fatih Yuce <mfyuce@gmail.com>"]
+
+[workspace.dependencies]
+anyhow = "1"
+thiserror = "2"
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1" }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+datafusion = { version = "53.1.0", default-features = false }
+axum = "0.8.9"
+datafusion-postgres = "0.16.0"
+reqwest = { version = "0.12", features = ["json"], default-features = true }
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+moka = { version = "0.12", features = ["future"] }
+redis = { version = "0.26", features = ["aio", "tokio-comp", "connection-manager"], default-features = false }
+deadpool-redis = { version = "0.16", default-features = false, features = ["rt_tokio_1"] }
+mockito = "1.7"
+tikv-jemallocator = "0.6"
+tikv-jemalloc-ctl = { version = "0.6", features = ["stats"] }
+mimalloc = "0.1"
+datafusion-functions-json = "0.53.1"
+tokio-util = "0.7"
+futures = "0.3"
+
+[profile.dev]
+# Lokal ~/.cargo/config.toml `incremental = false` set'liyor (disk).
+# rustrino aktif gelistirme — incremental edit-rebuild surecini saglar;
+# debuginfo slim (line-tables-only) global'den miras, sadece incremental
+# override.
+incremental = true
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+# panic = "unwind" per the owner's approval 2026-10-24 (internal notes TBD-39
+# decision 4; was "abort"). Under "abort" any panic reachable from SQL text, a pgwire message or
+# backend data kills the whole pod; half a dozen such paths were found and fixed
+# (R01, P02-P04, the Jinja tag, NUMERIC, the arrow-pg encoder, the Bind format
+# codes). With "unwind" tokio would isolate a task panic: one request or connection
+# dies, the process and the next query live. Evidence, same pre-fix source built
+# both ways: R01 over HTTP and pgwire and the Jinja query all exit 134 with abort;
+# with unwind the request dies and the next query works. The preconditions are in
+# the tree: poison-tolerant locks (rustrino_core::sync), supervised background
+# tasks (rustrino_core::supervise), the panic hook + `rustrino_panics_total`, and
+# the exit-non-zero supervision of the HTTP/pgwire server tasks in main.rs.
+# To revert: change the next line to panic = "abort" and rebuild.
+panic = "unwind"
+strip = true

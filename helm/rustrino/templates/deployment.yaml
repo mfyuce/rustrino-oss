@@ -1,0 +1,115 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "rustrino.fullname" . }}
+  labels:
+    {{- include "rustrino.labels" . | nindent 4 }}
+    app.kubernetes.io/component: server
+spec:
+  replicas: {{ .Values.replicaCount }}
+  strategy:
+    type: {{ .Values.strategy.type }}
+  selector:
+    matchLabels:
+      {{- include "rustrino.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "rustrino.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: server
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    spec:
+      {{- with .Values.securityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: rustrino
+          image: {{ include "rustrino.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - { name: http,   containerPort: 8765 }
+            - { name: pgwire, containerPort: 5433 }
+          env:
+            {{- range $k, $v := .Values.env }}
+            - name: {{ $k }}
+              value: {{ $v | quote }}
+            {{- end }}
+            {{- with .Values.cache }}
+            - name: RUSTRINO_CACHE_BACKEND
+              value: {{ .backend | default "moka" | quote }}
+            {{- if eq (.backend | default "moka") "redis" }}
+            - name: RUSTRINO_REDIS_URL
+              {{- if $.Values.secrets.redisUrlRef }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $.Values.secrets.redisUrlRef.name }}
+                  key:  {{ $.Values.secrets.redisUrlRef.key }}
+              {{- else }}
+              value: {{ .redis.url | default "redis://127.0.0.1:6379" | quote }}
+              {{- end }}
+            - name: RUSTRINO_REDIS_POOL_SIZE
+              value: {{ .redis.poolSize | default 10 | toString | quote }}
+            {{- if .redis.minIdle }}
+            - name: RUSTRINO_REDIS_MIN_IDLE
+              value: {{ .redis.minIdle | toString | quote }}
+            {{- end }}
+            {{- end }}
+            {{- end }}
+            {{- if .Values.secrets.pgPasswordRef }}
+            - name: RUSTRINO_PG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secrets.pgPasswordRef.name }}
+                  key:  {{ .Values.secrets.pgPasswordRef.key }}
+            {{- end }}
+          {{- if .Values.connectors }}
+          volumeMounts:
+            - name: connectors
+              mountPath: /etc/rustrino/connectors
+              readOnly: true
+          {{- end }}
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: {{ .Values.probes.readiness.initialDelaySeconds }}
+            periodSeconds: {{ .Values.probes.readiness.periodSeconds }}
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: {{ .Values.probes.startup.periodSeconds }}
+            failureThreshold: {{ .Values.probes.startup.failureThreshold }}
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: {{ .Values.probes.liveness.initialDelaySeconds }}
+            periodSeconds: {{ .Values.probes.liveness.periodSeconds }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      {{- if .Values.connectors }}
+      volumes:
+        - name: connectors
+          configMap:
+            name: {{ include "rustrino.fullname" . }}-connectors
+      {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

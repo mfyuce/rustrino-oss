@@ -1,0 +1,17 @@
+target
+**/target
+.git
+.github
+chats
+geolocation
+*.mmdb
+*.MMDB
+docker/grafana-data
+docker/postgres-data
+node_modules
+.idea
+.vscode
+*.iml
+.env
+**/*.rs.bk
+Cargo.lock.bak

@@ -1,0 +1,17 @@
+[package]
+name = "rustrino-connector-clickhouse"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "ClickHouse connector — DatabaseCatalogProvider via datafusion-table-providers"
+
+[dependencies]
+rustrino-core = { path = "../rustrino-core" }
+anyhow.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+tracing.workspace = true
+datafusion.workspace = true
+tokio.workspace = true
+datafusion-table-providers = { version = "0.11", features = ["clickhouse"] }

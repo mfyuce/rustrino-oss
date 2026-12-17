@@ -1,0 +1,26 @@
+[package]
+name = "rustrino-connector-mqtt"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "MQTT connector — per-topic ring buffer, snapshot TableProvider, MQTT 3.1.1 + 5.0 (rumqttc)"
+
+[dependencies]
+rustrino-core = { path = "../rustrino-core" }
+rustrino-connector-coap = { path = "../rustrino-connector-coap" }
+anyhow.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+datafusion.workspace = true
+tokio.workspace = true
+# MQTT 3.1.1 + MQTT 5.0
+rumqttc = { version = "0.25", features = ["websocket"] }
+# bytes crate (payload tipi)
+bytes = "1"
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "time"] }
+ciborium = "0.2"

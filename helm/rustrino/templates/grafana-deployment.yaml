@@ -1,0 +1,109 @@
+{{- if .Values.grafana.enabled }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "rustrino.fullname" . }}-grafana
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "rustrino.labels" . | nindent 4 }}
+    app.kubernetes.io/component: grafana
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "rustrino.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: grafana
+  template:
+    metadata:
+      labels:
+        {{- include "rustrino.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: grafana
+    spec:
+      securityContext:
+        fsGroup: 472
+        runAsGroup: 472
+        runAsUser: 472
+      {{- with .Values.grafana.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: grafana
+          image: {{ .Values.grafana.image }}
+          ports:
+            - name: http
+              containerPort: 3000
+          env:
+            - name: GF_SECURITY_ADMIN_USER
+              value: {{ .Values.grafana.adminUser | quote }}
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              value: {{ .Values.grafana.adminPassword | quote }}
+            - name: GF_USERS_ALLOW_SIGN_UP
+              value: "false"
+            - name: GF_PATHS_PROVISIONING
+              value: /etc/grafana/provisioning
+            {{- if .Values.grafana.pluginsPath }}
+            - name: GF_PATHS_PLUGINS
+              value: {{ .Values.grafana.pluginsPath | quote }}
+            {{- end }}
+            {{- if .Values.grafana.allowUnsignedPlugins }}
+            - name: GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS
+              value: {{ .Values.grafana.allowUnsignedPlugins | quote }}
+            {{- end }}
+            {{- if .Values.grafana.dataproxyTimeout }}
+            - name: GF_DATAPROXY_TIMEOUT
+              value: {{ .Values.grafana.dataproxyTimeout | quote }}
+            {{- end }}
+          volumeMounts:
+            - name: provisioning
+              mountPath: /etc/grafana/provisioning/datasources/rustrino.yaml
+              subPath: datasources/datasources.yaml
+              readOnly: true
+            - name: provisioning
+              mountPath: /etc/grafana/provisioning/dashboards/rustrino.yaml
+              subPath: dashboards/dashboards.yaml
+              readOnly: true
+            {{- if .Values.grafana.dashboards }}
+            - name: dashboards
+              mountPath: /var/lib/grafana/dashboards/rustrino
+              readOnly: false
+            {{- end }}
+            {{- if .Values.grafana.persistence.enabled }}
+            - name: grafana-storage
+              mountPath: /var/lib/grafana
+            {{- end }}
+          resources:
+            {{- toYaml .Values.grafana.resources | nindent 12 }}
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 30
+            periodSeconds: 30
+      volumes:
+        - name: provisioning
+          configMap:
+            name: {{ include "rustrino.fullname" . }}-grafana-provisioning
+            items:
+              - key: datasources.yaml
+                path: datasources/datasources.yaml
+              - key: dashboards.yaml
+                path: dashboards/dashboards.yaml
+        {{- if .Values.grafana.dashboards }}
+        - name: dashboards
+          configMap:
+            name: {{ include "rustrino.fullname" . }}-grafana-dashboards
+        {{- end }}
+        {{- if .Values.grafana.persistence.enabled }}
+        - name: grafana-storage
+          persistentVolumeClaim:
+            claimName: {{ include "rustrino.fullname" . }}-grafana-storage
+        {{- end }}
+{{- end }}

@@ -1,0 +1,46 @@
+# RUSTRINO: offline test runner for the vendored arrow-pg (see ../RUSTRINO_PATCH.md).
+#
+# `cargo test` inside ../ resolves the crate stand-alone, which needs the optional
+# postgis dependencies (geo-postgis, geoarrow, ...) that are not in an offline
+# registry cache, and cargo refuses to test a non-member package that has
+# dev-dependencies. This manifest compiles ../src/lib.rs (the vendored sources
+# themselves, unit tests included) with the same non-postgis dependencies and the
+# `arrow` + `datafusion` features (the production build uses `datafusion`).
+#
+#   cd vendor/arrow-pg/offline-tests
+#   cp ../../../Cargo.lock .        # same dependency versions as the server (git-ignored)
+#   RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=<scratch> cargo test --offline --lib -- --test-threads=1
+[package]
+name = "arrow-pg-offline-tests"
+version = "0.13.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "arrow_pg"
+path = "../src/lib.rs"
+
+[features]
+default = ["arrow", "datafusion"]
+arrow = ["dep:arrow"]
+datafusion = ["dep:datafusion"]
+# declared only so that cfg(feature = "postgis") is a known cfg; never enabled here
+postgis = []
+
+[dependencies]
+arrow = { version = "58", optional = true }
+arrow-schema = "58"
+bytes = "1.11.1"
+chrono = { version = "0.4", features = ["std"] }
+datafusion = { version = "53", optional = true }
+futures = "0.3"
+pg_interval = { version = "0.5.1", package = "pg_interval_2" }
+pgwire = { version = "0.38", default-features = false, features = ["server-api", "pg-ext-types"] }
+postgres-types = "0.2"
+rust_decimal = { version = "1.41", features = ["db-postgres"] }
+
+[workspace]
+
+# the root workspace patches datafusion-sql too; the offline cache only has that copy
+[patch.crates-io]
+datafusion-sql = { path = "../../datafusion-sql" }

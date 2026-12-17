@@ -1,0 +1,14 @@
+[package]
+name = "rustrino-connector-csv"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "CSV connector — local CSV files as <catalog>.public.<filename> tables"
+
+[dependencies]
+rustrino-core = { path = "../rustrino-core" }
+anyhow.workspace = true
+async-trait.workspace = true
+datafusion = { workspace = true, default-features = false, features = ["unicode_expressions", "sql"] }
+tracing.workspace = true

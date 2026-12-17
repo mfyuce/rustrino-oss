@@ -1,0 +1,30 @@
+{
+  "kind": "openapi",
+  "catalog": "oa",
+  "options": {
+    "url": "https://api.example.com/v1",
+    "connect_timeout_ms": 5000,
+    "read_timeout_ms": 15000,
+
+    "auth_bearer_env": "MY_API_TOKEN",
+
+    "_auth_jwt_note": "Tanımlıysa statik bearer'dan ÖNCELIKLIDIR. grant_type: password|client_credentials. Refresh: response'ta refresh_token varsa onunla, yoksa orijinal grant tekrar çalışır. body_format: form (OAuth2 standart) veya json (non-OAuth2 login API'leri). Field override'lar (access_token_field/expires_in_field/refresh_token_field) yaygın camelCase varyantları için. refresh_threshold_secs default 60.",
+    "auth_jwt": {
+      "token_url": "https://api.example.com/oauth/token",
+      "grant_type": "password",
+      "body_format": "form",
+      "username_env": "MYAPI_USER",
+      "password_env": "MYAPI_PASS",
+      "scope": "read:posts",
+      "refresh_threshold_secs": 60
+    },
+
+    "headers": {
+      "X-Api-Version": "2026-04-01"
+    },
+
+    "_v2_note": "spec_path veya spec_url verilirse OpenAPI 3.x parse edilir; parametresiz GET endpoint'leri <catalog>.default.<table> olarak otomatik register edilir (eager probe fetch + JSON flatten). spec_path öncelikli; ikisi de yoksa V2 skip edilir, sadece V1 oa_get TVF aktiftir.",
+    "spec_path": "/etc/rustrino/myapi-spec.json",
+    "spec_url": "https://api.example.com/v1/openapi.json"
+  }
+}

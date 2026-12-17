@@ -1,0 +1,25 @@
+[package]
+name = "rustrino-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Connector trait, config, ortak Arrow/DataFusion yardımcıları"
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+datafusion = { workspace = true, default-features = false, features = ["unicode_expressions", "sql"] }
+# rt + macros: tokio::spawn / select! in registry.rs and supervise.rs (they
+# were only enabled through feature unification before).
+tokio = { workspace = true, features = ["sync", "time", "rt", "macros"] }
+# FutureExt::catch_unwind (supervise::catch_panic); already in Cargo.lock.
+futures.workspace = true
+
+[dev-dependencies]
+# test-util: paused clock for the supervisor backoff tests.
+tokio = { workspace = true, features = ["sync", "time", "rt", "macros", "test-util"] }

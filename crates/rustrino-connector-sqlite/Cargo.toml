@@ -1,0 +1,15 @@
+[package]
+name = "rustrino-connector-sqlite"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "SQLite read-only connector — DatabaseCatalogProvider via datafusion-table-providers"
+
+[dependencies]
+rustrino-core = { path = "../rustrino-core" }
+anyhow.workspace = true
+async-trait.workspace = true
+datafusion.workspace = true
+datafusion-table-providers = { version = "0.11", features = ["sqlite"] }
+tracing.workspace = true

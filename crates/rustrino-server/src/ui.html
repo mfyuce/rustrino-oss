@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rustrino UI</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f1117; color: #e2e8f0; min-height: 100vh; }
+  header { background: #1a1d27; border-bottom: 1px solid #2d3148; padding: 14px 24px; display: flex; align-items: center; gap: 16px; }
+  header h1 { font-size: 1.1rem; font-weight: 600; color: #a78bfa; letter-spacing: .02em; }
+  .badge { background: #2d3148; color: #94a3b8; font-size: .7rem; padding: 2px 8px; border-radius: 999px; }
+  .badge.live { background: #14532d; color: #4ade80; }
+  /* Tabs */
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid #2d3148; background: #1a1d27; padding: 0 24px; }
+  .tab { padding: 10px 20px; font-size: .82rem; color: #64748b; cursor: pointer; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+  .tab:hover { color: #94a3b8; }
+  .tab.active { color: #a78bfa; border-bottom-color: #a78bfa; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  main { max-width: 1300px; margin: 0 auto; padding: 24px 16px; display: grid; gap: 24px; }
+  section { background: #1a1d27; border: 1px solid #2d3148; border-radius: 10px; overflow: hidden; }
+  section h2 { font-size: .85rem; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: .08em; padding: 14px 20px; border-bottom: 1px solid #2d3148; display: flex; align-items: center; gap: 10px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; animation: pulse 1.4s infinite; display: inline-block; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+  table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+  th { text-align: left; padding: 8px 14px; color: #64748b; font-weight: 500; border-bottom: 1px solid #2d3148; white-space: nowrap; }
+  td { padding: 9px 14px; border-bottom: 1px solid #1e2133; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr.data-row:hover td { background: #1e2133; cursor: pointer; }
+  .sql-cell { font-family: 'Cascadia Code', 'Fira Mono', monospace; font-size: .76rem; color: #a5b4fc; max-width: 380px; word-break: break-all; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .7rem; font-weight: 600; }
+  .pill-ok { background: #14532d; color: #4ade80; }
+  .pill-error { background: #450a0a; color: #fca5a5; }
+  .pill-running { background: #1e3a5f; color: #60a5fa; }
+  .pill-cancelled { background: #3b2a4a; color: #c084fc; }
+  .pill-http { background: #1e3a5f; color: #7dd3fc; }
+  .pill-pgwire { background: #2a3b1e; color: #86efac; }
+  .cancel-btn { background: #7c3aed22; border: 1px solid #7c3aed; color: #a78bfa; padding: 3px 10px; border-radius: 5px; font-size: .72rem; cursor: pointer; transition: background .15s; }
+  .cancel-btn:hover { background: #7c3aed55; }
+  .empty { text-align: center; padding: 32px; color: #475569; font-size: .85rem; }
+  /* Stats grid */
+  #stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; padding: 16px; }
+  .stat-card { background: #0f1117; border: 1px solid #2d3148; border-radius: 8px; padding: 14px 16px; }
+  .stat-label { font-size: .7rem; color: #64748b; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .stat-value { font-size: 1.25rem; font-weight: 700; color: #e2e8f0; font-variant-numeric: tabular-nums; }
+  .stat-value.accent { color: #a78bfa; }
+  /* Detail row */
+  tr.detail-row td { padding: 0; border-bottom: 1px solid #2d3148; }
+  .detail-box { background: #0f1117; padding: 14px 20px; font-size: .8rem; display: grid; gap: 10px; }
+  .detail-sql { font-family: 'Cascadia Code', 'Fira Mono', monospace; font-size: .76rem; color: #c4b5fd; word-break: break-all; white-space: pre-wrap; max-height: 200px; overflow-y: auto; background: #1a1d27; border: 1px solid #2d3148; border-radius: 6px; padding: 10px 14px; }
+  .timing-row { display: flex; gap: 20px; flex-wrap: wrap; }
+  .timing-item { display: flex; flex-direction: column; gap: 2px; }
+  .timing-item .t-label { font-size: .68rem; color: #64748b; text-transform: uppercase; letter-spacing: .05em; }
+  .timing-item .t-val { font-size: .95rem; font-weight: 700; color: #7dd3fc; }
+  .timing-item .t-desc { font-size: .68rem; color: #475569; }
+  /* Memory section */
+  .mem-toolbar { padding: 12px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #2d3148; }
+  .mem-btn { background: #2d3148; border: 1px solid #3d4168; color: #a78bfa; padding: 5px 14px; border-radius: 6px; font-size: .78rem; cursor: pointer; }
+  .mem-btn:hover { background: #3d4168; }
+  .mem-summary { display: flex; gap: 20px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid #2d3148; font-size: .82rem; }
+  .mem-sum-item { display: flex; gap: 6px; align-items: baseline; }
+  .mem-sum-val { font-weight: 700; color: #a78bfa; }
+  .mem-sum-lbl { color: #64748b; font-size: .75rem; }
+  #mem-container { padding: 0; }
+  /* Sparklines */
+  .spark-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 16px; }
+  @media (max-width: 640px) { .spark-grid { grid-template-columns: 1fr; } }
+  .spark-card { background: #0f1117; border: 1px solid #2d3148; border-radius: 8px; padding: 14px 16px; }
+  .spark-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .spark-title { font-size: .7rem; color: #64748b; text-transform: uppercase; letter-spacing: .06em; }
+  .spark-cur { font-size: 1.15rem; font-weight: 700; color: #e2e8f0; font-variant-numeric: tabular-nums; }
+  .spark-cur span { font-size: .7rem; color: #64748b; margin-left: 2px; }
+  svg.sparkline { display: block; width: 100%; height: 48px; overflow: visible; }
+  /* Error bar */
+  #error-bar { display: none; background: #450a0a; color: #fca5a5; padding: 8px 20px; font-size: .8rem; }
+  footer { text-align: center; padding: 20px; color: #334155; font-size: .72rem; }
+  /* Num col right-align */
+  td.num { text-align: right; font-variant-numeric: tabular-nums; color: #94a3b8; }
+  th.num { text-align: right; }
+</style>
+</head>
+<body>
+<div id="error-bar"></div>
+<header>
+  <h1>&#9654; Rustrino UI</h1>
+  <span class="badge live" id="conn-badge">connecting…</span>
+  <span class="badge" id="version-badge">v?</span>
+  <span style="margin-left:auto;font-size:.75rem;color:#475569">auto-refresh 2s</span>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('queries')">Queries</div>
+  <div class="tab" onclick="switchTab('memory')">Memory</div>
+</div>
+
+<!-- Queries tab -->
+<div id="tab-queries" class="tab-content active">
+<main>
+  <!-- Stats row -->
+  <section>
+    <h2>Metrics</h2>
+    <div id="stats-grid">
+      <div class="stat-card"><div class="stat-label">Queries total</div><div class="stat-value accent" id="m-total">—</div></div>
+      <div class="stat-card"><div class="stat-label">Failures</div><div class="stat-value" id="m-fail">—</div></div>
+      <div class="stat-card"><div class="stat-label">In-flight</div><div class="stat-value accent" id="m-inflight">—</div></div>
+      <div class="stat-card"><div class="stat-label">Avg latency</div><div class="stat-value" id="m-avg">—</div></div>
+      <div class="stat-card"><div class="stat-label">RSS memory</div><div class="stat-value" id="m-rss">—</div></div>
+      <div class="stat-card"><div class="stat-label">Cache backend</div><div class="stat-value" id="m-backend" style="font-size:.95rem">—</div></div>
+      <div class="stat-card"><div class="stat-label">Cache hits</div><div class="stat-value" id="m-hits">—</div></div>
+      <div class="stat-card"><div class="stat-label">Cache misses</div><div class="stat-value" id="m-miss">—</div></div>
+      <div class="stat-card"><div class="stat-label">Cache TTL</div><div class="stat-value" id="m-ttl">—</div></div>
+      <div class="stat-card" id="m-pool-card" style="display:none"><div class="stat-label">Redis pool avail</div><div class="stat-value" id="m-pool">—</div></div>
+      <div class="stat-card" id="m-wait-card" style="display:none"><div class="stat-label">Redis waiting</div><div class="stat-value" id="m-wait">—</div></div>
+    </div>
+  </section>
+
+  <!-- Historical sparklines -->
+  <section>
+    <h2>Activity <span style="font-size:.72rem;font-weight:400;color:#475569">last 2 min</span></h2>
+    <div class="spark-grid">
+      <div class="spark-card">
+        <div class="spark-header">
+          <span class="spark-title">Queries / interval</span>
+          <span class="spark-cur" id="spark-qps-cur">—</span>
+        </div>
+        <svg class="sparkline" id="spark-qps-svg" viewBox="0 0 300 48" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="spark-card">
+        <div class="spark-header">
+          <span class="spark-title">Avg latency</span>
+          <span class="spark-cur" id="spark-lat-cur">—</span>
+        </div>
+        <svg class="sparkline" id="spark-lat-svg" viewBox="0 0 300 48" preserveAspectRatio="none"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Running queries -->
+  <section>
+    <h2><span class="dot"></span> Running queries <span id="running-count" class="badge">0</span></h2>
+    <div id="running-container">
+      <p class="empty">No queries running.</p>
+    </div>
+  </section>
+
+  <!-- Recent history -->
+  <section>
+    <h2>Recent queries <span id="history-count" class="badge">0</span> <span style="font-size:.72rem;font-weight:400;color:#475569;margin-left:4px">click row for detail</span></h2>
+    <div id="history-container">
+      <p class="empty">No completed queries yet.</p>
+    </div>
+  </section>
+</main>
+</div>
+
+<!-- Memory tab -->
+<div id="tab-memory" class="tab-content">
+<main>
+  <!-- jemalloc allocator stats -->
+  <section>
+    <h2>jemalloc allocator stats <span style="font-size:.72rem;font-weight:400;color:#475569">tikv-jemalloc-ctl — actual heap accounting</span></h2>
+    <div class="mem-toolbar">
+      <button class="mem-btn" onclick="loadMem()">Refresh</button>
+      <button class="mem-btn" onclick="loadMemPurge()" style="color:#fca5a5;border-color:#7f1d1d" title="Force jemalloc to release dirty pages back to OS">Purge arenas + Refresh</button>
+      <span id="mem-ts" style="font-size:.75rem;color:#475569"></span>
+    </div>
+    <div class="mem-summary" id="mem-summary-proc"></div>
+    <div id="mem-jemalloc-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding:14px 16px;border-top:1px solid #2d3148"></div>
+  </section>
+  <!-- smaps mappings -->
+  <section>
+    <h2>Mappings <span style="font-size:.72rem;font-weight:400;color:#475569">/proc/self/smaps — grouped by library, top 30</span></h2>
+    <div id="mem-container"><p class="empty">Click Refresh above to load memory map.</p></div>
+  </section>
+  <!-- anonymous arena detail -->
+  <section id="mem-arenas-section" style="display:none">
+    <h2>Anonymous arenas <span style="font-size:.72rem;font-weight:400;color:#475569">individual mmap regions (jemalloc arenas, thread stacks, async state) ≥ 64 KB virtual</span></h2>
+    <div id="mem-arenas-container"></div>
+  </section>
+</main>
+</div>
+
+<footer>Rustrino operator UI &mdash; G-08</footer>
+
+<script>
+const fmtMs = ms => ms == null ? '—' : ms < 1000 ? ms+'ms' : (ms/1000).toFixed(2)+'s';
+const fmtBytes = b => {
+  if (!b) return '—';
+  if (b < 1024) return b+' B';
+  if (b < 1024*1024) return (b/1024).toFixed(0)+' KB';
+  return (b/1024/1024).toFixed(1)+' MB';
+};
+const fmtKB = kb => {
+  if (!kb) return '—';
+  if (kb < 1024) return kb+' KB';
+  return (kb/1024).toFixed(1)+' MB';
+};
+const fmtNum = n => n == null ? '—' : Number(n).toLocaleString();
+const ts2time = ms => new Date(ms).toLocaleTimeString();
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// Tab switching
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', ['queries','memory'][i] === name));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if (name === 'memory') loadMem();
+}
+
+// Click-to-expand detail tracking
+const expandedIds = new Set();
+
+function toggleDetail(id) {
+  if (expandedIds.has(id)) expandedIds.delete(id);
+  else expandedIds.add(id);
+  renderHistoryWithData(lastHistoryData);
+}
+
+let lastHistoryData = [];
+
+function pillStatus(s) {
+  const cls = {ok:'ok',error:'error',running:'running',cancelled:'cancelled'}[s] || 'error';
+  return `<span class="pill pill-${cls}">${s}</span>`;
+}
+function pillSource(s) {
+  const cls = s === 'http' ? 'http' : 'pgwire';
+  return `<span class="pill pill-${cls}">${s}</span>`;
+}
+
+function renderRunning(rows) {
+  const el = document.getElementById('running-container');
+  document.getElementById('running-count').textContent = rows.length;
+  if (!rows.length) { el.innerHTML = '<p class="empty">No queries running.</p>'; return; }
+  el.innerHTML = `<table>
+    <thead><tr><th>ID</th><th>Source</th><th>Started</th><th>Elapsed</th><th>SQL</th><th></th></tr></thead>
+    <tbody>${rows.map(r => `<tr>
+      <td style="font-family:monospace;font-size:.72rem;color:#64748b">${r.id}</td>
+      <td>${pillSource(r.source)}</td>
+      <td>${ts2time(r.started_ms)}</td>
+      <td>${fmtMs(r.elapsed_ms)}</td>
+      <td class="sql-cell">${escHtml(r.sql)}</td>
+      <td><button class="cancel-btn" onclick="cancelQuery('${r.id}')">Cancel</button></td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+function renderHistoryWithData(rows) {
+  lastHistoryData = rows;
+  const el = document.getElementById('history-container');
+  document.getElementById('history-count').textContent = rows.length;
+  if (!rows.length) { el.innerHTML = '<p class="empty">No completed queries yet.</p>'; return; }
+
+  const rowsHtml = rows.slice(0,50).map(r => {
+    const expanded = expandedIds.has(r.id);
+    const dataRow = `<tr class="data-row" onclick="toggleDetail('${r.id}')">
+      <td style="font-family:monospace;font-size:.72rem;color:#64748b">${r.id}</td>
+      <td>${pillStatus(r.status)}</td>
+      <td>${pillSource(r.source)}</td>
+      <td>${ts2time(r.started_ms)}</td>
+      <td class="num">${fmtMs(r.plan_ms > 0 ? r.plan_ms : null)}</td>
+      <td class="num">${fmtMs(r.exec_ms > 0 ? r.exec_ms : null)}</td>
+      <td class="num">${fmtNum(r.row_count)}</td>
+      <td class="sql-cell">${escHtml(r.sql)}</td>
+    </tr>`;
+
+    if (!expanded) return dataRow;
+
+    const detailRow = `<tr class="detail-row">
+      <td colspan="8">
+        <div class="detail-box">
+          <div class="timing-row">
+            <div class="timing-item">
+              <span class="t-label">Plan</span>
+              <span class="t-val">${fmtMs(r.plan_ms > 0 ? r.plan_ms : null)}</span>
+              <span class="t-desc">ctx.sql() + optimizer</span>
+            </div>
+            <div class="timing-item">
+              <span class="t-label">Exec / Stream</span>
+              <span class="t-val">${fmtMs(r.exec_ms > 0 ? r.exec_ms : null)}</span>
+              <span class="t-desc">fetch + serialize</span>
+            </div>
+            <div class="timing-item">
+              <span class="t-label">Response sent</span>
+              <span class="t-val">${fmtMs(r.duration_ms)}</span>
+              <span class="t-desc">plan + stream-init</span>
+            </div>
+            <div class="timing-item">
+              <span class="t-label">Rows</span>
+              <span class="t-val">${fmtNum(r.row_count)}</span>
+              <span class="t-desc">returned</span>
+            </div>
+            <div class="timing-item">
+              <span class="t-label">Source</span>
+              <span class="t-val">${pillSource(r.source)}</span>
+              <span class="t-desc">&nbsp;</span>
+            </div>
+            <div class="timing-item">
+              <span class="t-label">Status</span>
+              <span class="t-val">${pillStatus(r.status)}</span>
+              <span class="t-desc">&nbsp;</span>
+            </div>
+          </div>
+          <div class="detail-sql">${escHtml(r.sql)}</div>
+        </div>
+      </td>
+    </tr>`;
+    return dataRow + detailRow;
+  }).join('');
+
+  el.innerHTML = `<table>
+    <thead><tr>
+      <th>ID</th><th>Status</th><th>Source</th><th>Started</th>
+      <th class="num">Plan</th><th class="num">Exec</th><th class="num">Rows</th>
+      <th>SQL</th>
+    </tr></thead>
+    <tbody>${rowsHtml}</tbody>
+  </table>`;
+}
+
+function parseMetric(text, name) {
+  const re = new RegExp(`^${name}(?:\\{[^}]*\\})?\\s+(\\S+)`, 'm');
+  const m = text.match(re);
+  return m ? parseFloat(m[1]) : null;
+}
+
+async function fetchQueries() {
+  const r = await fetch('/api/queries');
+  if (!r.ok) throw new Error('queries fetch failed');
+  return r.json();
+}
+
+async function fetchMetrics() {
+  const r = await fetch('/metrics');
+  if (!r.ok) throw new Error('metrics fetch failed');
+  return r.text();
+}
+
+async function fetchVersion() {
+  const r = await fetch('/version');
+  return r.ok ? (await r.text()).trim() : '?';
+}
+
+async function cancelQuery(id) {
+  const r = await fetch(`/api/queries/${id}`, {method:'DELETE'});
+  const txt = await r.text();
+  if (!r.ok && r.status !== 404) showError('Cancel failed: '+txt);
+}
+
+function showError(msg) {
+  const bar = document.getElementById('error-bar');
+  bar.textContent = msg;
+  bar.style.display = 'block';
+  setTimeout(() => { bar.style.display='none'; }, 5000);
+}
+
+function setMetric(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+
+// ── Historical ring buffer (60 slots × 2s = 120 s) ──────────────────────────
+const RING = 60;
+const ringTotal = new Array(RING).fill(null);   // cumulative query_total snapshots
+const ringDur   = new Array(RING).fill(null);   // cumulative duration_ms_sum snapshots
+const ringTs    = new Array(RING).fill(null);
+let ringIdx = 0;
+
+function pushRing(total, dur) {
+  ringTotal[ringIdx] = total;
+  ringDur[ringIdx]   = dur;
+  ringTs[ringIdx]    = Date.now();
+  ringIdx = (ringIdx + 1) % RING;
+}
+
+function ringDeltas() {
+  // Return array of {qps, avgMs} per filled slot (delta vs previous)
+  const out = [];
+  for (let i = 0; i < RING; i++) {
+    const cur  = (ringIdx - 1 - i + RING) % RING;
+    const prev = (cur - 1 + RING) % RING;
+    if (ringTotal[cur] === null || ringTotal[prev] === null) continue;
+    const dq = Math.max(0, ringTotal[cur] - ringTotal[prev]);
+    const dd = Math.max(0, ringDur[cur]   - ringDur[prev]);
+    out.unshift({ qps: dq, avgMs: dq > 0 ? dd / dq : 0 });
+  }
+  return out;
+}
+
+function sparkPath(vals, svgW, svgH, color) {
+  if (!vals.length) return '';
+  const maxV = Math.max(...vals, 1);
+  const pts = vals.map((v, i) => {
+    const x = (i / (vals.length - 1 || 1)) * svgW;
+    const y = svgH - (v / maxV) * (svgH - 4) - 2;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  return `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <polygon points="${pts} ${svgW},${svgH} 0,${svgH}" fill="${color}" fill-opacity="0.12"/>`;
+}
+
+function renderSpark(svgId, curId, vals, color, fmt) {
+  const svg = document.getElementById(svgId);
+  if (!svg) return;
+  if (!vals.length) { svg.innerHTML = ''; return; }
+  svg.innerHTML = sparkPath(vals, 300, 48, color);
+  const cur = vals[vals.length - 1];
+  const el = document.getElementById(curId);
+  if (el) el.innerHTML = fmt(cur);
+}
+
+function updateSparks(total, dur) {
+  pushRing(total, dur);
+  const deltas = ringDeltas();
+  renderSpark('spark-qps-svg', 'spark-qps-cur', deltas.map(d => d.qps), '#a78bfa',
+    v => `${v}<span>/ 2s</span>`);
+  renderSpark('spark-lat-svg', 'spark-lat-cur', deltas.map(d => d.avgMs), '#60a5fa',
+    v => `${v > 0 ? fmtMs(Math.round(v)) : '—'}`);
+}
+
+async function refresh() {
+  try {
+    const [data, metricsText] = await Promise.all([fetchQueries(), fetchMetrics()]);
+    document.getElementById('conn-badge').textContent = 'live';
+    document.getElementById('error-bar').style.display = 'none';
+
+    renderRunning(data.running || []);
+    renderHistoryWithData(data.history || []);
+
+    const total = parseMetric(metricsText, 'rustrino_query_total');
+    const fail  = parseMetric(metricsText, 'rustrino_query_fail_total');
+    const dur   = parseMetric(metricsText, 'rustrino_query_duration_ms_sum');
+    const inflight = parseMetric(metricsText, 'rustrino_query_in_flight');
+    const rss   = parseMetric(metricsText, 'rustrino_proc_rss_bytes');
+    const hits  = parseMetric(metricsText, 'rustrino_qw_cache_hits');
+    const miss  = parseMetric(metricsText, 'rustrino_qw_cache_misses');
+    const poolAvail = parseMetric(metricsText, 'rustrino_redis_pool_available');
+    const poolWait  = parseMetric(metricsText, 'rustrino_redis_pool_waiting');
+
+    updateSparks(total || 0, dur || 0);
+
+    setMetric('m-total', fmtNum(total));
+    setMetric('m-fail', fmtNum(fail));
+    setMetric('m-inflight', fmtNum(inflight));
+    setMetric('m-avg', total > 0 ? fmtMs(Math.round(dur/total)) : '—');
+    setMetric('m-rss', fmtBytes(rss));
+    setMetric('m-hits', fmtNum(hits));
+    setMetric('m-miss', fmtNum(miss));
+
+    const backendMatch = metricsText.match(/rustrino_qw_cache_backend\{backend="([^"]+)"\}/);
+    setMetric('m-backend', backendMatch ? backendMatch[1] : '—');
+
+    const ttl = parseMetric(metricsText, 'rustrino_qw_cache_ttl_secs');
+    setMetric('m-ttl', ttl != null ? (ttl === 0 ? 'off' : ttl+'s') : '—');
+
+    if (poolAvail !== null) {
+      document.getElementById('m-pool-card').style.display = '';
+      setMetric('m-pool', fmtNum(poolAvail));
+    }
+    if (poolWait !== null) {
+      document.getElementById('m-wait-card').style.display = '';
+      setMetric('m-wait', fmtNum(poolWait));
+    }
+
+  } catch(e) {
+    document.getElementById('conn-badge').textContent = 'offline';
+    showError('Refresh error: '+e.message);
+  }
+}
+
+async function loadMemPurge() { await loadMem(true); }
+
+async function loadMem(purge = false) {
+  try {
+    const url = purge ? '/api/mem?purge=1' : '/api/mem';
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('mem fetch failed');
+    const data = await r.json();
+    document.getElementById('mem-ts').textContent = (purge ? '[purged] ' : '') + 'loaded ' + new Date().toLocaleTimeString();
+
+    // Proc summary bar
+    document.getElementById('mem-summary-proc').innerHTML = `
+      <div class="mem-sum-item"><span class="mem-sum-val">${fmtBytes(data.proc_rss_bytes)}</span><span class="mem-sum-lbl">proc RSS</span></div>
+      <div class="mem-sum-item"><span class="mem-sum-val">${fmtBytes(data.proc_vsz_bytes)}</span><span class="mem-sum-lbl">proc VSZ</span></div>
+      <div class="mem-sum-item"><span class="mem-sum-val">${fmtKB(data.smaps_total_rss_kb)}</span><span class="mem-sum-lbl">smaps RSS sum</span></div>
+    `;
+
+    // jemalloc stats cards
+    const je = data.jemalloc || {};
+    const jeCards = [
+      { lbl: 'allocated', val: fmtBytes(je.allocated_bytes), tip: 'Bytes actually in use by application code' },
+      { lbl: 'active',    val: fmtBytes(je.active_bytes),    tip: 'Bytes in active jemalloc pages (≥ allocated)' },
+      { lbl: 'resident',  val: fmtBytes(je.resident_bytes),  tip: 'Physical bytes held by jemalloc (active + dirty + muzzy)' },
+      { lbl: 'retained',  val: fmtBytes(je.retained_bytes),  tip: 'Virtual bytes returned to OS but kept mapped' },
+      { lbl: 'overhead',  val: fmtBytes(je.overhead_bytes),  tip: 'resident − allocated: fragmentation + dirty decay buffer' },
+      { lbl: 'frag %',    val: (je.fragmentation_pct || 0)+'%', tip: '(resident − allocated) / resident × 100' },
+    ].map(c => `<div class="stat-card" title="${c.tip}">
+      <div class="stat-label">${c.lbl}</div>
+      <div class="stat-value${c.lbl === 'allocated' ? ' accent' : ''}">${c.val}</div>
+    </div>`).join('');
+    document.getElementById('mem-jemalloc-grid').innerHTML = jeCards;
+
+    // Smaps mappings table
+    const maxRss = Math.max(...(data.mappings||[]).map(m=>m.rss_kb), 1);
+    const rows = (data.mappings || []).map(m => `<tr>
+      <td style="font-family:monospace;font-size:.78rem">${escHtml(m.label)}</td>
+      <td class="num">${fmtKB(m.rss_kb)}</td>
+      <td class="num">${fmtKB(m.size_kb)}</td>
+      <td class="num">${fmtKB(m.private_dirty_kb)}</td>
+      <td>
+        <div style="background:#2d3148;border-radius:3px;height:8px;width:100%;max-width:160px">
+          <div style="background:#7c3aed;border-radius:3px;height:8px;width:${Math.min(100,(m.rss_kb/maxRss*100)).toFixed(1)}%"></div>
+        </div>
+      </td>
+    </tr>`).join('');
+    document.getElementById('mem-container').innerHTML = `<table>
+      <thead><tr><th>Mapping</th><th class="num">RSS</th><th class="num">Virtual</th><th class="num">Private Dirty</th><th>Share</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+
+    // Anonymous arena detail
+    const arenas = data.anon_arenas || [];
+    if (arenas.length) {
+      document.getElementById('mem-arenas-section').style.display = '';
+      const maxVsz = Math.max(...arenas.map(a=>a.size_kb), 1);
+      const arows = arenas.map(a => {
+        const isSizeRssGap = a.size_kb > a.rss_kb * 4;
+        const color = isSizeRssGap ? '#fbbf24' : '#7c3aed';
+        return `<tr title="addr: ${a.addr}">
+          <td style="font-family:monospace;font-size:.72rem;color:#64748b">${a.addr.split('-')[0]}</td>
+          <td class="num">${fmtKB(a.size_kb)}</td>
+          <td class="num">${fmtKB(a.rss_kb)}</td>
+          <td class="num" style="color:${a.private_dirty_kb>256?'#fca5a5':'inherit'}">${fmtKB(a.private_dirty_kb)}</td>
+          <td>
+            <div style="background:#2d3148;border-radius:3px;height:8px;width:100%;max-width:140px">
+              <div style="background:${color};border-radius:3px;height:8px;width:${Math.min(100,a.size_kb/maxVsz*100).toFixed(1)}%"></div>
+            </div>
+          </td>
+          <td style="font-size:.7rem;color:#64748b">${isSizeRssGap ? '⚠ pre-reserved' : 'resident'}</td>
+        </tr>`;
+      }).join('');
+      document.getElementById('mem-arenas-container').innerHTML = `
+        <p style="padding:8px 20px;font-size:.75rem;color:#475569">
+          Yellow = virtual reserved but mostly not resident (jemalloc pre-reserved arenas, tokio thread stacks). Purple = resident. High private_dirty = actively used by allocator.
+        </p>
+        <table>
+          <thead><tr><th>Base addr</th><th class="num">Virtual</th><th class="num">RSS</th><th class="num">Dirty</th><th>Bar (VSZ)</th><th>Type</th></tr></thead>
+          <tbody>${arows}</tbody>
+        </table>`;
+    } else {
+      document.getElementById('mem-arenas-section').style.display = 'none';
+    }
+  } catch(e) {
+    showError('Memory load error: '+e.message);
+  }
+}
+
+// Init
+(async () => {
+  const ver = await fetchVersion().catch(() => '?');
+  document.getElementById('version-badge').textContent = ver;
+})();
+
+refresh();
+setInterval(refresh, 2000);
+</script>
+</body>
+</html>

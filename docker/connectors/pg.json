@@ -1,0 +1,14 @@
+{
+  "kind": "postgres",
+  "catalog": "pg",
+  "options": {
+    "params": {
+      "host": "host.docker.internal",
+      "user": "postgres",
+      "db": "postgres",
+      "port": "5432",
+      "sslmode": "disable"
+    },
+    "password_env": "RUSTRINO_PG_PASSWORD"
+  }
+}

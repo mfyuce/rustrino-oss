@@ -1,0 +1,18 @@
+[package]
+name = "rustrino-connector-duckdb"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "DuckDB connector — lokal/dosya tabanlı analitik veritabanı, Parquet/CSV/S3 okuma"
+
+[dependencies]
+rustrino-core = { path = "../rustrino-core" }
+anyhow.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+tracing.workspace = true
+datafusion.workspace = true
+tokio.workspace = true
+datafusion-table-providers = { version = "0.11", features = ["duckdb"] }
+duckdb = { version = "=1.4.4", package = "spiceai_duckdb_fork", features = ["bundled"] }

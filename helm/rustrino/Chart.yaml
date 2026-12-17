@@ -1,0 +1,21 @@
+apiVersion: v2
+name: rustrino
+description: Rust federated SQL engine (DataFusion + pgwire). Single-instance.
+type: application
+version: 0.1.0
+appVersion: "0.0.1-alpha"
+keywords:
+  - rust
+  - datafusion
+  - pgwire
+  - federated-sql
+  - quickwit
+  - postgresql
+  - prometheus
+  - openapi
+home: https://github.com/mfyuce/rustrino-oss
+sources:
+  - https://github.com/mfyuce/rustrino-oss
+maintainers:
+  - name: mfyuce
+    email: mfyuce@gmail.com

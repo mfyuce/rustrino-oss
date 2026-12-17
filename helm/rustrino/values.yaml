@@ -1,0 +1,209 @@
+# rustrino Helm chart default values.
+#
+# Override örnekleri:
+#   helm install rustrino ./helm/rustrino -n monitoring \
+#     --set image.tag=0.0.1-rc1 \
+#     --set-file connectors."pg\.json"=path/to/pg.json
+#
+# Veya `-f my-values.yaml` ile bütünüyle override.
+
+image:
+  registry: registry.example.com
+  repository: rustrino
+  tag: "0.0.1"
+  pullPolicy: Always
+
+# Single-instance — coordinator/worker yok. internal notes'de açık kararı.
+# Sayıyı artırmak için cluster-aware iş gerekiyor (V1 dışı).
+replicaCount: 1
+
+# Default Recreate; rolling güvenli değil (pgwire stateful).
+strategy:
+  type: Recreate
+
+# Grafana subchart da aynı instance label'ını alıyor; service selector'ın
+# Grafana pod'una yönlenmemesi için Rustrino pod'larını ayırt eden ek label.
+podLabels:
+  app.kubernetes.io/component: server
+
+# Server env override'ları (RUSTRINO_*).
+# `RUSTRINO_QUERY_TIMEOUT_SECS`: HTTP `/query` per-request budget;
+# k8s ingress/ELB upstream timeout'una uygun değer ver. Tanımsız/0 →
+# kapalı. Lazy provider'larda (prom/openapi V2/pg) fire eder; V1 sync
+# TVF kendi `read_timeout_ms` config'iyle sınırlı.
+env:
+  RUST_LOG: "info"
+  # RUSTRINO_QUERY_TIMEOUT_SECS: "60"
+  # jemalloc: dirty 1s / muzzy 5s decay (boşalan buffer'lar OS'a erken döner).
+  # narenas:4 → pod 64 CPU görse de gerçek thread sayısı ~3; default 256 arena
+  # 16 GB VSZ reserve eder. 4 arena yeterli, VSZ ~256 MB'a düşer.
+  MALLOC_CONF: "background_thread:true,dirty_decay_ms:1000,muzzy_decay_ms:5000,narenas:4"
+
+# Pod'a inject edilen secret env'leri. `RUSTRINO_PG_PASSWORD` connector
+# config'inde `password_env` ile referanslanan default isim. Mevcut
+# helm-managed secret kullanılır (rustrino-data-secret); kendi
+# cluster'ında uygun olan secret/key'i ver.
+secrets:
+  pgPasswordRef:
+    name: rustrino-data-secret
+    key: readOnlyDatabasePassword
+  redisUrlRef:
+    name: rustrino-data-secret
+    key: redisUrl
+
+# Quickwit cache backend. Mevcut env: bloğundaki RUSTRINO_CACHE_BACKEND vb.
+# override'ları bu blok alır; ikisi birlikte kullanılmamalı.
+#
+# backend: moka   → in-process, sıfır bağımlılık, restart'ta kaybolur
+# backend: redis  → restart-safe, multi-pod; redis.url zorunlu
+#
+# Örnek — dış Redis:
+#   cache:
+#     backend: redis
+#     redis:
+#       url: redis://my-redis:6379
+#       poolSize: 32
+#       minIdle: 4
+cache:
+  backend: redis   # RUSTRINO_CACHE_BACKEND (moka=in-process, redis=restart-safe)
+  redis:
+    url: ""        # RUSTRINO_REDIS_URL — boşsa secrets.redisUrlRef'ten alınır
+    poolSize: 128  # RUSTRINO_REDIS_POOL_SIZE
+    minIdle: 0     # RUSTRINO_REDIS_MIN_IDLE
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 256Mi
+  limits:
+    cpu: 1500m
+    memory: 2Gi
+
+# Pod'a `/etc/rustrino/connectors/<key>` olarak mount edilir; her dosya
+# bir connector config'idir (kind/catalog/options). values override
+# için: `--set-file connectors."pg\.json"=./pg.json`. Boş bırakılırsa
+# rustrino V1 TVF'leri (oa_get/qw_raw/...) hâlâ erişilebilir kalır
+# ama hiçbir catalog register edilmez.
+connectors:
+  pg.json: |
+    {
+      "kind": "postgres",
+      "catalog": "rustrino",
+      "options": {
+        "params": {
+          "host": "postgres",
+          "user": "postgres_viewer",
+          "db": "grafana",
+          "port": "5432",
+          "sslmode": "disable"
+        },
+        "password_env": "RUSTRINO_PG_PASSWORD"
+      }
+    }
+  qw.json: |
+    {
+      "kind": "quickwit",
+      "catalog": "qw",
+      "options": {
+        "url": "http://quickwit:7280",
+        "connect_timeout_ms": 3000,
+        "read_timeout_ms": 10000,
+        "enable_history": true,
+        "history_index": {
+          "flows_idx": "flows_idx-history"
+        },
+        "history_cutoff_hours": 3
+      }
+    }
+
+service:
+  type: NodePort
+  httpPort: 8765
+  pgwirePort: 5433
+
+# Probe periyotları.
+probes:
+  readiness:
+    initialDelaySeconds: 5
+    periodSeconds: 10
+  liveness:
+    initialDelaySeconds: 30
+    periodSeconds: 30
+  # Liveness and readiness only start once this passes. Startup registers every
+  # connector (Quickwit's catalog build alone took ~17 s on 2026-11-06), so a
+  # slow or DNS-delayed boot gets periodSeconds x failureThreshold (300 s)
+  # before the pod is restarted, instead of liveness's ~120 s.
+  startup:
+    periodSeconds: 10
+    failureThreshold: 30
+
+# Pod-level annotations / labels (örn. Prometheus scrape annotation'ı,
+# ServiceMonitor selector).
+podAnnotations: {}
+podLabels: {}
+
+# Node placement (genellikle ihtiyaç olmaz; yer aldı bilakis).
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# `false` iken non-root user (uid 10001 — Dockerfile default). Cluster
+# PSP/PodSecurity gereksiz override istemezse boş bırak.
+securityContext: {}
+
+# Opsiyonel built-in Grafana. Rustrino datasource otomatik provizyon edilir.
+# Aynı namespace'te birden fazla release = birden fazla bağımsız Grafana.
+#
+# Aktifleştirmek için:
+#   helm upgrade rustrino ./helm/rustrino -n monitoring \
+#     --set grafana.enabled=true \
+#     --set grafana.service.nodePort=32300
+#
+# Dashboard eklemek için:
+#   --set-file 'grafana.dashboards.my-dash\.json'=./my-dash.json
+grafana:
+  enabled: false
+  image: grafana/grafana:11.3.0
+  adminUser: admin
+  adminPassword: admin
+  # Kapalı ortamda plugin'lerin bulunduğu yol (image'a baked-in ise).
+  # a private registry custom image için /var/lib/grafana_plugins set et.
+  pluginsPath: ""
+  # Grafana 11+ imzasız plugin'leri varsayılan reddeder.
+  # Virgülle ayrılmış plugin ID listesi (boş = kapalı).
+  allowUnsignedPlugins: ""
+  # Grafana SQLite veritabanı ve kullanıcı verisi için PVC.
+  # enabled=true → /var/lib/grafana PVC'ye mount edilir (dashboard'lar persist).
+  persistence:
+    enabled: false
+    size: 1Gi
+    storageClass: ""   # boş = cluster default
+  service:
+    type: NodePort
+    nodePort: 32300   # her release için farklı port ver
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+  # Rustrino datasource dışında ek datasource'lar (provisioning'e eklenir).
+  # Her item grafana datasource YAML formatında.
+  # Örnek:
+  #   extraDatasources:
+  #     - name: prometheus
+  #       type: prometheus
+  #       url: http://prometheus:9090
+  #       editable: true
+  extraDatasources: []
+  # Dashboard JSON'ları — her key bir dosya adı (.json uzantılı olmalı).
+  # Grafana 30s'de yeniden yükler; UI'den yapılan değişiklikler da saklanır.
+  dashboards: {}
+  # Grafana dataproxy (backend→datasource) HTTP timeout saniye cinsinden.
+  # Quickwit cold-split sorgular 30s+ sürebilir; 120 geçiş hataları önler.
+  # GF_DATAPROXY_TIMEOUT env var'a eşlenir.
+  dataproxyTimeout: 120
+  # RWO PVC → pod sadece mount edilebildiği node'a schedule edilmeli.
+  # Örnek: kubernetes.io/hostname: master1
+  nodeSelector: {}

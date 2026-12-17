@@ -1,0 +1,27 @@
+[package]
+name = "rustrino-connector-postgres"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Postgres connector — DatabaseCatalogProvider via datafusion-table-providers"
+
+[dependencies]
+rustrino-core = { path = "../rustrino-core" }
+anyhow.workspace = true
+thiserror.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+datafusion.workspace = true
+tokio.workspace = true
+datafusion-table-providers = { version = "0.11", features = ["postgres"] }
+
+[dev-dependencies]
+testcontainers = "0.27"
+testcontainers-modules = { version = "0.15", features = ["postgres"] }
+tokio-postgres = "0.7"
+mockito.workspace = true
+rustrino-connector-prometheus = { path = "../rustrino-connector-prometheus" }
+rustrino-connector-quickwit = { path = "../rustrino-connector-quickwit" }

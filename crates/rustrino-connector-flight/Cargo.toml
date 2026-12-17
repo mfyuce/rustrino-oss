@@ -1,0 +1,25 @@
+[package]
+name = "rustrino-connector-flight"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Arrow Flight SQL connector — Spark, Dremio, Hive 4+, Ballista ve diğer FlightSQL servisleri"
+
+[dependencies]
+rustrino-core = { path = "../rustrino-core" }
+anyhow.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+tracing.workspace = true
+datafusion.workspace = true
+tokio.workspace = true
+futures.workspace = true
+arrow-flight = { version = "58", features = ["flight-sql-experimental"] }
+tonic = { version = "0.14" }
+
+[dev-dependencies]
+tokio = { workspace = true }
+tokio-stream = { version = "0.1", features = ["net"] }
+prost = "0.14"
+serde_json.workspace = true
