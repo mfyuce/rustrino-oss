@@ -42,7 +42,10 @@ jobs:
       - name: Clippy (workspace)
         # vendor/ ana workspace'in dışında ([workspace] exclude); patch path
         # üzerinden derlenir, lint edilmez.
-        run: cargo clippy --workspace --all-targets  # advisory: lints change with the toolchain
+        # Advisory: lints change with the toolchain; --cap-lints keeps the
+        # RUSTFLAGS "-D warnings" above from turning them into errors.
+        # The Build step still fails on rustc warnings.
+        run: cargo clippy --workspace --all-targets -- --cap-lints warn
 
       - name: Build
         run: cargo build --workspace --all-targets

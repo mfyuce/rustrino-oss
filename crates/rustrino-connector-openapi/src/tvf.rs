@@ -154,7 +154,7 @@ mod runtime_guard_tests {
     #[tokio::test(flavor = "current_thread")]
     async fn current_thread_runtime_returns_error_not_panic() {
         let r = tvf().call(&[lit("/x")]);
-        let msg = r.err().expect("must be an error").to_string();
+        let msg = r.expect_err("must be an error").to_string();
         assert!(msg.contains("multi-thread"), "{msg}");
     }
 }
