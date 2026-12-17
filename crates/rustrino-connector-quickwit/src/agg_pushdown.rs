@@ -2407,5 +2407,4 @@ mod tests {
         });
         assert_no_stale_schemas(&plan, "tbd31_8_bisect_left_join_outer");
     }
-
 }
