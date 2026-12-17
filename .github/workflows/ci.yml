@@ -36,6 +36,10 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cargo-
 
+      - name: Install system libraries
+        # unixODBC: the ODBC connector links against libodbc.
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends unixodbc-dev
+
       - name: Format check
         run: cargo fmt --all -- --check
 
