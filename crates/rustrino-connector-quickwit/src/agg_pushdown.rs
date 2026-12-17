@@ -2284,48 +2284,6 @@ mod tests {
         .expect("plan walk");
     }
 
-    /// Every `TableScan(QwAggProvider)` node's `projection`, in plan order —
-    /// used to assert the repair keeps a scan pruned instead of re-widening it
-    /// back to the provider's full column list (the second half of the
-    /// TBD-31 #8 defect).
-    fn qw_agg_scan_projections(plan: &LogicalPlan) -> Vec<Option<Vec<usize>>> {
-        walk_qw_agg_scans(plan, |ts, _| ts.projection.clone())
-    }
-
-    /// Every `QwAggProvider` scan's Quickwit `query` string, in plan order —
-    /// used to prove an absorbed `Filter` actually reached the Quickwit request
-    /// instead of being silently dropped (the TBD-31 #3 failure mode this
-    /// repair exists to prevent).
-    fn qw_agg_scan_queries(plan: &LogicalPlan) -> Vec<String> {
-        walk_qw_agg_scans(plan, |_, p| {
-            p.body
-                .get("query")
-                .and_then(|q| q.as_str())
-                .unwrap_or("<none>")
-                .to_string()
-        })
-    }
-
-    fn walk_qw_agg_scans<T>(
-        plan: &LogicalPlan,
-        f: impl Fn(&TableScan, &QwAggProvider) -> T,
-    ) -> Vec<T> {
-        use datafusion::common::tree_node::TreeNodeRecursion;
-        let mut out = Vec::new();
-        plan.apply(|node| {
-            if let LogicalPlan::TableScan(ts) = node {
-                if let Some(dts) = ts.source.as_any().downcast_ref::<DefaultTableSource>() {
-                    if let Some(p) = dts.table_provider.as_any().downcast_ref::<QwAggProvider>() {
-                        out.push(f(ts, p));
-                    }
-                }
-            }
-            Ok(TreeNodeRecursion::Continue)
-        })
-        .expect("plan walk");
-        out
-    }
-
     /// Bisection B (is the Filter actually essential, or does bare nesting
     /// depth alone break it?): identical to bisection A minus the
     /// `WHERE b.host IS NOT NULL` — just two stacked Projections over the
@@ -2450,43 +2408,4 @@ mod tests {
         assert_no_stale_schemas(&plan, "tbd31_8_bisect_left_join_outer");
     }
 
-    /// Shared `metrics_idx` `QwIndexProvider` for the Family B repros: the field
-    /// set the real dashboards' `qw_terms(...)` auto-pushdown side uses, all
-    /// declared fast so pushdown is never rejected for an unrelated reason.
-    fn metrics_idx_index_provider() -> Arc<QwIndexProvider> {
-        let str_fields = [
-            "span_attributes.h",
-            "span_attributes.pi",
-            "span_attributes.ti",
-            "span_attributes.t",
-            "span_attributes.p",
-            "span_attributes.m_name",
-        ];
-        let mut fields: Vec<Field> = vec![Field::new(
-            "span_start_timestamp_nanos",
-            DataType::Timestamp(TimeUnit::Nanosecond, Some("UTC".into())),
-            true,
-        )];
-        fields.extend(
-            str_fields
-                .iter()
-                .map(|f| Field::new(*f, DataType::Utf8, true)),
-        );
-        fields.push(Field::new("span_attributes.value", DataType::Float64, true));
-        let mut fast_fields: HashSet<String> = str_fields.iter().map(|s| s.to_string()).collect();
-        fast_fields.insert("span_start_timestamp_nanos".to_string());
-        fast_fields.insert("span_attributes.value".to_string());
-        Arc::new(QwIndexProvider::new_with_meta(
-            dummy_client(),
-            "metrics_idx".into(),
-            Arc::new(IndexMeta {
-                schema: Arc::new(Schema::new(fields)),
-                timestamp_field: Some("span_start_timestamp_nanos".into()),
-                fast_fields,
-                json_fields: Vec::new(),
-                timestamp_is_alias: false,
-                nested_pending: false,
-            }),
-        ))
-    }
 }
